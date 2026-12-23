@@ -3,6 +3,7 @@ package com.devira.predictor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.net.URL
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -21,6 +23,14 @@ import java.time.format.DateTimeFormatter
 
 private const val DATA_URL =
     "https://raw.githubusercontent.com/Dev-ira92/Sports-predictor/main/docs/data.json"
+
+private fun startsAt(s: String): Instant? = runCatching {
+    LocalDateTime.parse(s.removeSuffix("Z").removeSuffix("+00:00")).toInstant(ZoneOffset.UTC)
+}.getOrNull()
+
+private fun isOpen(m: Match) = startsAt(m.date)?.isAfter(Instant.now()) == true
+
+private fun best(m: Match) = m.percent?.let { maxOf(it, 100 - it - (m.draw ?: 0)) } ?: 0
 
 data class Match(val sport: String, val date: String, val home: String, val away: String, val percent: Int?, val draw: Int?)
 
@@ -48,14 +58,18 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
-    val tabs = listOf("nba" to "بسکتبال", "volleyball" to "والیبال", "tennis" to "تنیس",
+    val tabs = listOf("mix" to "میکس", "nba" to "بسکتبال", "volleyball" to "والیبال", "tennis" to "تنیس",
         "soccer" to "فوتبال", "nhl" to "هاکی", "nfl" to "فوتبال آمریکایی", "mlb" to "بیسبال")
     var tab by remember { mutableIntStateOf(0) }
     var reload by remember { mutableIntStateOf(0) }
     var matches by remember { mutableStateOf<List<Match>?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var strongest by remember { mutableStateOf(false) }
+    var team by remember { mutableStateOf<String?>(null) }
+    var query by remember { mutableStateOf("") }
 
     LaunchedEffect(reload) {
         matches = null
@@ -69,34 +83,58 @@ fun App() {
         Column(Modifier.safeDrawingPadding()) {
             ScrollableTabRow(selectedTabIndex = tab) {
                 tabs.forEachIndexed { i, t ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t.second) })
+                    Tab(selected = tab == i, onClick = { tab = i; team = null; query = "" }, text = { Text(t.second) })
                 }
             }
-            TextButton(onClick = { reload++ }) { Text("به‌روزرسانی") }
-            val list = matches?.filter {
+            Row(Modifier.padding(horizontal = 12.dp)) {
+                TextButton(onClick = { reload++ }) { Text("به‌روزرسانی") }
+                FilterChip(selected = strongest, onClick = { strongest = !strongest }, label = { Text("بیشترین احتمال برد") })
+            }
+            OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                label = { Text("جست‌وجوی تیم یا بازیکن") }, singleLine = true)
+            team?.let { t -> TextButton(onClick = { team = null }) { Text("✕  $t") } }
+            val mix = tabs[tab].first == "mix"
+            val soon = Instant.now().plusSeconds(3 * 86400)
+            val list = if (mix) matches
+                ?.filter { isOpen(it) && best(it) >= 65 && startsAt(it.date)?.isBefore(soon) == true }
+                ?.sortedByDescending { best(it) }?.take(3)
+            else matches?.filter {
                 when (tabs[tab].first) {
                     "tennis" -> it.sport == "atp" || it.sport == "wta"
                     else -> it.sport.startsWith(tabs[tab].first)
                 }
             }
+            val shown = list
+                ?.filter { m -> team.let { it == null || m.home == it || m.away == it } }
+                ?.filter { it.home.contains(query.trim(), true) || it.away.contains(query.trim(), true) }
+                ?.let { l -> if (strongest) l.filter { it.percent != null }.sortedByDescending { best(it) } else l }
             when {
                 failed -> Text("دریافت اطلاعات ناموفق بود", Modifier.padding(16.dp))
-                list == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                list.isEmpty() -> Text("فعلاً بازی‌ای نیست", Modifier.padding(16.dp))
-                else -> LazyColumn { items(list) { MatchCard(it) } }
+                shown == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                shown.isEmpty() -> Text("فعلاً بازی‌ای نیست", Modifier.padding(16.dp))
+                else -> {
+                    if (mix) {
+                        val all = shown.fold(1.0) { acc, m -> acc * best(m) / 100 }
+                        Text("احتمال درست شدن هر ${shown.size} انتخاب: ${(all * 100).toInt()}%", Modifier.padding(16.dp))
+                    }
+                    LazyColumn { items(shown) { m -> MatchCard(m) { team = it } } }
+                }
             }
         }
     }
 }
 
 @Composable
-fun MatchCard(m: Match) {
+fun MatchCard(m: Match, pick: (String) -> Unit) {
     Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         Column(Modifier.padding(14.dp)) {
             Text(localTime(m.date), style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.height(6.dp))
-            Text(m.home + (m.percent?.let { "  •  $it%" } ?: ""))
-            Text(m.away + (m.percent?.let { "  •  ${100 - it - (m.draw ?: 0)}%" } ?: ""))
+            val away = m.percent?.let { 100 - it - (m.draw ?: 0) }
+            Text((if ((m.percent ?: 0) >= 65) "🟢 " else "") + m.home + (m.percent?.let { "  •  $it%" } ?: ""),
+                Modifier.fillMaxWidth().clickable { pick(m.home) }.padding(vertical = 4.dp))
+            Text((if ((away ?: 0) >= 65) "🟢 " else "") + m.away + (away?.let { "  •  $it%" } ?: ""),
+                Modifier.fillMaxWidth().clickable { pick(m.away) }.padding(vertical = 4.dp))
             m.draw?.let { Text("مساوی  •  $it%") }
             val p = m.percent
             if (p == null) Text("داده کافی نیست", style = MaterialTheme.typography.labelSmall)
