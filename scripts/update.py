@@ -4,7 +4,11 @@ from common import key, prob, update
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
-K = {"nba": 20, "atp": 32, "wta": 32}
+K = {"nba": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24}
+HOME = {"nba": 100, "nfl": 55, "nhl": 35, "mlb": 25, "soccer": 65}
+LEAGUES = [("nba", "basketball/nba"), ("atp", "tennis/atp"), ("wta", "tennis/wta"),
+           ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"), ("nfl", "football/nfl")]
+LEAGUES += [("soccer", "soccer/" + x) for x in ("eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions")]
 
 def get(url):
     try:
@@ -32,6 +36,8 @@ def espn(sport, path, day):
             won = None
             if finished and any(x.get("winner") for x in p):
                 won = int(bool(p[0].get("winner")))
+            elif finished and sport == "soccer":
+                won = 0.5
             yield dict(id=f"{sport}-{c['id']}", sport=sport, date=c.get("date", ""),
                        home=names[0], away=names[1], won=won, finished=finished)
 
@@ -52,17 +58,16 @@ def main(back):
     done, upcoming, today = set(state["done"]), {}, date.today()
     for offset in range(-back, 4):
         day = today + timedelta(days=offset)
-        found = list(espn("nba", "basketball/nba", day))
+        found = [m for sport, path in LEAGUES for m in espn(sport, path, day)]
         if offset >= -3:
             found += list(volleyball(day))
             time.sleep(2)
-        found += list(espn("atp", "tennis/atp", day)) + list(espn("wta", "tennis/wta", day))
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = key(m["home"]), key(m["away"])
             if m["won"] is not None:
                 if m["id"] not in done:
-                    update(table, h, a, m["won"], K.get(m["sport"], 24), 100 if m["sport"] == "nba" else 0)
+                    update(table, h, a, m["won"], K.get(m["sport"], 24), HOME.get(m["sport"], 0))
                     done.add(m["id"])
             elif not m["finished"] and offset >= 0:
                 upcoming[m["id"]] = m
@@ -73,10 +78,14 @@ def main(back):
             continue
         t = state["ratings"][m["sport"]]
         h, a = t.get(key(m["home"])), t.get(key(m["away"]))
-        p = None
+        p = draw = None
         if h and a and min(h[1], a[1]) >= 5:
-            p = round(100 * prob(h[0], a[0], 100 if m["sport"] == "nba" else 0))
-        out.append({k: m[k] for k in ("sport", "date", "home", "away")} | {"home_percent": p})
+            e = prob(h[0], a[0], HOME.get(m["sport"], 0))
+            if m["sport"] == "soccer":
+                d = 0.27 * (1 - abs(2 * e - 1))
+                e, draw = e - d / 2, round(100 * d)
+            p = round(100 * e)
+        out.append({k: m[k] for k in ("sport", "date", "home", "away")} | {"home_percent": p, "draw_percent": draw})
     state["done"] = sorted(done)
     json.dump(state, open("data/state.json", "w"), ensure_ascii=False)
     json.dump(sorted(out, key=lambda x: x["date"]), open("docs/data.json", "w"), ensure_ascii=False, indent=1)
