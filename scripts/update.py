@@ -52,7 +52,10 @@ def main(back):
     done, upcoming, today = set(state["done"]), {}, date.today()
     for offset in range(-back, 4):
         day = today + timedelta(days=offset)
-        found = list(espn("nba", "basketball/nba", day)) + list(volleyball(day))
+        found = list(espn("nba", "basketball/nba", day))
+        if offset >= -3:
+            found += list(volleyball(day))
+            time.sleep(2)
         found += list(espn("atp", "tennis/atp", day)) + list(espn("wta", "tennis/wta", day))
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
