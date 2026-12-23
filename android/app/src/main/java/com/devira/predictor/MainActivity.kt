@@ -58,6 +58,17 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private fun sportName(s: String) = when {
+    s.startsWith("nba") -> "بسکتبال"
+    s.startsWith("volleyball") -> "والیبال"
+    s == "atp" || s == "wta" -> "تنیس"
+    s == "soccer" -> "فوتبال"
+    s == "nhl" -> "هاکی"
+    s == "nfl" -> "فوتبال آمریکایی"
+    s == "mlb" -> "بیسبال"
+    else -> s
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
@@ -94,10 +105,9 @@ fun App() {
                 label = { Text("جست‌وجوی تیم یا بازیکن") }, singleLine = true)
             team?.let { t -> TextButton(onClick = { team = null }) { Text("✕  $t") } }
             val mix = tabs[tab].first == "mix"
-            val soon = Instant.now().plusSeconds(3 * 86400)
             val list = if (mix) matches
-                ?.filter { isOpen(it) && best(it) >= 65 && startsAt(it.date)?.isBefore(soon) == true }
-                ?.sortedByDescending { best(it) }?.take(3)
+                ?.filter { isOpen(it) && best(it) >= 65 }
+                ?.sortedByDescending { best(it) }
             else matches?.filter {
                 when (tabs[tab].first) {
                     "tennis" -> it.sport == "atp" || it.sport == "wta"
@@ -113,10 +123,7 @@ fun App() {
                 shown == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
                 shown.isEmpty() -> Text("فعلاً بازی‌ای نیست", Modifier.padding(16.dp))
                 else -> {
-                    if (mix) {
-                        val all = shown.fold(1.0) { acc, m -> acc * best(m) / 100 }
-                        Text("احتمال درست شدن هر ${shown.size} انتخاب: ${(all * 100).toInt()}%", Modifier.padding(16.dp))
-                    }
+                    Text("${shown.size} بازی", Modifier.padding(horizontal = 16.dp))
                     LazyColumn { items(shown) { m -> MatchCard(m) { team = it } } }
                 }
             }
@@ -128,7 +135,7 @@ fun App() {
 fun MatchCard(m: Match, pick: (String) -> Unit) {
     Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         Column(Modifier.padding(14.dp)) {
-            Text(localTime(m.date), style = MaterialTheme.typography.labelMedium)
+            Text(sportName(m.sport) + "  •  " + localTime(m.date), style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.height(6.dp))
             val away = m.percent?.let { 100 - it - (m.draw ?: 0) }
             Text((if ((m.percent ?: 0) >= 65) "🟢 " else "") + m.home + (m.percent?.let { "  •  $it%" } ?: ""),
