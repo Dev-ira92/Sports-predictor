@@ -57,8 +57,8 @@ def main(back):
         state = json.load(open("data/state.json"))
     except FileNotFoundError:
         state = {"ratings": {}, "done": []}
-    if state.get("v") != 2:  # keep volleyball, rebuild the rest from history
-        state = {"v": 2, "ratings": {k: v for k, v in state["ratings"].items() if k.startswith("volleyball")},
+    if state.get("v") != 3:  # keep volleyball, rebuild the rest from history
+        state = {"v": 3, "ratings": {k: v for k, v in state["ratings"].items() if k.startswith("volleyball")},
                  "done": [i for i in state["done"] if i.startswith("v-")]}
     done, upcoming, today = set(state["done"]), {}, date.today()
     for offset in range(-back, 8):
