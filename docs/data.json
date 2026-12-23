@@ -1,1 +1,198 @@
-[]
+[
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:00Z",
+  "home": "Atlanta Hawks",
+  "away": "Detroit Pistons",
+  "home_percent": 67
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:00Z",
+  "home": "Orlando Magic",
+  "away": "Charlotte Hornets",
+  "home_percent": 78
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:00Z",
+  "home": "Washington Wizards",
+  "away": "Cleveland Cavaliers",
+  "home_percent": 63
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:30Z",
+  "home": "Boston Celtics",
+  "away": "Portland Trail Blazers",
+  "home_percent": 75
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:30Z",
+  "home": "Brooklyn Nets",
+  "away": "San Antonio Spurs",
+  "home_percent": 45
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:30Z",
+  "home": "Miami Heat",
+  "away": "Chicago Bulls",
+  "home_percent": 76
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:30Z",
+  "home": "New York Knicks",
+  "away": "Utah Jazz",
+  "home_percent": 73
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T00:30Z",
+  "home": "Philadelphia 76ers",
+  "away": "Houston Rockets",
+  "home_percent": 58
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T01:00Z",
+  "home": "Memphis Grizzlies",
+  "away": "Toronto Raptors",
+  "home_percent": 77
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T01:00Z",
+  "home": "Milwaukee Bucks",
+  "away": "Minnesota Timberwolves",
+  "home_percent": 37
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T01:00Z",
+  "home": "New Orleans Pelicans",
+  "away": "Oklahoma City Thunder",
+  "home_percent": 51
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T02:00Z",
+  "home": "Phoenix Suns",
+  "away": "Indiana Pacers",
+  "home_percent": 69
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T03:00Z",
+  "home": "Los Angeles Lakers",
+  "away": "Denver Nuggets",
+  "home_percent": 75
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T03:00Z",
+  "home": "Sacramento Kings",
+  "away": "Dallas Mavericks",
+  "home_percent": 37
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-24T03:30Z",
+  "home": "LA Clippers",
+  "away": "Golden State Warriors",
+  "home_percent": 45
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-25T17:00Z",
+  "home": "New York Knicks",
+  "away": "San Antonio Spurs",
+  "home_percent": 47
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-25T19:30Z",
+  "home": "Boston Celtics",
+  "away": "Miami Heat",
+  "home_percent": 69
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-25T22:00Z",
+  "home": "Los Angeles Lakers",
+  "away": "Philadelphia 76ers",
+  "home_percent": 75
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T01:00Z",
+  "home": "Minnesota Timberwolves",
+  "away": "Oklahoma City Thunder",
+  "home_percent": 73
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T03:30Z",
+  "home": "Golden State Warriors",
+  "away": "Denver Nuggets",
+  "home_percent": 61
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T18:00Z",
+  "home": "Washington Wizards",
+  "away": "Portland Trail Blazers",
+  "home_percent": 52
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T20:30Z",
+  "home": "Atlanta Hawks",
+  "away": "Charlotte Hornets",
+  "home_percent": 80
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T22:00Z",
+  "home": "Utah Jazz",
+  "away": "Indiana Pacers",
+  "home_percent": 56
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-26T23:00Z",
+  "home": "Brooklyn Nets",
+  "away": "New Orleans Pelicans",
+  "home_percent": 74
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T00:00Z",
+  "home": "Orlando Magic",
+  "away": "Toronto Raptors",
+  "home_percent": 75
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T01:00Z",
+  "home": "Chicago Bulls",
+  "away": "Detroit Pistons",
+  "home_percent": 56
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T01:00Z",
+  "home": "Dallas Mavericks",
+  "away": "Phoenix Suns",
+  "home_percent": 68
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T03:30Z",
+  "home": "LA Clippers",
+  "away": "Memphis Grizzlies",
+  "home_percent": 38
+ }
+]
