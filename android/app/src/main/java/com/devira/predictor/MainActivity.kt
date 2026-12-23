@@ -2,6 +2,9 @@ package com.devira.predictor
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -69,6 +72,13 @@ private fun sportName(s: String) = when {
     else -> s
 }
 
+private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
+    val p = m.percent
+    val result = if (p == null) "داده کافی نیست" else
+        "${m.home}: $p%" + (m.draw?.let { " | مساوی: $it%" } ?: "") + " | ${m.away}: ${100 - p - (m.draw ?: 0)}%"
+    "${sportName(m.sport)}  ${localTime(m.date)}\n${m.home} - ${m.away}\n$result"
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun App() {
@@ -81,6 +91,12 @@ fun App() {
     var strongest by remember { mutableStateOf(false) }
     var team by remember { mutableStateOf<String?>(null) }
     var query by remember { mutableStateOf("") }
+
+    val context = LocalContext.current
+    var export by remember { mutableStateOf("") }
+    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) context.contentResolver.openOutputStream(uri)?.use { it.write(export.toByteArray()) }
+    }
 
     LaunchedEffect(reload) {
         matches = null
@@ -118,6 +134,10 @@ fun App() {
                 ?.filter { m -> team.let { it == null || m.home == it || m.away == it } }
                 ?.filter { it.home.contains(query.trim(), true) || it.away.contains(query.trim(), true) }
                 ?.let { l -> if (strongest) l.filter { it.percent != null }.sortedByDescending { best(it) } else l }
+            TextButton(
+                onClick = { export = report(shown.orEmpty()); saveFile.launch("predictions.txt") },
+                enabled = !shown.isNullOrEmpty()
+            ) { Text("ذخیره خروجی TXT") }
             when {
                 failed -> Text("دریافت اطلاعات ناموفق بود", Modifier.padding(16.dp))
                 shown == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
