@@ -1,6 +1,7 @@
 [
  {
   "sport": "volleyball-men",
+  "league": "Korean V-League",
   "date": "2026-12-24T10:00:00",
   "home": "Uijeongbu KB Insurance Stars",
   "away": "Daejeon Samsung Bluefangs",
@@ -9,6 +10,7 @@
  },
  {
   "sport": "volleyball-women",
+  "league": "Korean Womens V-League",
   "date": "2026-12-24T10:00:00",
   "home": "Incheon Heungkuk Life Pink Spiders",
   "away": "Gwangju Pepper Bank",
@@ -17,6 +19,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Russian Volleyball Super League",
   "date": "2026-12-24T14:00:00",
   "home": "Fakel Novy Urengoy",
   "away": "Kuzbass Kemerovo",
@@ -25,6 +28,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-25T01:15Z",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
@@ -33,6 +37,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Korean V-League",
   "date": "2026-12-25T05:00:00",
   "home": "Ansan OK Financial Group Okman",
   "away": "Incheon Korean Air Jumbos",
@@ -41,6 +46,7 @@
  },
  {
   "sport": "volleyball-women",
+  "league": "Korean Womens V-League",
   "date": "2026-12-25T07:00:00",
   "home": "Daejeon Samsung Bluefangs",
   "away": "GS Caltex Seoul KIXX",
@@ -49,6 +55,7 @@
  },
  {
   "sport": "volleyball-women",
+  "league": "Korean Womens V-League",
   "date": "2026-12-25T07:00:00",
   "home": "Daejeon KGC",
   "away": "GS Caltex Seoul KIXX",
@@ -57,6 +64,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-25T08:30Z",
   "home": "Sydney Kings",
   "away": "Illawarra Hawks",
@@ -65,6 +73,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-25T17:00Z",
   "home": "New York Knicks",
   "away": "San Antonio Spurs",
@@ -73,6 +82,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-25T18:00Z",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
@@ -81,6 +91,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-25T19:30Z",
   "home": "Boston Celtics",
   "away": "Miami Heat",
@@ -89,6 +100,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-25T21:30Z",
   "home": "Denver Broncos",
   "away": "Buffalo Bills",
@@ -97,6 +109,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-25T22:00Z",
   "home": "Los Angeles Lakers",
   "away": "Philadelphia 76ers",
@@ -105,6 +118,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T01:00Z",
   "home": "Minnesota Timberwolves",
   "away": "Oklahoma City Thunder",
@@ -113,6 +127,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-26T01:15Z",
   "home": "Seattle Seahawks",
   "away": "Los Angeles Rams",
@@ -121,6 +136,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T03:30Z",
   "home": "Golden State Warriors",
   "away": "Denver Nuggets",
@@ -129,6 +145,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-26T08:30Z",
   "home": "Tasmania JackJumpers",
   "away": "South East Melbourne Phoenix",
@@ -137,6 +154,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T08:40Z",
   "home": "Western Sydney Wanderers FC",
   "away": "Newcastle Jets",
@@ -145,6 +163,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T12:30Z",
   "home": "Aston Villa",
   "away": "Leeds United",
@@ -153,6 +172,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T12:30Z",
   "home": "Bolton Wanderers",
   "away": "Burnley",
@@ -161,6 +181,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T12:30Z",
   "home": "Sheffield United",
   "away": "Middlesbrough",
@@ -169,6 +190,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T12:30Z",
   "home": "Club Brugge",
   "away": "Royal Charleroi SC",
@@ -177,6 +199,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T12:30Z",
   "home": "Aldershot Town",
   "away": "Woking",
@@ -185,6 +208,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T12:30Z",
   "home": "Eastleigh",
   "away": "Worthing",
@@ -193,6 +217,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Polish PlusLiga",
   "date": "2026-12-26T14:00:00",
   "home": "Trefl Gdańsk",
   "away": "AZS Olsztyn",
@@ -201,6 +226,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T15:00Z",
   "home": "Everton",
   "away": "Sunderland",
@@ -209,6 +235,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T15:00Z",
   "home": "Fulham",
   "away": "Brighton & Hove Albion",
@@ -217,6 +244,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T15:00Z",
   "home": "Ipswich Town",
   "away": "Brentford",
@@ -225,6 +253,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T15:00Z",
   "home": "Tottenham Hotspur",
   "away": "AFC Bournemouth",
@@ -233,6 +262,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Blackburn Rovers",
   "away": "Birmingham City",
@@ -241,6 +271,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Cardiff City",
   "away": "Millwall",
@@ -249,6 +280,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Charlton Athletic",
   "away": "Southampton",
@@ -257,6 +289,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Lincoln City",
   "away": "West Bromwich Albion",
@@ -265,6 +298,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Portsmouth",
   "away": "Watford",
@@ -273,6 +307,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Preston North End",
   "away": "Derby County",
@@ -281,6 +316,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Queens Park Rangers",
   "away": "Bristol City",
@@ -289,6 +325,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Stoke City",
   "away": "Wrexham",
@@ -297,6 +334,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "West Ham United",
   "away": "Norwich City",
@@ -305,6 +343,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Wolverhampton Wanderers",
   "away": "Swansea City",
@@ -313,6 +352,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-26T15:00Z",
   "home": "Celtic",
   "away": "Motherwell",
@@ -321,6 +361,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-26T15:00Z",
   "home": "Dundee",
   "away": "St Mirren",
@@ -329,6 +370,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-26T15:00Z",
   "home": "Falkirk",
   "away": "Dundee United",
@@ -337,6 +379,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-26T15:00Z",
   "home": "St Johnstone",
   "away": "Aberdeen",
@@ -345,6 +388,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "KV Kortrijk",
   "away": "Cercle Brugge KSV",
@@ -353,6 +397,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Bradford City",
   "away": "Stockport County",
@@ -361,6 +406,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Burton Albion",
   "away": "Sheffield Wednesday",
@@ -369,6 +415,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Doncaster Rovers",
   "away": "Wigan Athletic",
@@ -377,6 +424,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Huddersfield Town",
   "away": "Blackpool",
@@ -385,6 +433,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Leicester City",
   "away": "AFC Wimbledon",
@@ -393,6 +442,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Luton Town",
   "away": "Bromley",
@@ -401,6 +451,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Mansfield Town",
   "away": "Barnsley",
@@ -409,6 +460,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Milton Keynes Dons",
   "away": "Leyton Orient",
@@ -417,6 +469,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Notts County",
   "away": "Cambridge United",
@@ -425,6 +478,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Oxford United",
   "away": "Plymouth Argyle",
@@ -433,6 +487,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Peterborough United",
   "away": "Wycombe Wanderers",
@@ -441,6 +496,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Stevenage",
   "away": "Reading",
@@ -449,6 +505,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Barnet",
   "away": "Colchester United",
@@ -457,6 +514,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Bristol Rovers",
   "away": "Walsall",
@@ -465,6 +523,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Cheltenham Town",
   "away": "Port Vale",
@@ -473,6 +532,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Chesterfield",
   "away": "Northampton Town",
@@ -481,6 +541,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Crawley Town",
   "away": "Gillingham",
@@ -489,6 +550,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Exeter City",
   "away": "Newport County",
@@ -497,6 +559,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Fleetwood Town",
   "away": "Crewe Alexandra",
@@ -505,6 +568,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Oldham Athletic",
   "away": "York City",
@@ -513,6 +577,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Rotherham United",
   "away": "Rochdale",
@@ -521,6 +586,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Salford City",
   "away": "Grimsby Town",
@@ -529,6 +595,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Shrewsbury Town",
   "away": "Swindon Town",
@@ -537,6 +604,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Tranmere Rovers",
   "away": "Accrington Stanley",
@@ -545,6 +613,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Barrow",
   "away": "AFC Fylde",
@@ -553,6 +622,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Boreham Wood",
   "away": "Wealdstone",
@@ -561,6 +631,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Gateshead",
   "away": "Carlisle United",
@@ -569,6 +640,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Harrogate Town",
   "away": "FC Halifax Town",
@@ -577,6 +649,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Hartlepool United",
   "away": "Boston United",
@@ -585,6 +658,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Kidderminster Harriers",
   "away": "Forest Green Rovers",
@@ -593,6 +667,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Scunthorpe United",
   "away": "Altrincham",
@@ -601,6 +676,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Solihull Moors",
   "away": "Tamworth",
@@ -609,6 +685,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Southend United",
   "away": "AFC Hornchurch",
@@ -617,6 +694,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T15:00Z",
   "home": "Yeovil Town",
   "away": "Sutton United",
@@ -625,6 +703,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Scottish Championship",
   "date": "2026-12-26T15:00Z",
   "home": "Dunfermline Athletic",
   "away": "Raith Rovers",
@@ -633,6 +712,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Scottish Championship",
   "date": "2026-12-26T15:00Z",
   "home": "Livingston",
   "away": "Stenhousemuir",
@@ -641,6 +721,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Scottish Championship",
   "date": "2026-12-26T15:00Z",
   "home": "Partick Thistle",
   "away": "Queen's Park",
@@ -649,6 +730,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T16:15Z",
   "home": "US Avellino",
   "away": "Juve Stabia",
@@ -657,6 +739,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Polish PlusLiga",
   "date": "2026-12-26T17:00:00",
   "home": "Bogdanka LUK Lublin",
   "away": "Aluron CMC Warta Zawiercie",
@@ -665,6 +748,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T17:15Z",
   "home": "OH Leuven",
   "away": "KVC Westerlo",
@@ -673,6 +757,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T17:30Z",
   "home": "Hull City",
   "away": "Liverpool",
@@ -681,6 +766,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-26T17:45Z",
   "home": "Kilmarnock",
   "away": "Rangers",
@@ -689,6 +775,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T18:00Z",
   "home": "Washington Wizards",
   "away": "Portland Trail Blazers",
@@ -697,6 +784,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Polish PlusLiga",
   "date": "2026-12-26T19:30:00",
   "home": "Projekt Warsaw",
   "away": "Asseco Resovia",
@@ -705,6 +793,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T19:45Z",
   "home": "RAAL La Louvière",
   "away": "Waasland-Beveren",
@@ -713,6 +802,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-26T19:45Z",
   "home": "Standard Liege",
   "away": "Union St.-Gilloise",
@@ -721,6 +811,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-26T20:00Z",
   "home": "Newcastle United",
   "away": "Manchester City",
@@ -729,6 +820,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T20:30Z",
   "home": "Atlanta Hawks",
   "away": "Charlotte Hornets",
@@ -737,6 +829,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-26T21:30Z",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
@@ -745,6 +838,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T22:00Z",
   "home": "Utah Jazz",
   "away": "Indiana Pacers",
@@ -753,6 +847,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-26T23:00Z",
   "home": "Brooklyn Nets",
   "away": "New Orleans Pelicans",
@@ -761,6 +856,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-26T23:00Z",
   "home": "Florida Panthers",
   "away": "Tampa Bay Lightning",
@@ -769,6 +865,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T00:00Z",
   "home": "Orlando Magic",
   "away": "Toronto Raptors",
@@ -777,6 +874,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Boston Bruins",
   "away": "New York Islanders",
@@ -785,6 +883,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Buffalo Sabres",
   "away": "New Jersey Devils",
@@ -793,6 +892,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Montreal Canadiens",
   "away": "Toronto Maple Leafs",
@@ -801,6 +901,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Carolina Hurricanes",
   "away": "Pittsburgh Penguins",
@@ -809,6 +910,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Nashville Predators",
   "away": "Detroit Red Wings",
@@ -817,6 +919,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T00:00Z",
   "home": "Minnesota Wild",
   "away": "Winnipeg Jets",
@@ -825,6 +928,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T01:00Z",
   "home": "Chicago Bulls",
   "away": "Detroit Pistons",
@@ -833,6 +937,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T01:00Z",
   "home": "Dallas Mavericks",
   "away": "Phoenix Suns",
@@ -841,6 +946,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T01:00Z",
   "home": "Washington Capitals",
   "away": "Columbus Blue Jackets",
@@ -849,6 +955,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T01:00Z",
   "home": "Minnesota Vikings",
   "away": "Washington Commanders",
@@ -857,6 +964,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Apertura   Finals",
   "date": "2026-12-27T02:00Z",
   "home": "Cartaginés",
   "away": "Alajuelense",
@@ -865,6 +973,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T03:00Z",
   "home": "Calgary Flames",
   "away": "Vancouver Canucks",
@@ -873,6 +982,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T03:00Z",
   "home": "Los Angeles Kings",
   "away": "Utah Mammoth",
@@ -881,6 +991,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T03:00Z",
   "home": "San Jose Sharks",
   "away": "Vegas Golden Knights",
@@ -889,6 +1000,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T03:30Z",
   "home": "LA Clippers",
   "away": "Memphis Grizzlies",
@@ -897,6 +1009,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-27T04:00Z",
   "home": "Illawarra Hawks",
   "away": "New Zealand Breakers",
@@ -905,6 +1018,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T04:15Z",
   "home": "Melbourne City",
   "away": "Sydney FC ",
@@ -913,6 +1027,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T05:50Z",
   "home": "Adelaide United ",
   "away": "Central Coast Mariners",
@@ -921,6 +1036,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-27T06:00Z",
   "home": "Brisbane Bullets",
   "away": "Cairns Taipans",
@@ -929,6 +1045,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T07:00Z",
   "home": "Melbourne City FC",
   "away": "Auckland FC",
@@ -937,6 +1054,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T09:00Z",
   "home": "Adelaide United FC",
   "away": "Central Coast Mariners FC",
@@ -945,6 +1063,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T11:30Z",
   "home": "Modena",
   "away": "Palermo",
@@ -953,6 +1072,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-27T12:00Z",
   "home": "Heart of Midlothian",
   "away": "Hibernian",
@@ -961,6 +1081,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T12:30Z",
   "home": "Anderlecht",
   "away": "Sint-Truidense",
@@ -969,6 +1090,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-27T14:00Z",
   "home": "Coventry City",
   "away": "Chelsea",
@@ -977,6 +1099,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Arezzo",
   "away": "Vicenza",
@@ -985,6 +1108,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Catanzaro",
   "away": "Empoli",
@@ -993,6 +1117,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Cremonese",
   "away": "Ascoli",
@@ -1001,6 +1126,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Mantova",
   "away": "Padova",
@@ -1009,6 +1135,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Sudtirol",
   "away": "Carrarese",
@@ -1017,6 +1144,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T14:00Z",
   "home": "Virtus Entella",
   "away": "Benevento",
@@ -1025,6 +1153,7 @@
  },
  {
   "sport": "soccer",
+  "league": "International Friendly",
   "date": "2026-12-27T15:00Z",
   "home": "Saudi Arabia",
   "away": "Qatar",
@@ -1033,6 +1162,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T15:00Z",
   "home": "Racing Genk",
   "away": "Lommel SK",
@@ -1041,6 +1171,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-27T15:30Z",
   "home": "Santa Clara",
   "away": "Estrela",
@@ -1049,6 +1180,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "German 1. Bundesliga",
   "date": "2026-12-27T16:00:00",
   "home": "SWD Powervolleys Düren",
   "away": "Barock Volleys MTV Ludwigsburg",
@@ -1057,6 +1189,7 @@
  },
  {
   "sport": "soccer",
+  "league": "League Stage",
   "date": "2026-12-27T16:00Z",
   "home": "Al Nassr",
   "away": "Al Wasl",
@@ -1065,6 +1198,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T16:15Z",
   "home": "Cesena",
   "away": "Pisa",
@@ -1073,6 +1207,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "German 1. Bundesliga",
   "date": "2026-12-27T16:30:00",
   "home": "Volley Goats Mitteldeutschland",
   "away": "Baden Volleys SSC Karlsruhe",
@@ -1081,6 +1216,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-27T16:30Z",
   "home": "Manchester United",
   "away": "Nottingham Forest",
@@ -1089,6 +1225,7 @@
  },
  {
   "sport": "volleyball-men",
+  "league": "Polish PlusLiga",
   "date": "2026-12-27T17:00:00",
   "home": "GKS Katowice",
   "away": "Jastrzębie Barkom",
@@ -1097,6 +1234,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T17:30Z",
   "home": "KAA Gent",
   "away": "Antwerp",
@@ -1105,6 +1243,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "Atlanta Falcons",
   "away": "Tampa Bay Buccaneers",
@@ -1113,6 +1252,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "Miami Dolphins",
   "away": "Los Angeles Chargers",
@@ -1121,6 +1261,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "New Orleans Saints",
   "away": "Arizona Cardinals",
@@ -1129,6 +1270,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "New York Jets",
   "away": "New England Patriots",
@@ -1137,6 +1279,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "Pittsburgh Steelers",
   "away": "Carolina Panthers",
@@ -1145,6 +1288,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T18:00Z",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
@@ -1153,6 +1297,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T18:15Z",
   "home": "KV Mechelen",
   "away": "Zulte-Waregem",
@@ -1161,6 +1306,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-27T18:30Z",
   "home": "Sampdoria",
   "away": "Hellas Verona",
@@ -1169,6 +1315,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-27T19:00Z",
   "home": "Duquesne Dukes",
   "away": "Cleary University Cougars",
@@ -1177,6 +1324,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-27T19:00Z",
   "home": "Crystal Palace",
   "away": "Arsenal",
@@ -1185,6 +1333,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-27T20:00Z",
   "home": "Saint Louis Billikens",
   "away": "Missouri Baptist Spartans",
@@ -1193,6 +1342,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-27T20:00Z",
   "home": "LSU Tigers",
   "away": "Alcorn State Lady Braves",
@@ -1201,6 +1351,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-27T20:00Z",
   "home": "Ole Miss Rebels",
   "away": "Mississippi Valley State Devilettes",
@@ -1209,6 +1360,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T20:00Z",
   "home": "Chicago Blackhawks",
   "away": "Philadelphia Flyers",
@@ -1217,6 +1369,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T20:30Z",
   "home": "Houston Rockets",
   "away": "Oklahoma City Thunder",
@@ -1225,6 +1378,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-27T20:30Z",
   "home": "Sam Houston Bearkats",
   "away": "Our Lady of the Lake Saints",
@@ -1233,6 +1387,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-27T21:00Z",
   "home": "George Mason Patriots",
   "away": "McDaniel Green Terror",
@@ -1241,6 +1396,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T21:05Z",
   "home": "Las Vegas Raiders",
   "away": "Tennessee Titans",
@@ -1249,6 +1405,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-27T21:25Z",
   "home": "Kansas City Chiefs",
   "away": "San Francisco 49ers",
@@ -1257,6 +1414,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T22:00Z",
   "home": "St. Louis Blues",
   "away": "New York Rangers",
@@ -1265,6 +1423,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T23:00Z",
   "home": "Cleveland Cavaliers",
   "away": "Washington Wizards",
@@ -1273,6 +1432,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T23:00Z",
   "home": "Miami Heat",
   "away": "Charlotte Hornets",
@@ -1281,6 +1441,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T23:00Z",
   "home": "New York Knicks",
   "away": "Brooklyn Nets",
@@ -1289,6 +1450,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T23:00Z",
   "home": "Orlando Magic",
   "away": "Milwaukee Bucks",
@@ -1297,6 +1459,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-27T23:00Z",
   "home": "Sacramento Kings",
   "away": "Utah Jazz",
@@ -1305,6 +1468,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-27T23:00Z",
   "home": "Columbus Blue Jackets",
   "away": "Edmonton Oilers",
@@ -1313,6 +1477,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T00:00Z",
   "home": "Detroit Pistons",
   "away": "Portland Trail Blazers",
@@ -1321,6 +1486,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T00:00Z",
   "home": "San Antonio Spurs",
   "away": "Atlanta Hawks",
@@ -1329,6 +1495,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-28T00:00Z",
   "home": "Montreal Canadiens",
   "away": "Dallas Stars",
@@ -1337,6 +1504,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-28T00:00Z",
   "home": "New Jersey Devils",
   "away": "Boston Bruins",
@@ -1345,6 +1513,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-28T00:00Z",
   "home": "New York Islanders",
   "away": "Ottawa Senators",
@@ -1353,6 +1522,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T01:00Z",
   "home": "Denver Nuggets",
   "away": "Indiana Pacers",
@@ -1361,6 +1531,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-28T01:00Z",
   "home": "Anaheim Ducks",
   "away": "Colorado Avalanche",
@@ -1369,6 +1540,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-28T01:20Z",
   "home": "Dallas Cowboys",
   "away": "Jacksonville Jaguars",
@@ -1377,6 +1549,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T01:30Z",
   "home": "Golden State Warriors",
   "away": "Minnesota Timberwolves",
@@ -1385,6 +1558,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T02:00Z",
   "home": "LA Clippers",
   "away": "Philadelphia 76ers",
@@ -1393,6 +1567,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-28T02:00Z",
   "home": "Los Angeles Lakers",
   "away": "Memphis Grizzlies",
@@ -1401,6 +1576,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T06:00Z",
   "home": "Western Sydney ",
   "away": "Canberra United ",
@@ -1409,6 +1585,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T08:00Z",
   "home": "Sydney FC",
   "away": "Macarthur FC",
@@ -1417,6 +1594,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "AFC Fylde",
   "away": "Gateshead",
@@ -1425,6 +1603,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "AFC Hornchurch",
   "away": "Boreham Wood",
@@ -1433,6 +1612,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Altrincham",
   "away": "Barrow",
@@ -1441,6 +1621,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Carlisle United",
   "away": "Hartlepool United",
@@ -1449,6 +1630,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "FC Halifax Town",
   "away": "Scunthorpe United",
@@ -1457,6 +1639,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Sutton United",
   "away": "Southend United",
@@ -1465,6 +1648,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Tamworth",
   "away": "Kidderminster Harriers",
@@ -1473,6 +1657,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Woking",
   "away": "Yeovil Town",
@@ -1481,6 +1666,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-28T15:00Z",
   "home": "Worthing",
   "away": "Aldershot Town",
@@ -1489,6 +1675,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T17:00Z",
   "home": "Drexel Dragons",
   "away": "Cairn Highlanders",
@@ -1497,6 +1684,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T17:00Z",
   "home": "Fairleigh Dickinson Knights",
   "away": "Manhattanville Valiants",
@@ -1505,6 +1693,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T17:00Z",
   "home": "West Georgia Wolves",
   "away": "Auburn Montgomery Senators",
@@ -1513,6 +1702,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T18:00Z",
   "home": "Florida Atlantic Owls",
   "away": "St. Thomas (FL) Bobcats",
@@ -1521,6 +1711,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T18:00Z",
   "home": "Bowling Green Falcons",
   "away": "Fresno State Bulldogs",
@@ -1529,6 +1720,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-28T18:00Z",
   "home": "Maritimo",
   "away": "Braga",
@@ -1537,6 +1729,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-28T18:45Z",
   "home": "Gil Vicente",
   "away": "Arouca",
@@ -1545,6 +1738,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T19:00Z",
   "home": "North Carolina Central Eagles",
   "away": "Truett McConnell Bears",
@@ -1553,6 +1747,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T19:00Z",
   "home": "South Carolina Upstate Spartans",
   "away": "Virginia Lynchburg Dragons",
@@ -1561,6 +1756,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T19:00Z",
   "home": "Florida Gulf Coast Eagles",
   "away": "Florida Tech Panthers",
@@ -1569,6 +1765,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T19:00Z",
   "home": "Jacksonville Dolphins",
   "away": "Fort Lauderdale Eagles",
@@ -1577,6 +1774,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T19:00Z",
   "home": "St. Bonaventure Bonnies",
   "away": "Roberts Wesleyan Redhawks",
@@ -1585,6 +1783,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:00Z",
   "home": "Virginia Tech Hokies",
   "away": "Charleston Cougars",
@@ -1593,6 +1792,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:00Z",
   "home": "Old Dominion Monarchs",
   "away": "Morgan State Lady Bears",
@@ -1601,6 +1801,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:00Z",
   "home": "IU Indianapolis Jaguars",
   "away": "Grace (IN) Lancers",
@@ -1609,6 +1810,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:00Z",
   "home": "St. Thomas Tommies",
   "away": "Wisconsin Superior Yellowjackets",
@@ -1617,6 +1819,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:00Z",
   "home": "Abilene Christian Wildcats",
   "away": "Nelson (TX) Lions",
@@ -1625,6 +1828,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-28T19:00Z",
   "home": "Minnesota Wild",
   "away": "Vegas Golden Knights",
@@ -1633,6 +1837,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T19:30Z",
   "home": "Drexel Dragons",
   "away": "NJIT Highlanders",
@@ -1641,6 +1846,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T20:00Z",
   "home": "Grambling Tigers",
   "away": "College of Biblical Studies Ambassadors",
@@ -1649,6 +1855,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T20:00Z",
   "home": "Southern Jaguars",
   "away": "Southern New Orleans Knights",
@@ -1657,6 +1864,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T20:00Z",
   "home": "Winthrop Eagles",
   "away": "Morris Hornets",
@@ -1665,6 +1873,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T20:00Z",
   "home": "Kentucky Wildcats",
   "away": "Kent State Golden Flashes",
@@ -1673,6 +1882,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T20:00Z",
   "home": "Georgia Lady Bulldogs",
   "away": "Georgia Southern Eagles",
@@ -1681,6 +1891,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-28T20:00Z",
   "home": "Necaxa",
   "away": "Club Atlético Morelia",
@@ -1689,6 +1900,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-28T20:00Z",
   "home": "Tijuana",
   "away": "Puebla",
@@ -1697,6 +1909,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-28T20:45Z",
   "home": "FC Porto",
   "away": "C.D. Nacional",
@@ -1705,6 +1918,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T21:00Z",
   "home": "Mississippi State Bulldogs",
   "away": "Jackson State Lady Tigers",
@@ -1713,6 +1927,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T21:00Z",
   "home": "New Hampshire Wildcats",
   "away": "Stonehill Skyhawks",
@@ -1721,6 +1936,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T22:00Z",
   "home": "UNC Wilmington Seahawks",
   "away": "Columbia (SC) Fighting Koalas",
@@ -1729,6 +1945,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T22:00Z",
   "home": "Longwood Lancers",
   "away": "Lynchburg Hornets",
@@ -1737,6 +1954,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T22:00Z",
   "home": "Portland Pilots",
   "away": "Evergreen State Geoducks",
@@ -1745,6 +1963,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T22:00Z",
   "home": "Old Dominion Monarchs",
   "away": "Charleston Southern Buccaneers",
@@ -1753,6 +1972,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T22:00Z",
   "home": "Monmouth Hawks",
   "away": "Cheyney (PA) Wolves",
@@ -1761,6 +1981,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T22:00Z",
   "home": "Florida Gulf Coast Eagles",
   "away": "New College Mighty Banyans",
@@ -1769,6 +1990,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T22:00Z",
   "home": "Stanford Cardinal",
   "away": "Cal Poly Mustangs",
@@ -1777,6 +1999,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T22:30Z",
   "home": "Dartmouth Big Green",
   "away": "Vermont Catamounts",
@@ -1785,6 +2008,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-28T23:00Z",
   "home": "Towson Tigers",
   "away": "Johns Hopkins Blue Jays",
@@ -1793,6 +2017,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T23:00Z",
   "home": "South Carolina Gamecocks",
   "away": "Gardner-Webb Runnin' Bulldogs",
@@ -1801,6 +2026,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T23:00Z",
   "home": "Duke Blue Devils",
   "away": "Syracuse Orange",
@@ -1809,6 +2035,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T23:00Z",
   "home": "Jacksonville Dolphins",
   "away": "Fort Lauderdale Eagles",
@@ -1817,6 +2044,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-28T23:00Z",
   "home": "Virginia Cavaliers",
   "away": "Norfolk State Spartans",
@@ -1825,6 +2053,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:00Z",
   "home": "Ole Miss Rebels",
   "away": "Jackson State Tigers",
@@ -1833,6 +2062,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:00Z",
   "home": "Kentucky Wildcats",
   "away": "Gardner-Webb Runnin' Bulldogs",
@@ -1841,6 +2071,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:00Z",
   "home": "James Madison Dukes",
   "away": "Notre Dame (MD) Gators",
@@ -1849,6 +2080,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:00Z",
   "home": "Presbyterian Blue Hose",
   "away": "Columbia International Rams",
@@ -1857,6 +2089,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:00Z",
   "home": "High Point Panthers",
   "away": "Pfeiffer Falcons",
@@ -1865,6 +2098,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "Pittsburgh Panthers",
   "away": "Notre Dame Fighting Irish",
@@ -1873,6 +2107,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "Cleveland State Vikings",
   "away": "Defiance Yellow Jackets",
@@ -1881,6 +2116,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "Auburn Tigers",
   "away": "South Alabama Jaguars",
@@ -1889,6 +2125,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "SE Louisiana Lady Lions",
   "away": "Louisiana Christian Wildcats",
@@ -1897,6 +2134,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "Clemson Tigers",
   "away": "Kennesaw State Owls",
@@ -1905,6 +2143,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "West Florida Argonauts",
   "away": "UT Arlington Mavericks",
@@ -1913,6 +2152,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:00Z",
   "home": "Miami Hurricanes",
   "away": "Bethune-Cookman Wildcats",
@@ -1921,6 +2161,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T00:00Z",
   "home": "Buffalo Sabres",
   "away": "Detroit Red Wings",
@@ -1929,6 +2170,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T00:00Z",
   "home": "Florida Panthers",
   "away": "Nashville Predators",
@@ -1937,6 +2179,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T00:00Z",
   "home": "Washington Capitals",
   "away": "Edmonton Oilers",
@@ -1945,6 +2188,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T00:00Z",
   "home": "Carolina Hurricanes",
   "away": "Tampa Bay Lightning",
@@ -1953,6 +2197,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-29T00:30Z",
   "home": "Toronto Raptors",
   "away": "New Orleans Pelicans",
@@ -1961,6 +2206,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:30Z",
   "home": "Texas Tech Red Raiders",
   "away": "Mississippi Valley State Delta Devils",
@@ -1969,6 +2215,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:30Z",
   "home": "Western Kentucky Hilltoppers",
   "away": "Bethel (TN) Wildcats",
@@ -1977,6 +2224,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:30Z",
   "home": "Central Arkansas Bears",
   "away": "Stetson Hatters",
@@ -1985,6 +2233,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T00:30Z",
   "home": "Mississippi State Bulldogs",
   "away": "Campbell Fighting Camels",
@@ -1993,6 +2242,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:30Z",
   "home": "Vanderbilt Commodores",
   "away": "Little Rock Trojans",
@@ -2001,6 +2251,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T00:30Z",
   "home": "Arkansas Razorbacks",
   "away": "UL Monroe Warhawks",
@@ -2009,6 +2260,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-29T01:00Z",
   "home": "Boston Celtics",
   "away": "Cleveland Cavaliers",
@@ -2017,6 +2269,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "LSU Tigers",
   "away": "Washington State Cougars",
@@ -2025,6 +2278,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "South Alabama Jaguars",
   "away": "Mobile Rams",
@@ -2033,6 +2287,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "Northern Arizona Lumberjacks",
   "away": "Benedictine Mesa Redhawks",
@@ -2041,6 +2296,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "Southern Indiana Screaming Eagles",
   "away": "Brescia Bearcats",
@@ -2049,6 +2305,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "Tarleton State Texans",
   "away": "West Florida Argonauts",
@@ -2057,6 +2314,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "Austin Peay Governors",
   "away": "UT Southern Firehawks",
@@ -2065,6 +2323,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T01:00Z",
   "home": "Oklahoma Sooners",
   "away": "UL Monroe Warhawks",
@@ -2073,6 +2332,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T01:00Z",
   "home": "Texas Longhorns",
   "away": "Harvard Crimson",
@@ -2081,6 +2341,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T01:00Z",
   "home": "North Carolina Tar Heels",
   "away": "UNC Wilmington Seahawks",
@@ -2089,6 +2350,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T01:00Z",
   "home": "Winnipeg Jets",
   "away": "San Jose Sharks",
@@ -2097,6 +2359,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2026-12-29T01:15Z",
   "home": "Detroit Lions",
   "away": "New York Giants",
@@ -2105,6 +2368,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-29T02:00Z",
   "home": "Phoenix Suns",
   "away": "Golden State Warriors",
@@ -2113,6 +2377,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T02:00Z",
   "home": "Arizona Wildcats",
   "away": "Incarnate Word Cardinals",
@@ -2121,6 +2386,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T02:00Z",
   "home": "Idaho State Bengals",
   "away": "Northwest Indian RedHawks",
@@ -2129,6 +2395,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T02:00Z",
   "home": "UC Davis Aggies",
   "away": "Pacific Union Pioneers",
@@ -2137,6 +2404,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-29T02:30Z",
   "home": "Vancouver Canucks",
   "away": "Los Angeles Kings",
@@ -2145,6 +2413,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T03:00Z",
   "home": "Washington Huskies",
   "away": "Cornell Big Red",
@@ -2153,6 +2422,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T03:00Z",
   "home": "Santa Clara Broncos",
   "away": "Dominican (CA) Penguins",
@@ -2161,6 +2431,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-29T03:30Z",
   "home": "Denver Nuggets",
   "away": "Minnesota Timberwolves",
@@ -2169,6 +2440,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T05:15Z",
   "home": "Melbourne Victory ",
   "away": "Wellington Phoenix",
@@ -2177,6 +2449,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-29T08:30Z",
   "home": "Sydney Kings",
   "away": "Melbourne United",
@@ -2185,6 +2458,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T08:45Z",
   "home": "Melbourne Victory",
   "away": "Wellington Phoenix",
@@ -2193,6 +2467,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-29T13:00Z",
   "home": "Londrina",
   "away": "Operário MS",
@@ -2201,6 +2476,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T17:00Z",
   "home": "Clemson Tigers",
   "away": "Virginia Cavaliers",
@@ -2209,6 +2485,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T17:00Z",
   "home": "Ohio Bobcats",
   "away": "Ohio Wesleyan Battling Bishops",
@@ -2217,6 +2494,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T18:00Z",
   "home": "Illinois Fighting Illini",
   "away": "Iowa Hawkeyes",
@@ -2225,6 +2503,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T18:00Z",
   "home": "Central Michigan Chippewas",
   "away": "IU Wesleyan Wildcats",
@@ -2233,6 +2512,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T18:00Z",
   "home": "Alabama State Lady Hornets",
   "away": "Rust Bearcats",
@@ -2241,6 +2521,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T18:00Z",
   "home": "Wrexham",
   "away": "Blackburn Rovers",
@@ -2249,6 +2530,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-29T18:45Z",
   "home": "Casa Pia",
   "away": "FC Famalicao",
@@ -2257,6 +2539,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "Houston Cougars",
   "away": "Texas A&M-Corpus Christi Islanders",
@@ -2265,6 +2548,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "UMass Lowell River Hawks",
   "away": "Emerson Lions",
@@ -2273,6 +2557,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "UNC Asheville Bulldogs",
   "away": "Spartanburg Methodist Pioneers",
@@ -2281,6 +2566,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "Delaware Blue Hens",
   "away": "Georgian Court Lions",
@@ -2289,6 +2575,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "NJIT Highlanders",
   "away": "Saint Elizabeth Eagles",
@@ -2297,6 +2584,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "Bryant Bulldogs",
   "away": "Harvard Crimson",
@@ -2305,6 +2593,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "Dartmouth Big Green",
   "away": "Stonehill Skyhawks",
@@ -2313,6 +2602,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T19:00Z",
   "home": "Oklahoma State Cowboys",
   "away": "Houston Christian Huskies",
@@ -2321,6 +2611,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "Delaware State Hornets",
   "away": "Notre Dame (MD) Gators",
@@ -2329,6 +2620,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "North Carolina A&T Aggies",
   "away": "Lander Senators",
@@ -2337,6 +2629,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "Elon Phoenix",
   "away": "North Carolina Wesleyan Battling Bishops",
@@ -2345,6 +2638,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "Chicago State Cougars",
   "away": "Howard Bison",
@@ -2353,6 +2647,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "North Florida Ospreys",
   "away": "Tarleton State Texans",
@@ -2361,6 +2656,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T19:00Z",
   "home": "Marist Red Foxes",
   "away": "Mount St. Mary's Mountaineers",
@@ -2369,6 +2665,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:00Z",
   "home": "Forest Green Rovers",
   "away": "Solihull Moors",
@@ -2377,6 +2674,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-29T19:30Z",
   "home": "Hull City",
   "away": "Leeds United",
@@ -2385,6 +2683,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-29T19:30Z",
   "home": "Tottenham Hotspur",
   "away": "Brighton & Hove Albion",
@@ -2393,6 +2692,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Bristol City",
   "away": "Stoke City",
@@ -2401,6 +2701,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Burnley",
   "away": "Lincoln City",
@@ -2409,6 +2710,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Derby County",
   "away": "Sheffield United",
@@ -2417,6 +2719,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Middlesbrough",
   "away": "Bolton Wanderers",
@@ -2425,6 +2728,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Millwall",
   "away": "Portsmouth",
@@ -2433,6 +2737,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Norwich City",
   "away": "Charlton Athletic",
@@ -2441,6 +2746,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Swansea City",
   "away": "Queens Park Rangers",
@@ -2449,6 +2755,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Watford",
   "away": "Wolverhampton Wanderers",
@@ -2457,6 +2764,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "West Bromwich Albion",
   "away": "Preston North End",
@@ -2465,6 +2773,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "AFC Wimbledon",
   "away": "Luton Town",
@@ -2473,6 +2782,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Barnsley",
   "away": "Burton Albion",
@@ -2481,6 +2791,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Blackpool",
   "away": "Bradford City",
@@ -2489,6 +2800,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Bromley",
   "away": "Oxford United",
@@ -2497,6 +2809,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Cambridge United",
   "away": "Doncaster Rovers",
@@ -2505,6 +2818,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Leyton Orient",
   "away": "Leicester City",
@@ -2513,6 +2827,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Plymouth Argyle",
   "away": "Milton Keynes Dons",
@@ -2521,6 +2836,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Sheffield Wednesday",
   "away": "Mansfield Town",
@@ -2529,6 +2845,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Stockport County",
   "away": "Huddersfield Town",
@@ -2537,6 +2854,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Wigan Athletic",
   "away": "Notts County",
@@ -2545,6 +2863,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Wycombe Wanderers",
   "away": "Stevenage",
@@ -2553,6 +2872,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Accrington Stanley",
   "away": "Rotherham United",
@@ -2561,6 +2881,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Colchester United",
   "away": "Crawley Town",
@@ -2569,6 +2890,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Crewe Alexandra",
   "away": "Tranmere Rovers",
@@ -2577,6 +2899,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Gillingham",
   "away": "Barnet",
@@ -2585,6 +2908,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Grimsby Town",
   "away": "Oldham Athletic",
@@ -2593,6 +2917,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Newport County",
   "away": "Shrewsbury Town",
@@ -2601,6 +2926,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Northampton Town",
   "away": "Cheltenham Town",
@@ -2609,6 +2935,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Port Vale",
   "away": "Bristol Rovers",
@@ -2617,6 +2944,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Rochdale",
   "away": "Salford City",
@@ -2625,6 +2953,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Swindon Town",
   "away": "Exeter City",
@@ -2633,6 +2962,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Walsall",
   "away": "Chesterfield",
@@ -2641,6 +2971,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "York City",
   "away": "Fleetwood Town",
@@ -2649,6 +2980,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Boston United",
   "away": "Harrogate Town",
@@ -2657,6 +2989,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T19:45Z",
   "home": "Wealdstone",
   "away": "Eastleigh",
@@ -2665,6 +2998,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T20:00Z",
   "home": "Ohio Bobcats",
   "away": "Bryant & Stratton (OH) Bobcats",
@@ -2673,6 +3007,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Wisconsin Badgers",
   "away": "USC Trojans",
@@ -2681,6 +3016,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Sam Houston Bearkats",
   "away": "UNT Dallas Trailblazers",
@@ -2689,6 +3025,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Texas Southern Tigers",
   "away": "Southern Arkansas Muleriders",
@@ -2697,6 +3034,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Valparaiso Beacons",
   "away": "Indiana State Sycamores",
@@ -2705,6 +3043,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Fairleigh Dickinson Knights",
   "away": "Bloomfield Deacons",
@@ -2713,6 +3052,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T20:00Z",
   "home": "Towson Tigers",
   "away": "Maryland Eastern Shore Hawks",
@@ -2721,6 +3061,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T20:00Z",
   "home": "Birmingham City",
   "away": "Cardiff City",
@@ -2729,6 +3070,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-29T20:00Z",
   "home": "Tigres UANL",
   "away": "Club Jaiba Brava",
@@ -2737,6 +3079,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T20:00Z",
   "home": "Reading",
   "away": "Peterborough United",
@@ -2745,6 +3088,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-29T20:15Z",
   "home": "Everton",
   "away": "Manchester City",
@@ -2753,6 +3097,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-29T20:15Z",
   "home": "Southampton",
   "away": "West Ham United",
@@ -2761,6 +3106,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T20:30Z",
   "home": "Central Michigan Chippewas",
   "away": "Michigan Dearborn Wolves",
@@ -2769,6 +3115,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-29T20:45Z",
   "home": "Benfica",
   "away": "Sporting CP",
@@ -2777,6 +3124,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T22:00Z",
   "home": "Texas Southern Tigers",
   "away": "Texas A&M-San Antonio Jaguars",
@@ -2785,6 +3133,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T22:00Z",
   "home": "Cincinnati Bearcats",
   "away": "Bethune-Cookman Wildcats",
@@ -2793,6 +3142,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "Florida Gators",
   "away": "Long Island University Sharks",
@@ -2801,6 +3151,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "Rutgers Scarlet Knights",
   "away": "Delaware State Hornets",
@@ -2809,6 +3160,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "South Carolina Gamecocks",
   "away": "South Carolina State Bulldogs",
@@ -2817,6 +3169,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "UMBC Retrievers",
   "away": "Coppin State Eagles",
@@ -2825,6 +3178,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "Florida State Seminoles",
   "away": "Syracuse Orange",
@@ -2833,6 +3187,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "Brown Bears",
   "away": "Maine Black Bears",
@@ -2841,6 +3196,16 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
+  "date": "2026-12-29T23:00Z",
+  "home": "Binghamton Bearcats",
+  "away": "Marywood Pacers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:00Z",
   "home": "Bowling Green Falcons",
   "away": "Aquinas Saints",
@@ -2849,6 +3214,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Michigan Wolverines",
   "away": "Michigan State Spartans",
@@ -2857,6 +3223,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Penn State Lady Lions",
   "away": "Purdue Boilermakers",
@@ -2865,6 +3232,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Mercyhurst Lakers",
   "away": "Allegheny Gators",
@@ -2873,6 +3241,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Saint Peter's Peacocks",
   "away": "Manhattan Jaspers",
@@ -2881,6 +3250,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Iona Gaels",
   "away": "Merrimack Warriors",
@@ -2889,6 +3259,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Siena Saints",
   "away": "Fairfield Stags",
@@ -2897,6 +3268,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Buffalo Bulls",
   "away": "Cornell Big Red",
@@ -2905,6 +3277,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Chattanooga Mocs",
   "away": "Samford Bulldogs",
@@ -2913,6 +3286,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:00Z",
   "home": "Western Carolina Catamounts",
   "away": "Mercer Bears",
@@ -2921,14 +3295,7 @@
  },
  {
   "sport": "nba-ncaa",
-  "date": "2026-12-29T23:07Z",
-  "home": "Binghamton Bearcats",
-  "away": "Marywood Pacers",
-  "home_percent": null,
-  "draw_percent": null
- },
- {
-  "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:30Z",
   "home": "Nicholls Colonels",
   "away": "College of Biblical Studies Ambassadors",
@@ -2937,6 +3304,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:30Z",
   "home": "UAlbany Great Danes",
   "away": "Columbia Lions",
@@ -2945,6 +3313,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-29T23:30Z",
   "home": "Maryland Terrapins",
   "away": "Radford Highlanders",
@@ -2953,6 +3322,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:30Z",
   "home": "Ohio State Buckeyes",
   "away": "Oregon Ducks",
@@ -2961,6 +3331,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:30Z",
   "home": "Eastern Michigan Eagles",
   "away": "Davenport Panthers",
@@ -2969,6 +3340,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-29T23:30Z",
   "home": "Quinnipiac Bobcats",
   "away": "Rider Broncs",
@@ -2977,6 +3349,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T00:00Z",
   "home": "Atlanta Hawks",
   "away": "Chicago Bulls",
@@ -2985,6 +3358,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T00:00Z",
   "home": "Charlotte Hornets",
   "away": "Orlando Magic",
@@ -2993,6 +3367,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T00:00Z",
   "home": "Indiana Pacers",
   "away": "LA Clippers",
@@ -3001,6 +3376,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Illinois Fighting Illini",
   "away": "Seattle U Redhawks",
@@ -3009,6 +3385,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Tennessee Volunteers",
   "away": "Norfolk State Spartans",
@@ -3017,6 +3394,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Miami (OH) RedHawks",
   "away": "Union Commonwealth (KY) Bulldogs",
@@ -3025,6 +3403,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Villanova Wildcats",
   "away": "Fairleigh Dickinson Knights",
@@ -3033,6 +3412,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Hofstra Pride",
   "away": "Molloy Lions",
@@ -3041,6 +3421,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Central Connecticut Blue Devils",
   "away": "Elms Blazers",
@@ -3049,6 +3430,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "UNLV Rebels",
   "away": "Westminster (UT) Griffins",
@@ -3057,6 +3439,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Rider Broncs",
   "away": "Quinnipiac Bobcats",
@@ -3065,6 +3448,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Fairfield Stags",
   "away": "Siena Saints",
@@ -3073,6 +3457,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Belmont Bruins",
   "away": "Northern Iowa Panthers",
@@ -3081,6 +3466,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Indiana State Sycamores",
   "away": "Drake Bulldogs",
@@ -3089,6 +3475,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Merrimack Warriors",
   "away": "Iona Gaels",
@@ -3097,6 +3484,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Mount St. Mary's Mountaineers",
   "away": "Marist Red Foxes",
@@ -3105,6 +3493,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Vermont Catamounts",
   "away": "Western New England Golden Bears",
@@ -3113,6 +3502,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Le Moyne Dolphins",
   "away": "SUNY ESF Mighty Oaks",
@@ -3121,6 +3511,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Massachusetts Minutemen",
   "away": "Akron Zips",
@@ -3129,6 +3520,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Ball State Cardinals",
   "away": "East West Phantoms",
@@ -3137,6 +3529,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Baylor Bears",
   "away": "Mississippi Valley State Delta Devils",
@@ -3145,6 +3538,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:00Z",
   "home": "Georgia Bulldogs",
   "away": "North Florida Ospreys",
@@ -3153,6 +3547,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Toledo Rockets",
   "away": "Saginaw Valley State Cardinals",
@@ -3161,6 +3556,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Alabama A&M Bulldogs",
   "away": "Allen Yellow Jackets",
@@ -3169,6 +3565,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Southern Illinois Salukis",
   "away": "Murray State Racers",
@@ -3177,6 +3574,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Indiana Hoosiers",
   "away": "Rutgers Scarlet Knights",
@@ -3185,6 +3583,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Columbia Lions",
   "away": "Oregon State Beavers",
@@ -3193,6 +3592,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Louisiana Ragin' Cajuns",
   "away": "Dillard Blue Devils",
@@ -3201,6 +3601,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "Stetson Hatters",
   "away": "Central Arkansas Sugar Bears",
@@ -3209,6 +3610,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "UNC Greensboro Spartans",
   "away": "Furman Paladins",
@@ -3217,6 +3619,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:00Z",
   "home": "East Tennessee State Buccaneers",
   "away": "Tennessee Tech Golden Eagles",
@@ -3225,6 +3628,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T00:00Z",
   "home": "Montreal Canadiens",
   "away": "Columbus Blue Jackets",
@@ -3233,6 +3637,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T00:00Z",
   "home": "Ottawa Senators",
   "away": "Dallas Stars",
@@ -3241,6 +3646,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T00:00Z",
   "home": "Tampa Bay Lightning",
   "away": "Nashville Predators",
@@ -3249,6 +3655,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T00:00Z",
   "home": "New York Rangers",
   "away": "Detroit Red Wings",
@@ -3257,6 +3664,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T00:00Z",
   "home": "Pittsburgh Penguins",
   "away": "Carolina Hurricanes",
@@ -3265,6 +3673,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:30Z",
   "home": "Stephen F. Austin Lumberjacks",
   "away": "Northwestern State Demons",
@@ -3273,6 +3682,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T00:30Z",
   "home": "San José State Spartans",
   "away": "Lincoln (CA) Oaklanders",
@@ -3281,6 +3691,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:30Z",
   "home": "Western Kentucky Lady Toppers",
   "away": "Arkansas Tech Wonder Boys",
@@ -3289,6 +3700,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T00:30Z",
   "home": "Illinois State Redbirds",
   "away": "Belmont Bruins",
@@ -3297,6 +3709,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T01:00Z",
   "home": "Dallas Mavericks",
   "away": "Miami Heat",
@@ -3305,6 +3718,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T01:00Z",
   "home": "Memphis Grizzlies",
   "away": "San Antonio Spurs",
@@ -3313,6 +3727,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T01:00Z",
   "home": "Oklahoma City Thunder",
   "away": "Milwaukee Bucks",
@@ -3321,6 +3736,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Texas Longhorns",
   "away": "East Texas A&M Lions",
@@ -3329,6 +3745,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Michigan State Spartans",
   "away": "Pennsylvania Quakers",
@@ -3337,6 +3754,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Vanderbilt Commodores",
   "away": "Alcorn State Braves",
@@ -3345,6 +3763,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Kansas Jayhawks",
   "away": "LSU New Orleans Privateers",
@@ -3353,6 +3772,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Miami Hurricanes",
   "away": "NC State Wolfpack",
@@ -3361,6 +3781,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Texas A&M Aggies",
   "away": "Prairie View A&M Panthers",
@@ -3369,6 +3790,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Arkansas Razorbacks",
   "away": "UT Rio Grande Valley Vaqueros",
@@ -3377,6 +3799,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Murray State Racers",
   "away": "UIC Flames",
@@ -3385,6 +3808,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Evansville Purple Aces",
   "away": "Illinois State Redbirds",
@@ -3393,6 +3817,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Northwestern Wildcats",
   "away": "Chicago State Cougars",
@@ -3401,6 +3826,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "TCU Horned Frogs",
   "away": "Oral Roberts Golden Eagles",
@@ -3409,6 +3835,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Santa Clara Broncos",
   "away": "Dominican (CA) Penguins",
@@ -3417,6 +3844,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Minnesota Golden Gophers",
   "away": "UTSA Roadrunners",
@@ -3425,6 +3853,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Grand Canyon Lopes",
   "away": "Justice Lions",
@@ -3433,6 +3862,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Kansas State Wildcats",
   "away": "Omaha Mavericks",
@@ -3441,6 +3871,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Iowa State Cyclones",
   "away": "New Hampshire Wildcats",
@@ -3449,6 +3880,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:00Z",
   "home": "Colorado Buffaloes",
   "away": "Denver Pioneers",
@@ -3457,6 +3889,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T01:00Z",
   "home": "Nebraska Cornhuskers",
   "away": "Washington Huskies",
@@ -3465,6 +3898,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T01:00Z",
   "home": "UIC Flames",
   "away": "Evansville Purple Aces",
@@ -3473,6 +3907,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T01:00Z",
   "home": "Chicago Blackhawks",
   "away": "Vegas Golden Knights",
@@ -3481,6 +3916,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T01:00Z",
   "home": "Calgary Flames",
   "away": "San Jose Sharks",
@@ -3489,6 +3925,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:30Z",
   "home": "Auburn Tigers",
   "away": "Morgan State Bears",
@@ -3497,6 +3934,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T01:30Z",
   "home": "Iowa Hawkeyes",
   "away": "South Dakota Coyotes",
@@ -3505,6 +3943,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "Utah State Aggies",
   "away": "Pacific Tigers",
@@ -3513,6 +3952,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "New Mexico Lobos",
   "away": "Northern New Mexico Eagles",
@@ -3521,6 +3961,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "UTEP Miners",
   "away": "New Mexico Highlands Cowboys",
@@ -3529,6 +3970,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "UC Irvine Anteaters",
   "away": "Fresno State Bulldogs",
@@ -3537,6 +3979,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "Boise State Broncos",
   "away": "Lamar Cardinals",
@@ -3545,6 +3988,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "Bradley Braves",
   "away": "Valparaiso Beacons",
@@ -3553,6 +3997,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T02:00Z",
   "home": "Arizona State Sun Devils",
   "away": "Southern Illinois Salukis",
@@ -3561,6 +4006,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T02:00Z",
   "home": "San Diego State Aztecs",
   "away": "Point Loma Nazarene Sea Lions",
@@ -3569,6 +4015,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T02:00Z",
   "home": "Colorado Avalanche",
   "away": "St. Louis Blues",
@@ -3577,6 +4024,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T02:00Z",
   "home": "Utah Mammoth",
   "away": "New Jersey Devils",
@@ -3585,6 +4033,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T02:40Z",
   "home": "Seattle Kraken",
   "away": "Philadelphia Flyers",
@@ -3593,6 +4042,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T03:00Z",
   "home": "Portland Trail Blazers",
   "away": "Brooklyn Nets",
@@ -3601,6 +4051,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T03:00Z",
   "home": "Sacramento Kings",
   "away": "Philadelphia 76ers",
@@ -3609,6 +4060,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "UCLA Bruins",
   "away": "San Diego State Aztecs",
@@ -3617,6 +4069,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "San Francisco Dons",
   "away": "Yale Bulldogs",
@@ -3625,6 +4078,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "Loyola Marymount Lions",
   "away": "Pepperdine Waves",
@@ -3633,6 +4087,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "Saint Mary's Gaels",
   "away": "Princeton Tigers",
@@ -3641,6 +4096,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "Nevada Wolf Pack",
   "away": "South Dakota State Jackrabbits",
@@ -3649,6 +4105,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "Utah Utes",
   "away": "Air Force Falcons",
@@ -3657,6 +4114,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T03:00Z",
   "home": "Alabama Crimson Tide",
   "away": "Samford Bulldogs",
@@ -3665,6 +4123,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T03:00Z",
   "home": "Anaheim Ducks",
   "away": "Toronto Maple Leafs",
@@ -3673,6 +4132,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-30T03:30Z",
   "home": "Los Angeles Lakers",
   "away": "Houston Rockets",
@@ -3681,6 +4141,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-30T05:50Z",
   "home": "Brisbane Roar",
   "away": "Perth Glory",
@@ -3689,6 +4150,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-30T08:30Z",
   "home": "Brisbane Bullets",
   "away": "Adelaide 36ers",
@@ -3697,6 +4159,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-30T08:40Z",
   "home": "Brisbane Roar FC",
   "away": "Perth Glory FC",
@@ -3705,6 +4168,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T17:00Z",
   "home": "Michigan Wolverines",
   "away": "Toledo Rockets",
@@ -3713,6 +4177,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T17:00Z",
   "home": "George Mason Patriots",
   "away": "Dayton Flyers",
@@ -3721,6 +4186,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T18:00Z",
   "home": "Western Carolina Catamounts",
   "away": "Chattanooga Mocs",
@@ -3729,6 +4195,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T18:00Z",
   "home": "Temple Owls",
   "away": "Charlotte 49ers",
@@ -3737,6 +4204,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T18:00Z",
   "home": "Lafayette Leopards",
   "away": "Navy Midshipmen",
@@ -3745,6 +4213,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T18:00Z",
   "home": "Seton Hall Pirates",
   "away": "Creighton Bluejays",
@@ -3753,6 +4222,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T18:00Z",
   "home": "ABC",
   "away": "Campinense PB",
@@ -3761,6 +4231,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T18:00Z",
   "home": "América Mineiro",
   "away": "Democrata SL",
@@ -3769,6 +4240,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T18:00Z",
   "home": "Tijuana",
   "away": "FC Juárez",
@@ -3777,6 +4249,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T18:30Z",
   "home": "Botafogo PB",
   "away": "Santa Cruz de Natal",
@@ -3785,6 +4258,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Nebraska Cornhuskers",
   "away": "New Haven Chargers",
@@ -3793,6 +4267,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Western Illinois Leathernecks",
   "away": "Culver Stockton Wildcats",
@@ -3801,6 +4276,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Rice Owls",
   "away": "Temple Owls",
@@ -3809,6 +4285,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Holy Cross Crusaders",
   "away": "Army Black Knights",
@@ -3817,6 +4294,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Loyola Maryland Greyhounds",
   "away": "Boston University Terriers",
@@ -3825,6 +4303,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T19:00Z",
   "home": "Notre Dame Fighting Irish",
   "away": "Stanford Cardinal",
@@ -3833,6 +4312,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T19:00Z",
   "home": "Delaware Blue Hens",
   "away": "Saint Francis Red Wolves",
@@ -3841,6 +4321,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T19:00Z",
   "home": "Longwood Lancers",
   "away": "Presbyterian Blue Hose",
@@ -3849,6 +4330,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T19:00Z",
   "home": "Wagner Seahawks",
   "away": "SUNY New Paltz Hawks",
@@ -3857,6 +4339,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T19:00Z",
   "home": "Colgate Raiders",
   "away": "Bucknell Bison",
@@ -3865,6 +4348,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T19:00Z",
   "home": "Lehigh Mountain Hawks",
   "away": "American University Eagles",
@@ -3873,6 +4357,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T19:00Z",
   "home": "Sampaio Corrêa",
   "away": "Maranhao",
@@ -3881,6 +4366,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T19:30Z",
   "home": "Coventry City",
   "away": "Brentford",
@@ -3889,6 +4375,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T19:30Z",
   "home": "Crystal Palace",
   "away": "AFC Bournemouth",
@@ -3897,6 +4384,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T19:30Z",
   "home": "Fulham",
   "away": "Arsenal",
@@ -3905,6 +4393,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T19:30Z",
   "home": "Manchester United",
   "away": "Sunderland",
@@ -3913,6 +4402,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T19:30Z",
   "home": "Newcastle United",
   "away": "Nottingham Forest",
@@ -3921,6 +4411,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "Aberdeen",
   "away": "Motherwell",
@@ -3929,6 +4420,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "Dundee United",
   "away": "Celtic",
@@ -3937,6 +4429,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "Hibernian",
   "away": "St Mirren",
@@ -3945,6 +4438,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "Kilmarnock",
   "away": "Falkirk",
@@ -3953,6 +4447,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "Rangers",
   "away": "Dundee",
@@ -3961,6 +4456,7 @@
  },
  {
   "sport": "soccer",
+  "league": "First Phase",
   "date": "2026-12-30T19:45Z",
   "home": "St Johnstone",
   "away": "Heart of Midlothian",
@@ -3969,6 +4465,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T20:00Z",
   "home": "Colorado State Rams",
   "away": "South Dakota Mines Hardrockers",
@@ -3977,6 +4474,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "América",
   "away": "Santos",
@@ -3985,6 +4483,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Anápolis",
   "away": "Ceilândia",
@@ -3993,6 +4492,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "ASA",
   "away": "Guarany SE",
@@ -4001,6 +4501,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Caxias do Sul",
   "away": "Passo Fundo",
@@ -4009,6 +4510,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Goiás",
   "away": "Aparecidense",
@@ -4017,6 +4519,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Goiatuba EC",
   "away": "SE Gama",
@@ -4025,6 +4528,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Ponte Preta",
   "away": "Uniao Barbarense",
@@ -4033,6 +4537,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T20:00Z",
   "home": "Uberlândia",
   "away": "CRAC",
@@ -4041,6 +4546,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T20:15Z",
   "home": "Aston Villa",
   "away": "Liverpool",
@@ -4049,6 +4555,7 @@
  },
  {
   "sport": "soccer",
+  "league": "English Premier League",
   "date": "2026-12-30T20:15Z",
   "home": "Ipswich Town",
   "away": "Chelsea",
@@ -4057,6 +4564,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Portuguese Primeira Liga",
   "date": "2026-12-30T20:15Z",
   "home": "Estoril",
   "away": "Alverca",
@@ -4065,6 +4573,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T21:00Z",
   "home": "Ohio State Buckeyes",
   "away": "Oregon Ducks",
@@ -4073,6 +4582,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T21:00Z",
   "home": "Navy Midshipmen",
   "away": "Lafayette Leopards",
@@ -4081,6 +4591,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T21:00Z",
   "home": "DePaul Blue Demons",
   "away": "Seton Hall Pirates",
@@ -4089,6 +4600,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T21:00Z",
   "home": "North Carolina Tar Heels",
   "away": "California Golden Bears",
@@ -4097,6 +4609,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T21:00Z",
   "home": "Maryland Terrapins",
   "away": "Minnesota Golden Gophers",
@@ -4105,6 +4618,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T21:00Z",
   "home": "Florida A&M Rattlers",
   "away": "Fort Lauderdale Eagles",
@@ -4113,6 +4627,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T21:00Z",
   "home": "Utah Utes",
   "away": "Houston Cougars",
@@ -4121,6 +4636,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-30T21:00Z",
   "home": "New York Islanders",
   "away": "Washington Capitals",
@@ -4129,6 +4645,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T21:30Z",
   "home": "Lehigh Mountain Hawks",
   "away": "American University Eagles",
@@ -4137,6 +4654,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T21:30Z",
   "home": "Western Illinois Leathernecks",
   "away": "Culver Stockton Wildcats",
@@ -4145,6 +4663,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T21:30Z",
   "home": "Ypiranga",
   "away": "São Luiz-RS",
@@ -4153,6 +4672,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T22:00Z",
   "home": "Yale Bulldogs",
   "away": "New Haven Chargers",
@@ -4161,6 +4681,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Providence Friars",
   "away": "St. John's Red Storm",
@@ -4169,6 +4690,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Purdue Boilermakers",
   "away": "USC Trojans",
@@ -4177,6 +4699,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Alabama State Hornets",
   "away": "Talladega Tornadoes",
@@ -4185,6 +4708,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Youngstown State Penguins",
   "away": "Northern Illinois Huskies",
@@ -4193,6 +4717,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Wofford Terriers",
   "away": "Tennessee Tech Golden Eagles",
@@ -4201,6 +4726,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "VMI Keydets",
   "away": "Furman Paladins",
@@ -4209,6 +4735,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-30T23:00Z",
   "home": "Mercer Bears",
   "away": "East Tennessee State Buccaneers",
@@ -4217,6 +4744,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "VCU Rams",
   "away": "St. Bonaventure Bonnies",
@@ -4225,6 +4753,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Rhode Island Rams",
   "away": "Fordham Rams",
@@ -4233,6 +4762,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Richmond Spiders",
   "away": "Duquesne Dukes",
@@ -4241,6 +4771,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "East Carolina Pirates",
   "away": "Rice Owls",
@@ -4249,6 +4780,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Winthrop Eagles",
   "away": "High Point Panthers",
@@ -4257,6 +4789,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Butler Bulldogs",
   "away": "St. John's Red Storm",
@@ -4265,6 +4798,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Le Moyne Dolphins",
   "away": "Marywood Pacers",
@@ -4273,6 +4807,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Boston University Terriers",
   "away": "Loyola Maryland Greyhounds",
@@ -4281,6 +4816,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "Army Black Knights",
   "away": "Holy Cross Crusaders",
@@ -4289,6 +4825,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "SIU Edwardsville Cougars",
   "away": "Lindenwood Lions",
@@ -4297,6 +4834,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:00Z",
   "home": "North Dakota State Bison",
   "away": "Dordt Defenders",
@@ -4305,6 +4843,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-30T23:00Z",
   "home": "Treze",
   "away": "Palmeira",
@@ -4313,6 +4852,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "La Salle Explorers",
   "away": "George Washington Revolutionaries",
@@ -4321,6 +4861,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "Ball State Cardinals",
   "away": "Fresno State Bulldogs",
@@ -4329,6 +4870,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "South Carolina Upstate Spartans",
   "away": "UNC Asheville Bulldogs",
@@ -4337,6 +4879,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "Cincinnati Bearcats",
   "away": "UCF Knights",
@@ -4345,6 +4888,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "UT Martin Skyhawks",
   "away": "Morehead State Eagles",
@@ -4353,6 +4897,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-30T23:30Z",
   "home": "Kansas City Roos",
   "away": "Saint Mary (KS) Spires",
@@ -4361,6 +4906,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T00:00Z",
   "home": "Detroit Pistons",
   "away": "New Orleans Pelicans",
@@ -4369,6 +4915,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Florida A&M Rattlers",
   "away": "Thomas Night Hawks",
@@ -4377,6 +4924,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Fordham Rams",
   "away": "Saint Louis Billikens",
@@ -4385,6 +4933,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "George Mason Patriots",
   "away": "Richmond Spiders",
@@ -4393,6 +4942,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Saint Joseph's Hawks",
   "away": "Rhode Island Rams",
@@ -4401,6 +4951,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Dayton Flyers",
   "away": "La Salle Explorers",
@@ -4409,6 +4960,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Duquesne Dukes",
   "away": "Davidson Wildcats",
@@ -4417,6 +4969,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Alabama A&M Bulldogs",
   "away": "William Carey Crusaders",
@@ -4425,6 +4978,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Bucknell Bison",
   "away": "Colgate Raiders",
@@ -4433,6 +4987,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Purdue Fort Wayne Mastodons",
   "away": "Robert Morris Colonials",
@@ -4441,6 +4996,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Cleveland State Vikings",
   "away": "Wright State Raiders",
@@ -4449,6 +5005,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Northern Kentucky Norse",
   "away": "IU Indianapolis Jaguars",
@@ -4457,6 +5014,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Detroit Mercy Titans",
   "away": "Milwaukee Panthers",
@@ -4465,6 +5023,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "Oakland Golden Grizzlies",
   "away": "Green Bay Phoenix",
@@ -4473,6 +5032,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:00Z",
   "home": "UNC Greensboro Spartans",
   "away": "The Citadel Bulldogs",
@@ -4481,6 +5041,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "West Virginia Mountaineers",
   "away": "Kansas Jayhawks",
@@ -4489,6 +5050,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Davidson Wildcats",
   "away": "Loyola Chicago Ramblers",
@@ -4497,6 +5059,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Florida Atlantic Owls",
   "away": "UTSA Roadrunners",
@@ -4505,6 +5068,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Radford Highlanders",
   "away": "Gardner-Webb Runnin' Bulldogs",
@@ -4513,6 +5077,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Villanova Wildcats",
   "away": "Georgetown Hoyas",
@@ -4521,6 +5086,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Baylor Bears",
   "away": "Texas Tech Lady Raiders",
@@ -4529,6 +5095,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Oklahoma State Cowgirls",
   "away": "Arizona Wildcats",
@@ -4537,6 +5104,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Bradley Braves",
   "away": "Drake Bulldogs",
@@ -4545,6 +5113,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "North Dakota Fighting Hawks",
   "away": "Buena Vista Beavers",
@@ -4553,6 +5122,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:00Z",
   "home": "Troy Trojans",
   "away": "Marshall Thundering Herd",
@@ -4561,6 +5131,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T00:00Z",
   "home": "Florida Panthers",
   "away": "Buffalo Sabres",
@@ -4569,6 +5140,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T00:30Z",
   "home": "Toronto Raptors",
   "away": "Washington Wizards",
@@ -4577,6 +5149,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:30Z",
   "home": "Georgia Tech Yellow Jackets",
   "away": "Duke Blue Devils",
@@ -4585,6 +5158,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:30Z",
   "home": "UAB Blazers",
   "away": "Tulane Green Wave",
@@ -4593,6 +5167,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T00:30Z",
   "home": "Samford Bulldogs",
   "away": "Covenant Fighting Scots",
@@ -4601,6 +5176,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:30Z",
   "home": "Iowa State Cyclones",
   "away": "TCU Horned Frogs",
@@ -4609,6 +5185,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:30Z",
   "home": "Tulane Green Wave",
   "away": "Wichita State Shockers",
@@ -4617,6 +5194,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:30Z",
   "home": "North Texas Mean Green",
   "away": "South Florida Bulls",
@@ -4625,6 +5203,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T00:30Z",
   "home": "Omaha Mavericks",
   "away": "Mount Marty Lancers",
@@ -4633,6 +5212,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T00:30Z",
   "home": "Boston Bruins",
   "away": "Edmonton Oilers",
@@ -4641,6 +5221,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T01:00Z",
   "home": "Chicago Bulls",
   "away": "Boston Celtics",
@@ -4649,6 +5230,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Tulsa Golden Hurricane",
   "away": "South Florida Bulls",
@@ -4657,6 +5239,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "St. Bonaventure Bonnies",
   "away": "VCU Rams",
@@ -4665,6 +5248,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Loyola Chicago Ramblers",
   "away": "George Washington Revolutionaries",
@@ -4673,6 +5257,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Little Rock Trojans",
   "away": "Stetson Hatters",
@@ -4681,6 +5266,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Wisconsin Badgers",
   "away": "Colorado State Rams",
@@ -4689,6 +5275,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Georgetown Hoyas",
   "away": "Xavier Musketeers",
@@ -4697,6 +5284,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:00Z",
   "home": "Virginia Tech Hokies",
   "away": "Louisville Cardinals",
@@ -4705,6 +5293,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:00Z",
   "home": "Colorado Buffaloes",
   "away": "Arizona State Sun Devils",
@@ -4713,6 +5302,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:00Z",
   "home": "Saint Louis Billikens",
   "away": "Saint Joseph's Hawks",
@@ -4721,6 +5311,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:00Z",
   "home": "Oral Roberts Golden Eagles",
   "away": "Oklahoma Wesleyan Eagles",
@@ -4729,6 +5320,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:00Z",
   "home": "Arkansas State Red Wolves",
   "away": "James Madison Dukes",
@@ -4737,6 +5329,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:00Z",
   "home": "Texas State Bobcats",
   "away": "Brown Bears",
@@ -4745,6 +5338,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T01:30Z",
   "home": "Kansas City Roos",
   "away": "Lincoln (MO) Blue Tigers",
@@ -4753,6 +5347,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T01:30Z",
   "home": "Air Force Falcons",
   "away": "Wyoming Cowgirls",
@@ -4761,6 +5356,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T02:00Z",
   "home": "Phoenix Suns",
   "away": "Philadelphia 76ers",
@@ -4769,6 +5365,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T02:00Z",
   "home": "Utah Jazz",
   "away": "New York Knicks",
@@ -4777,6 +5374,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T02:00Z",
   "home": "North Dakota Fighting Hawks",
   "away": "Minnesota Morris Cougars",
@@ -4785,6 +5383,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T02:00Z",
   "home": "UT Martin Skyhawks",
   "away": "Morehead State Eagles",
@@ -4793,6 +5392,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T02:00Z",
   "home": "SIU Edwardsville Cougars",
   "away": "Lindenwood Lions",
@@ -4801,6 +5401,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:00Z",
   "home": "UCLA Bruins",
   "away": "Northwestern Wildcats",
@@ -4809,6 +5410,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:00Z",
   "home": "Gonzaga Bulldogs",
   "away": "South Dakota State Jackrabbits",
@@ -4817,6 +5419,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:00Z",
   "home": "New Mexico Lobos",
   "away": "UTEP Miners",
@@ -4825,6 +5428,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:00Z",
   "home": "BYU Cougars",
   "away": "Kansas State Wildcats",
@@ -4833,6 +5437,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:00Z",
   "home": "Washington State Cougars",
   "away": "Cal State Los Angeles Golden Eagles",
@@ -4841,6 +5446,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T02:30Z",
   "home": "Memphis Tigers",
   "away": "East Carolina Pirates",
@@ -4849,6 +5455,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T02:30Z",
   "home": "UNLV Lady Rebels",
   "away": "UC Davis Aggies",
@@ -4857,6 +5464,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T02:30Z",
   "home": "Vancouver Canucks",
   "away": "Seattle Kraken",
@@ -4865,6 +5473,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T03:00Z",
   "home": "Golden State Warriors",
   "away": "Houston Rockets",
@@ -4873,6 +5482,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T03:00Z",
   "home": "Oregon State Beavers",
   "away": "Western Oregon Wolves",
@@ -4881,6 +5491,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T03:00Z",
   "home": "San José State Spartans",
   "away": "Grand Canyon Lopes",
@@ -4889,6 +5500,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T03:00Z",
   "home": "Los Angeles Kings",
   "away": "Toronto Maple Leafs",
@@ -4897,6 +5509,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T04:00Z",
   "home": "Hawai'i Rainbow Wahine",
   "away": "Nevada Wolf Pack",
@@ -4905,6 +5518,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T05:00Z",
   "home": "Howard Bison",
   "away": "Bowie State Bulldogs",
@@ -4913,6 +5527,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-31T05:15Z",
   "home": "Central Coast Mariners",
   "away": "Melbourne City",
@@ -4921,6 +5536,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-31T06:30Z",
   "home": "Illawarra Hawks",
   "away": "South East Melbourne Phoenix",
@@ -4929,6 +5545,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2026-12-31T08:00Z",
   "home": "Central Coast Mariners FC",
   "away": "Melbourne City FC",
@@ -4937,6 +5554,7 @@
  },
  {
   "sport": "nba-nbl",
+  "league": "NBL",
   "date": "2026-12-31T08:30Z",
   "home": "Cairns Taipans",
   "away": "New Zealand Breakers",
@@ -4945,6 +5563,7 @@
  },
  {
   "sport": "soccer",
+  "league": "5Th Round",
   "date": "2026-12-31T11:00Z",
   "home": "Felgueiras 1932",
   "away": "Estrela",
@@ -4953,6 +5572,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Saudi Pro League",
   "date": "2026-12-31T13:10Z",
   "home": "Al Ettifaq",
   "away": "Al Fayha",
@@ -4961,6 +5581,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Saudi Pro League",
   "date": "2026-12-31T15:10Z",
   "home": "Al Kholood",
   "away": "Al Hazem",
@@ -4969,6 +5590,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T17:00Z",
   "home": "Boston College Eagles",
   "away": "Louisville Cardinals",
@@ -4977,6 +5599,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T17:00Z",
   "home": "East Texas A&M Lions",
   "away": "LSU New Orleans Privateers",
@@ -4985,6 +5608,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Saudi Pro League",
   "date": "2026-12-31T17:00Z",
   "home": "Al Ittihad",
   "away": "Al Taawoun",
@@ -4993,6 +5617,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T18:00Z",
   "home": "Charlotte Hornets",
   "away": "San Antonio Spurs",
@@ -5001,6 +5626,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T18:00Z",
   "home": "Hampton Pirates",
   "away": "Regent Regent Royals",
@@ -5009,6 +5635,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T18:00Z",
   "home": "Columbia Lions",
   "away": "Sarah Lawrence Gryphons",
@@ -5017,6 +5644,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T18:00Z",
   "home": "Georgia State Panthers",
   "away": "Southern Miss Golden Eagles",
@@ -5025,6 +5653,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T18:00Z",
   "home": "App State Mountaineers",
   "away": "Troy Trojans",
@@ -5033,6 +5662,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T18:00Z",
   "home": "Stony Brook Seawolves",
   "away": "Monmouth Hawks",
@@ -5041,6 +5671,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Providence Friars",
   "away": "Marquette Golden Eagles",
@@ -5049,6 +5680,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Incarnate Word Cardinals",
   "away": "UT Rio Grande Valley Vaqueros",
@@ -5057,6 +5689,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Evansville Purple Aces",
   "away": "Southern Illinois Salukis",
@@ -5065,6 +5698,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Detroit Mercy Titans",
   "away": "Robert Morris Colonials",
@@ -5073,6 +5707,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Northern Kentucky Norse",
   "away": "Oakland Golden Grizzlies",
@@ -5081,6 +5716,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "IU Indianapolis Jaguars",
   "away": "Wright State Raiders",
@@ -5089,6 +5725,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Milwaukee Panthers",
   "away": "Purdue Fort Wayne Mastodons",
@@ -5097,6 +5734,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Wake Forest Demon Deacons",
   "away": "SMU Mustangs",
@@ -5105,6 +5743,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Maine Black Bears",
   "away": "Vermont Catamounts",
@@ -5113,6 +5752,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T18:00Z",
   "home": "Binghamton Bearcats",
   "away": "UMBC Retrievers",
@@ -5121,6 +5761,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Omaha Mavericks",
   "away": "Park University Gilbert Buccaneers",
@@ -5129,6 +5770,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "North Dakota State Bison",
   "away": "Concordia (NE) Clippers",
@@ -5137,6 +5779,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Bellarmine Knights",
   "away": "North Alabama Lions",
@@ -5145,6 +5788,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Queens University Royals",
   "away": "Austin Peay Governors",
@@ -5153,6 +5797,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Central Arkansas Bears",
   "away": "Florida Gulf Coast Eagles",
@@ -5161,6 +5806,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Old Dominion Monarchs",
   "away": "UL Monroe Warhawks",
@@ -5169,6 +5815,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "James Madison Dukes",
   "away": "Arkansas State Red Wolves",
@@ -5177,6 +5824,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "UNC Wilmington Seahawks",
   "away": "Campbell Fighting Camels",
@@ -5185,6 +5833,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "Elon Phoenix",
   "away": "North Carolina A&T Aggies",
@@ -5193,6 +5842,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T19:00Z",
   "home": "William & Mary Tribe",
   "away": "Drexel Dragons",
@@ -5201,6 +5851,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Georgia Lady Bulldogs",
   "away": "Texas Longhorns",
@@ -5209,6 +5860,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Pittsburgh Panthers",
   "away": "Virginia Tech Hokies",
@@ -5217,6 +5869,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Stetson Hatters",
   "away": "Little Rock Trojans",
@@ -5225,6 +5878,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "North Alabama Lions",
   "away": "Bellarmine Knights",
@@ -5233,6 +5887,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Nicholls Colonels",
   "away": "Northwestern State Lady Demons",
@@ -5241,6 +5896,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Indiana State Sycamores",
   "away": "Northern Iowa Panthers",
@@ -5249,6 +5905,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Texas A&M-Corpus Christi Islanders",
   "away": "Houston Christian Huskies",
@@ -5257,6 +5914,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "McNeese Cowgirls",
   "away": "Stephen F. Austin Ladyjacks",
@@ -5265,6 +5923,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Eastern Illinois Panthers",
   "away": "Southeast Missouri State Redhawks",
@@ -5273,6 +5932,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Green Bay Phoenix",
   "away": "Cleveland State Vikings",
@@ -5281,6 +5941,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Youngstown State Penguins",
   "away": "Northern Illinois Huskies",
@@ -5289,6 +5950,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "North Florida Ospreys",
   "away": "Abilene Christian Wildcats",
@@ -5297,6 +5959,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Florida Gulf Coast Eagles",
   "away": "Central Arkansas Sugar Bears",
@@ -5305,6 +5968,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Jacksonville Dolphins",
   "away": "Tarleton State Texans",
@@ -5313,6 +5977,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "NC State Wolfpack",
   "away": "Miami Hurricanes",
@@ -5321,6 +5986,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Georgia Tech Yellow Jackets",
   "away": "Florida State Seminoles",
@@ -5329,6 +5995,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "West Georgia Wolves",
   "away": "Lipscomb Bisons",
@@ -5337,6 +6004,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "Austin Peay Governors",
   "away": "Queens University Royals",
@@ -5345,6 +6013,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T19:00Z",
   "home": "UMass Lowell River Hawks",
   "away": "UAlbany Great Danes",
@@ -5353,6 +6022,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T19:00Z",
   "home": "Ottawa Senators",
   "away": "Pittsburgh Penguins",
@@ -5361,6 +6031,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T19:00Z",
   "home": "Detroit Red Wings",
   "away": "Carolina Hurricanes",
@@ -5369,6 +6040,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T19:00Z",
   "home": "Tampa Bay Lightning",
   "away": "Montreal Canadiens",
@@ -5377,6 +6049,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T19:00Z",
   "home": "Columbus Blue Jackets",
   "away": "Washington Capitals",
@@ -5385,6 +6058,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T20:00Z",
   "home": "Atlanta Hawks",
   "away": "Milwaukee Bucks",
@@ -5393,6 +6067,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T20:00Z",
   "home": "Cleveland Cavaliers",
   "away": "LA Clippers",
@@ -5401,6 +6076,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T20:00Z",
   "home": "Indiana Pacers",
   "away": "Orlando Magic",
@@ -5409,6 +6085,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T20:00Z",
   "home": "UT Arlington Mavericks",
   "away": "Jacksonville Dolphins",
@@ -5417,6 +6094,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T20:00Z",
   "home": "Lipscomb Bisons",
   "away": "West Georgia Wolves",
@@ -5425,6 +6103,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T20:00Z",
   "home": "Georgia Southern Eagles",
   "away": "Louisiana Ragin' Cajuns",
@@ -5433,6 +6112,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T20:00Z",
   "home": "Coastal Carolina Chanticleers",
   "away": "Louisiana Tech Bulldogs",
@@ -5441,6 +6121,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T20:00Z",
   "home": "Florida Gators",
   "away": "Kentucky Wildcats",
@@ -5449,6 +6130,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T20:00Z",
   "home": "Tulsa Golden Hurricane",
   "away": "Memphis Tigers",
@@ -5457,6 +6139,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T20:00Z",
   "home": "Northern Arizona Lumberjacks",
   "away": "Weber State Wildcats",
@@ -5465,6 +6148,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T20:00Z",
   "home": "Texas A&M Aggies",
   "away": "Tennessee Lady Volunteers",
@@ -5473,6 +6157,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T20:00Z",
   "home": "Louisiana Ragin' Cajuns",
   "away": "Georgia Southern Eagles",
@@ -5481,6 +6166,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T20:00Z",
   "home": "Vegas Golden Knights",
   "away": "St. Louis Blues",
@@ -5489,6 +6175,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-31T20:00Z",
   "home": "Atlante",
   "away": "Puebla",
@@ -5497,6 +6184,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-31T20:00Z",
   "home": "Atlético de San Luis",
   "away": "Correcaminos UAT",
@@ -5505,6 +6193,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Club Friendly",
   "date": "2026-12-31T20:00Z",
   "home": "Querétaro",
   "away": "Necaxa",
@@ -5513,6 +6202,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T20:30Z",
   "home": "Sam Houston Bearkats",
   "away": "Missouri State Bears",
@@ -5521,6 +6211,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T21:00Z",
   "home": "Minnesota Timberwolves",
   "away": "Denver Nuggets",
@@ -5529,6 +6220,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "West Florida Argonauts",
   "away": "Eastern Kentucky Colonels",
@@ -5537,6 +6229,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Abilene Christian Wildcats",
   "away": "North Florida Ospreys",
@@ -5545,6 +6238,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Sacramento State Hornets",
   "away": "Cal State Northridge Matadors",
@@ -5553,6 +6247,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Utah Valley Wolverines",
   "away": "Cal State Bakersfield Roadrunners",
@@ -5561,6 +6256,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Weber State Wildcats",
   "away": "Northern Arizona Lumberjacks",
@@ -5569,6 +6265,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Marshall Thundering Herd",
   "away": "South Alabama Jaguars",
@@ -5577,6 +6274,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "New Mexico State Aggies",
   "away": "Florida International Panthers",
@@ -5585,6 +6283,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:00Z",
   "home": "Charleston Cougars",
   "away": "Northeastern Huskies",
@@ -5593,6 +6292,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Cal State Northridge Matadors",
   "away": "Sacramento State Hornets",
@@ -5601,6 +6301,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Lamar Cardinals",
   "away": "SE Louisiana Lady Lions",
@@ -5609,6 +6310,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Boise State Broncos",
   "away": "South Dakota Coyotes",
@@ -5617,6 +6319,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Pepperdine Waves",
   "away": "San Francisco Dons",
@@ -5625,6 +6328,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Denver Pioneers",
   "away": "Santa Clara Broncos",
@@ -5633,6 +6337,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Northern Colorado Bears",
   "away": "Montana Lady Griz",
@@ -5641,6 +6346,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Utah Tech Trailblazers",
   "away": "Idaho Vandals",
@@ -5649,6 +6355,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "New Hampshire Wildcats",
   "away": "Bryant Bulldogs",
@@ -5657,6 +6364,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T21:00Z",
   "home": "Missouri Tigers",
   "away": "Mississippi State Bulldogs",
@@ -5665,6 +6373,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T21:30Z",
   "home": "Eastern Illinois Panthers",
   "away": "Southeast Missouri State Redhawks",
@@ -5673,6 +6382,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "San Diego State Aztecs",
   "away": "Life Pacific Warriors",
@@ -5681,6 +6391,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "Creighton Bluejays",
   "away": "Marquette Golden Eagles",
@@ -5689,6 +6400,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "Cal State Fullerton Titans",
   "away": "UC San Diego Tritons",
@@ -5697,6 +6409,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "UC Riverside Highlanders",
   "away": "Cal Poly Mustangs",
@@ -5705,6 +6418,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "Eastern Washington Eagles",
   "away": "Southern Utah Thunderbirds",
@@ -5713,6 +6427,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T22:00Z",
   "home": "Jacksonville State Gamecocks",
   "away": "Middle Tennessee Blue Raiders",
@@ -5721,6 +6436,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "Notre Dame Fighting Irish",
   "away": "California Golden Bears",
@@ -5729,6 +6445,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "Xavier Musketeers",
   "away": "UConn Huskies",
@@ -5737,6 +6454,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "UC Irvine Anteaters",
   "away": "Long Beach State Beach",
@@ -5745,6 +6463,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "UC San Diego Tritons",
   "away": "Cal State Fullerton Titans",
@@ -5753,6 +6472,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "Loyola Marymount Lions",
   "away": "Seattle U Redhawks",
@@ -5761,6 +6481,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "Pacific Tigers",
   "away": "Portland Pilots",
@@ -5769,6 +6490,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "San Diego Toreros",
   "away": "Saint Mary's Gaels",
@@ -5777,6 +6499,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T22:00Z",
   "home": "Portland State Vikings",
   "away": "Montana State Bobcats",
@@ -5785,6 +6508,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2026-12-31T23:00Z",
   "home": "Sacramento Kings",
   "away": "Brooklyn Nets",
@@ -5793,6 +6517,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T23:00Z",
   "home": "Florida Atlantic Owls",
   "away": "Charlotte 49ers",
@@ -5801,6 +6526,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T23:00Z",
   "home": "Montana Grizzlies",
   "away": "Northern Colorado Bears",
@@ -5809,6 +6535,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2026-12-31T23:00Z",
   "home": "Kennesaw State Owls",
   "away": "Western Kentucky Hilltoppers",
@@ -5817,6 +6544,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T23:00Z",
   "home": "Southern Indiana Screaming Eagles",
   "away": "Tennessee State Lady Tigers",
@@ -5825,6 +6553,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T23:00Z",
   "home": "Clemson Tigers",
   "away": "Stanford Cardinal",
@@ -5833,6 +6562,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T23:00Z",
   "home": "Syracuse Orange",
   "away": "North Carolina Tar Heels",
@@ -5841,6 +6571,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2026-12-31T23:00Z",
   "home": "Eastern Kentucky Colonels",
   "away": "West Florida Argonauts",
@@ -5849,6 +6580,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2026-12-31T23:00Z",
   "home": "Utah Mammoth",
   "away": "Colorado Avalanche",
@@ -5857,6 +6589,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T00:00Z",
   "home": "Butler Bulldogs",
   "away": "UConn Huskies",
@@ -5865,6 +6598,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:00Z",
   "home": "South Carolina Gamecocks",
   "away": "Alabama Crimson Tide",
@@ -5873,6 +6607,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:00Z",
   "home": "Auburn Tigers",
   "away": "LSU Tigers",
@@ -5881,6 +6616,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:00Z",
   "home": "Murray State Racers",
   "away": "Illinois State Redbirds",
@@ -5889,6 +6625,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:00Z",
   "home": "Cal Poly Mustangs",
   "away": "UC Riverside Highlanders",
@@ -5897,6 +6634,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:00Z",
   "home": "Southern Miss Lady Eagles",
   "away": "App State Mountaineers",
@@ -5905,6 +6643,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:30Z",
   "home": "UL Monroe Warhawks",
   "away": "Old Dominion Monarchs",
@@ -5913,6 +6652,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:30Z",
   "home": "South Alabama Jaguars",
   "away": "Georgia State Panthers",
@@ -5921,6 +6661,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T00:30Z",
   "home": "Louisiana Tech Lady Techsters",
   "away": "Coastal Carolina Chanticleers",
@@ -5929,6 +6670,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2027-01-01T01:00Z",
   "home": "New Orleans Pelicans",
   "away": "Los Angeles Lakers",
@@ -5937,6 +6679,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2027-01-01T01:00Z",
   "home": "Oklahoma City Thunder",
   "away": "Miami Heat",
@@ -5945,6 +6688,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T01:00Z",
   "home": "Wichita State Shockers",
   "away": "North Texas Mean Green",
@@ -5953,6 +6697,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T01:00Z",
   "home": "Gonzaga Bulldogs",
   "away": "Cornell Big Red",
@@ -5961,6 +6706,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T01:00Z",
   "home": "Virginia Cavaliers",
   "away": "Duke Blue Devils",
@@ -5969,6 +6715,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T01:00Z",
   "home": "Ole Miss Rebels",
   "away": "Oklahoma Sooners",
@@ -5977,6 +6724,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T01:00Z",
   "home": "Cal State Bakersfield Roadrunners",
   "away": "Utah Valley Wolverines",
@@ -5985,6 +6733,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2027-01-01T01:00Z",
   "home": "Calgary Flames",
   "away": "Winnipeg Jets",
@@ -5993,6 +6742,7 @@
  },
  {
   "sport": "nfl",
+  "league": "NFL",
   "date": "2027-01-01T01:15Z",
   "home": "Cincinnati Bengals",
   "away": "Baltimore Ravens",
@@ -6001,6 +6751,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T01:30Z",
   "home": "Southern Indiana Screaming Eagles",
   "away": "Tennessee State Tigers",
@@ -6009,6 +6760,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T01:30Z",
   "home": "Southern Utah Thunderbirds",
   "away": "Eastern Washington Eagles",
@@ -6017,6 +6769,7 @@
  },
  {
   "sport": "nba",
+  "league": "NBA",
   "date": "2027-01-01T02:00Z",
   "home": "Phoenix Suns",
   "away": "New York Knicks",
@@ -6025,6 +6778,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T02:00Z",
   "home": "California Baptist Lancers",
   "away": "UC Santa Barbara Gauchos",
@@ -6033,6 +6787,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T02:00Z",
   "home": "Long Beach State Beach",
   "away": "UC Irvine Anteaters",
@@ -6041,6 +6796,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T02:00Z",
   "home": "Montana State Bobcats",
   "away": "Portland State Vikings",
@@ -6049,6 +6805,7 @@
  },
  {
   "sport": "nba-ncaa",
+  "league": "NCAA مردان",
   "date": "2027-01-01T02:00Z",
   "home": "Idaho Vandals",
   "away": "Utah Tech Trailblazers",
@@ -6057,6 +6814,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T02:00Z",
   "home": "Vanderbilt Commodores",
   "away": "Arkansas Razorbacks",
@@ -6065,6 +6823,7 @@
  },
  {
   "sport": "nba-ncaaw",
+  "league": "NCAA زنان",
   "date": "2027-01-01T02:00Z",
   "home": "UC Santa Barbara Gauchos",
   "away": "California Baptist Lancers",
@@ -6073,6 +6832,7 @@
  },
  {
   "sport": "nhl",
+  "league": "NHL",
   "date": "2027-01-01T02:00Z",
   "home": "Dallas Stars",
   "away": "New York Rangers",
@@ -6081,6 +6841,7 @@
  },
  {
   "sport": "soccer",
+  "league": "Regular Season",
   "date": "2027-01-01T04:00Z",
   "home": "Auckland FC",
   "away": "Adelaide United FC",
