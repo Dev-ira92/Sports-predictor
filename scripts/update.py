@@ -6,20 +6,26 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
 K = {"nba": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24}
 HOME = {"nba": 100, "nfl": 55, "nhl": 35, "mlb": 25, "soccer": 65}
-LEAGUES = [("nba", "basketball/nba"), ("atp", "tennis/atp"), ("wta", "tennis/wta"),
-           ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"), ("nfl", "football/nfl")]
-LEAGUES += [("soccer", "soccer/" + x) for x in ("eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions")]
+LEAGUES = [("nba", "basketball/nba"), ("nba-w", "basketball/wnba"), ("nba-nbl", "basketball/nbl"),
+           ("nba-ncaa", "basketball/mens-college-basketball"), ("nba-ncaaw", "basketball/womens-college-basketball"),
+           ("atp", "tennis/atp"), ("wta", "tennis/wta"), ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"),
+           ("nfl", "football/nfl"), ("soccer", "soccer/all")]
+
+calls = fails = 0
 
 def get(url):
+    global calls, fails
+    calls += 1
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         return json.load(urllib.request.urlopen(req, timeout=30))
     except Exception as e:
+        fails += 1
         print("skip", url, e)
         return {}
 
 def espn(sport, path, day):
-    data = get(f"{ESPN}{path}/scoreboard?dates={day:%Y%m%d}")
+    data = get(f"{ESPN}{path}/scoreboard?dates={day:%Y%m%d}&limit=1000" + ("&groups=50" if "college" in path else ""))
     for ev in data.get("events", []):
         comps = ev.get("competitions", [])
         for grp in ev.get("groupings", []):
@@ -39,7 +45,8 @@ def espn(sport, path, day):
             elif finished and sport == "soccer":
                 won = 0.5
             yield dict(id=f"{sport}-{c['id']}", sport=sport, date=c.get("date", ""),
-                       home=names[0], away=names[1], won=won, finished=finished)
+                       home=names[0], away=names[1], won=won, finished=finished,
+                       ids=[f"#{x['team']['id']}" for x in p] if sport == "soccer" else None)
 
 def volleyball(day):
     for e in get(SDB + day.isoformat()).get("events") or []:
@@ -55,32 +62,38 @@ def main(back):
         state = json.load(open("data/state.json"))
     except FileNotFoundError:
         state = {"ratings": {}, "done": []}
+    if state.get("v") != 3:  # keep volleyball, rebuild the rest from history
+        back = max(back, 365)
+        state = {"v": 3, "ratings": {k: v for k, v in state["ratings"].items() if k.startswith("volleyball")},
+                 "done": [i for i in state["done"] if i.startswith("v-")]}
     done, upcoming, today = set(state["done"]), {}, date.today()
-    for offset in range(-back, 4):
+    for offset in range(-back, 8):
         day = today + timedelta(days=offset)
         found = [m for sport, path in LEAGUES for m in espn(sport, path, day)]
-        if offset >= -3:
+        if -3 <= offset <= 3:
             found += list(volleyball(day))
             time.sleep(2)
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
-            h, a = key(m["home"]), key(m["away"])
+            h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
             if m["won"] is not None:
                 if m["id"] not in done:
-                    update(table, h, a, m["won"], K.get(m["sport"], 24), HOME.get(m["sport"], 0))
+                    update(table, h, a, m["won"], K.get(m["sport"].split("-")[0], 24), HOME.get(m["sport"].split("-")[0], 0))
                     done.add(m["id"])
             elif not m["finished"] and offset >= 0:
                 upcoming[m["id"]] = m
         time.sleep(1)
+    if fails > calls * 0.3:  # sources are down: keep the previous files
+        sys.exit(f"{fails}/{calls} requests failed, nothing saved")
     out = []
     for m in upcoming.values():
         if m["id"] in done:
             continue
         t = state["ratings"][m["sport"]]
-        h, a = t.get(key(m["home"])), t.get(key(m["away"]))
+        h, a = map(t.get, m.get("ids") or (key(m["home"]), key(m["away"])))
         p = draw = None
         if h and a and min(h[1], a[1]) >= 5:
-            e = prob(h[0], a[0], HOME.get(m["sport"], 0))
+            e = prob(h[0], a[0], HOME.get(m["sport"].split("-")[0], 0))
             if m["sport"] == "soccer":
                 d = 0.27 * (1 - abs(2 * e - 1))
                 e, draw = e - d / 2, round(100 * d)
