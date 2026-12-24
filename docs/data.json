@@ -1,146 +1,18 @@
 [
  {
   "sport": "volleyball-men",
-  "date": "2026-12-23T18:00:00",
-  "home": "SVG Lüneburg",
-  "away": "Berlin Recycling Volleys",
+  "date": "2026-12-24T10:00:00",
+  "home": "Uijeongbu KB Insurance Stars",
+  "away": "Daejeon Samsung Bluefangs",
   "home_percent": null,
   "draw_percent": null
  },
  {
-  "sport": "volleyball-men",
-  "date": "2026-12-23T18:30:00",
-  "home": "Barock Volleys MTV Ludwigsburg",
-  "away": "VfB Friedrichshafen",
+  "sport": "volleyball-women",
+  "date": "2026-12-24T10:00:00",
+  "home": "Incheon Heungkuk Life Pink Spiders",
+  "away": "Gwangju Pepper Bank",
   "home_percent": null,
-  "draw_percent": null
- },
- {
-  "sport": "volleyball-men",
-  "date": "2026-12-23T19:30:00",
-  "home": "Tectum Achel",
-  "away": "Knack Roeselare",
-  "home_percent": null,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:00Z",
-  "home": "Atlanta Hawks",
-  "away": "Detroit Pistons",
-  "home_percent": 67,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:00Z",
-  "home": "Orlando Magic",
-  "away": "Charlotte Hornets",
-  "home_percent": 78,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:00Z",
-  "home": "Washington Wizards",
-  "away": "Cleveland Cavaliers",
-  "home_percent": 63,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:30Z",
-  "home": "Boston Celtics",
-  "away": "Portland Trail Blazers",
-  "home_percent": 75,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:30Z",
-  "home": "Brooklyn Nets",
-  "away": "San Antonio Spurs",
-  "home_percent": 45,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:30Z",
-  "home": "Miami Heat",
-  "away": "Chicago Bulls",
-  "home_percent": 76,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:30Z",
-  "home": "New York Knicks",
-  "away": "Utah Jazz",
-  "home_percent": 73,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T00:30Z",
-  "home": "Philadelphia 76ers",
-  "away": "Houston Rockets",
-  "home_percent": 58,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T01:00Z",
-  "home": "Memphis Grizzlies",
-  "away": "Toronto Raptors",
-  "home_percent": 77,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T01:00Z",
-  "home": "Milwaukee Bucks",
-  "away": "Minnesota Timberwolves",
-  "home_percent": 37,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T01:00Z",
-  "home": "New Orleans Pelicans",
-  "away": "Oklahoma City Thunder",
-  "home_percent": 51,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T02:00Z",
-  "home": "Phoenix Suns",
-  "away": "Indiana Pacers",
-  "home_percent": 69,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T03:00Z",
-  "home": "Los Angeles Lakers",
-  "away": "Denver Nuggets",
-  "home_percent": 75,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T03:00Z",
-  "home": "Sacramento Kings",
-  "away": "Dallas Mavericks",
-  "home_percent": 37,
-  "draw_percent": null
- },
- {
-  "sport": "nba",
-  "date": "2026-12-24T03:30Z",
-  "home": "LA Clippers",
-  "away": "Golden State Warriors",
-  "home_percent": 45,
   "draw_percent": null
  },
  {
@@ -160,11 +32,35 @@
   "draw_percent": null
  },
  {
+  "sport": "volleyball-men",
+  "date": "2026-12-25T05:00:00",
+  "home": "Ansan OK Financial Group Okman",
+  "away": "Incheon Korean Air Jumbos",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "volleyball-women",
+  "date": "2026-12-25T07:00:00",
+  "home": "Daejeon Samsung Bluefangs",
+  "away": "GS Caltex Seoul KIXX",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "volleyball-women",
+  "date": "2026-12-25T07:00:00",
+  "home": "Daejeon KGC",
+  "away": "GS Caltex Seoul KIXX",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
   "sport": "nba",
   "date": "2026-12-25T17:00Z",
   "home": "New York Knicks",
   "away": "San Antonio Spurs",
-  "home_percent": 47,
+  "home_percent": 44,
   "draw_percent": null
  },
  {
@@ -180,7 +76,7 @@
   "date": "2026-12-25T19:30Z",
   "home": "Boston Celtics",
   "away": "Miami Heat",
-  "home_percent": 69,
+  "home_percent": 72,
   "draw_percent": null
  },
  {
@@ -196,7 +92,7 @@
   "date": "2026-12-25T22:00Z",
   "home": "Los Angeles Lakers",
   "away": "Philadelphia 76ers",
-  "home_percent": 75,
+  "home_percent": 74,
   "draw_percent": null
  },
  {
@@ -204,7 +100,7 @@
   "date": "2026-12-26T01:00Z",
   "home": "Minnesota Timberwolves",
   "away": "Oklahoma City Thunder",
-  "home_percent": 73,
+  "home_percent": 72,
   "draw_percent": null
  },
  {
@@ -220,7 +116,7 @@
   "date": "2026-12-26T03:30Z",
   "home": "Golden State Warriors",
   "away": "Denver Nuggets",
-  "home_percent": 61,
+  "home_percent": 57,
   "draw_percent": null
  },
  {
@@ -292,7 +188,7 @@
   "date": "2026-12-26T18:00Z",
   "home": "Washington Wizards",
   "away": "Portland Trail Blazers",
-  "home_percent": 52,
+  "home_percent": 51,
   "draw_percent": null
  },
  {
@@ -316,7 +212,7 @@
   "date": "2026-12-26T20:30Z",
   "home": "Atlanta Hawks",
   "away": "Charlotte Hornets",
-  "home_percent": 80,
+  "home_percent": 79,
   "draw_percent": null
  },
  {
@@ -332,7 +228,7 @@
   "date": "2026-12-26T22:00Z",
   "home": "Utah Jazz",
   "away": "Indiana Pacers",
-  "home_percent": 56,
+  "home_percent": 57,
   "draw_percent": null
  },
  {
@@ -356,7 +252,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Orlando Magic",
   "away": "Toronto Raptors",
-  "home_percent": 75,
+  "home_percent": 74,
   "draw_percent": null
  },
  {
@@ -412,7 +308,7 @@
   "date": "2026-12-27T01:00Z",
   "home": "Chicago Bulls",
   "away": "Detroit Pistons",
-  "home_percent": 56,
+  "home_percent": 59,
   "draw_percent": null
  },
  {
@@ -420,7 +316,7 @@
   "date": "2026-12-27T01:00Z",
   "home": "Dallas Mavericks",
   "away": "Phoenix Suns",
-  "home_percent": 68,
+  "home_percent": 70,
   "draw_percent": null
  },
  {
@@ -468,7 +364,279 @@
   "date": "2026-12-27T03:30Z",
   "home": "LA Clippers",
   "away": "Memphis Grizzlies",
-  "home_percent": 38,
+  "home_percent": 39,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Coventry City",
+  "away": "Chelsea",
+  "home_percent": 44,
+  "draw_percent": 24
+ },
+ {
+  "sport": "volleyball-men",
+  "date": "2026-12-27T16:00:00",
+  "home": "SWD Powervolleys Düren",
+  "away": "Barock Volleys MTV Ludwigsburg",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "volleyball-men",
+  "date": "2026-12-27T16:30:00",
+  "home": "Volley Goats Mitteldeutschland",
+  "away": "Baden Volleys SSC Karlsruhe",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T16:30Z",
+  "home": "Manchester United",
+  "away": "Nottingham Forest",
+  "home_percent": 39,
+  "draw_percent": 26
+ },
+ {
+  "sport": "volleyball-men",
+  "date": "2026-12-27T17:00:00",
+  "home": "GKS Katowice",
+  "away": "Jastrzębie Barkom",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "Atlanta Falcons",
+  "away": "Tampa Bay Buccaneers",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "Miami Dolphins",
+  "away": "Los Angeles Chargers",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "New Orleans Saints",
+  "away": "Arizona Cardinals",
+  "home_percent": 61,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "New York Jets",
+  "away": "New England Patriots",
+  "home_percent": 50,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "Pittsburgh Steelers",
+  "away": "Carolina Panthers",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T18:00Z",
+  "home": "Baltimore Ravens",
+  "away": "Cleveland Browns",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T19:00Z",
+  "home": "Crystal Palace",
+  "away": "Arsenal",
+  "home_percent": 27,
+  "draw_percent": 20
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-27T20:00Z",
+  "home": "Chicago Blackhawks",
+  "away": "Philadelphia Flyers",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T20:30Z",
+  "home": "Houston Rockets",
+  "away": "Oklahoma City Thunder",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T21:05Z",
+  "home": "Las Vegas Raiders",
+  "away": "Tennessee Titans",
+  "home_percent": 61,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-27T21:25Z",
+  "home": "Kansas City Chiefs",
+  "away": "San Francisco 49ers",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-27T22:00Z",
+  "home": "St. Louis Blues",
+  "away": "New York Rangers",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T23:00Z",
+  "home": "Cleveland Cavaliers",
+  "away": "Washington Wizards",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T23:00Z",
+  "home": "Miami Heat",
+  "away": "Charlotte Hornets",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T23:00Z",
+  "home": "New York Knicks",
+  "away": "Brooklyn Nets",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T23:00Z",
+  "home": "Orlando Magic",
+  "away": "Milwaukee Bucks",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-27T23:00Z",
+  "home": "Sacramento Kings",
+  "away": "Utah Jazz",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-27T23:00Z",
+  "home": "Columbus Blue Jackets",
+  "away": "Edmonton Oilers",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T00:00Z",
+  "home": "Detroit Pistons",
+  "away": "Portland Trail Blazers",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T00:00Z",
+  "home": "San Antonio Spurs",
+  "away": "Atlanta Hawks",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-28T00:00Z",
+  "home": "Montreal Canadiens",
+  "away": "Dallas Stars",
+  "home_percent": 50,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-28T00:00Z",
+  "home": "New Jersey Devils",
+  "away": "Boston Bruins",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-28T00:00Z",
+  "home": "New York Islanders",
+  "away": "Ottawa Senators",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T01:00Z",
+  "home": "Denver Nuggets",
+  "away": "Indiana Pacers",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-28T01:00Z",
+  "home": "Anaheim Ducks",
+  "away": "Colorado Avalanche",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-28T01:20Z",
+  "home": "Dallas Cowboys",
+  "away": "Jacksonville Jaguars",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T01:30Z",
+  "home": "Golden State Warriors",
+  "away": "Minnesota Timberwolves",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T02:00Z",
+  "home": "LA Clippers",
+  "away": "Philadelphia 76ers",
+  "home_percent": 45,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-28T02:00Z",
+  "home": "Los Angeles Lakers",
+  "away": "Memphis Grizzlies",
+  "home_percent": 69,
   "draw_percent": null
  }
 ]
