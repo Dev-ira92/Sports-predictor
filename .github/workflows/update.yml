@@ -1,6 +1,6 @@
 name: update
 on:
-  schedule: [{cron: "17 */6 * * *"}]
+  schedule: [{cron: "17 3 * * *"}]
   workflow_dispatch:
     inputs:
       days: {description: "days of history", default: "3"}
