@@ -11,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/update.py "${DAYS:-3}"
+      - name: Test prediction model
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Update matches and ratings
+        run: python scripts/update.py "${DAYS:-3}"
         env: {DAYS: "${{ inputs.days }}"}
       - run: |
           git config user.name bot
