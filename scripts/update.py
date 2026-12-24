@@ -1,4 +1,4 @@
-import json, sys, time, urllib.request
+import json, re, sys, time, urllib.request
 from datetime import date, timedelta
 from common import key, prob, update
 
@@ -12,6 +12,16 @@ LEAGUES = [("nba", "basketball/nba"), ("nba-w", "basketball/wnba"), ("nba-nbl", 
            ("nfl", "football/nfl"), ("soccer", "soccer/all")]
 
 calls = fails = 0
+
+NAMES = {"basketball/nba": "NBA", "basketball/wnba": "WNBA", "basketball/nbl": "NBL", "hockey/nhl": "NHL",
+         "basketball/mens-college-basketball": "NCAA مردان", "basketball/womens-college-basketball": "NCAA زنان",
+         "baseball/mlb": "MLB", "football/nfl": "NFL"}
+
+def league(path, ev):
+    if path.startswith("soccer"):
+        slug = ev.get("season", {}).get("slug", "")
+        return re.sub(r"^\d{4}(-\d{2})?-", "", slug).replace("-", " ").title()
+    return NAMES.get(path) or ev.get("name", "")
 
 def get(url):
     global calls, fails
@@ -44,7 +54,7 @@ def espn(sport, path, day):
                 won = int(bool(p[0].get("winner")))
             elif finished and sport == "soccer":
                 won = 0.5
-            yield dict(id=f"{sport}-{c['id']}", sport=sport, date=c.get("date", ""),
+            yield dict(league=league(path, ev), id=f"{sport}-{c['id']}", sport=sport, date=c.get("date", ""),
                        home=names[0], away=names[1], won=won, finished=finished,
                        ids=[f"#{x['team']['id']}" for x in p] if sport == "soccer" else None)
 
@@ -54,7 +64,7 @@ def volleyball(day):
         h, a = e.get("intHomeScore"), e.get("intAwayScore")
         finished = h not in (None, "") and a not in (None, "") and e.get("strStatus") in ("FT", "AOT", "Match Finished")
         won = int(int(h) > int(a)) if finished and h != a else None
-        yield dict(id="v-" + e["idEvent"], sport=sport, date=e.get("strTimestamp") or e["dateEvent"],
+        yield dict(league=e["strLeague"], id="v-" + e["idEvent"], sport=sport, date=e.get("strTimestamp") or e["dateEvent"],
                    home=e["strHomeTeam"], away=e["strAwayTeam"], won=won, finished=finished)
 
 def main(back):
@@ -67,6 +77,7 @@ def main(back):
         state = {"v": 3, "ratings": {k: v for k, v in state["ratings"].items() if k.startswith("volleyball")},
                  "done": [i for i in state["done"] if i.startswith("v-")]}
     done, upcoming, today = set(state["done"]), {}, date.today()
+    pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
     for offset in range(-back, 8):
         day = today + timedelta(days=offset)
         found = [m for sport, path in LEAGUES for m in espn(sport, path, day)]
@@ -77,6 +88,13 @@ def main(back):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
             if m["won"] is not None:
+                if m["id"] in pred:  # score the prediction saved before the result
+                    q = pred.pop(m["id"])
+                    ok = q["pick"] == {1: "h", 0.5: "d", 0: "a"}[m["won"]]
+                    for name in ["all", m["sport"].split("-")[0]] + (["strong"] if q["top"] >= 65 else []):
+                        c = stats.setdefault(name, [0, 0])
+                        c[0] += ok
+                        c[1] += 1
                 if m["id"] not in done:
                     update(table, h, a, m["won"], K.get(m["sport"].split("-")[0], 24), HOME.get(m["sport"].split("-")[0], 0))
                     done.add(m["id"])
@@ -98,10 +116,15 @@ def main(back):
                 d = 0.27 * (1 - abs(2 * e - 1))
                 e, draw = e - d / 2, round(100 * d)
             p = round(100 * e)
-        out.append({k: m[k] for k in ("sport", "date", "home", "away")} | {"home_percent": p, "draw_percent": draw})
+        if p is not None:
+            odds = {"h": p, "d": draw or 0, "a": 100 - p - (draw or 0)}
+            best = max(odds, key=odds.get)
+            pred[m["id"]] = {"pick": best, "top": odds[best]}
+        out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {"home_percent": p, "draw_percent": draw})
     state["done"] = sorted(done)
     json.dump(state, open("data/state.json", "w"), ensure_ascii=False)
     json.dump(sorted(out, key=lambda x: x["date"]), open("docs/data.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(stats, open("docs/stats.json", "w"))
     print(len(out), "upcoming")
 
 if __name__ == "__main__":
