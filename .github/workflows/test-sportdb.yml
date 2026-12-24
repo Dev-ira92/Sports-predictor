@@ -1,0 +1,11 @@
+name: test-sportdb
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.SPORTDB_API_KEY }}
+        run: |
+          curl -sS -i -H "X-API-Key: $KEY" \
+            "https://sportdb.io/v1/football/fixtures?league=17&next=3"
