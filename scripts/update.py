@@ -1,13 +1,17 @@
-import json, re, sys, time, urllib.request
+import json, re, sys, time, urllib.request, urllib.error
 from datetime import date, timedelta
 from common import key, prob, update
+from calibration import calibrate_probabilities, add_calibration_result
+from model import (soccer_probabilities, update_soccer, score_probabilities,
+                   record_form, form_adjustment, form_summary, score_form_summary,
+                   blended_soccer_probabilities, blended_basketball_probabilities, blended_tennis_probabilities, blended_volleyball_probabilities, blended_nhl_probabilities, blended_mlb_probabilities, blended_nfl_probabilities, BASKETBALL_PRIORS)
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
-K = {"nba": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24}
-HOME = {"nba": 100, "nfl": 55, "nhl": 35, "mlb": 25, "soccer": 65}
-LEAGUES = [("nba", "basketball/nba"), ("nba-w", "basketball/wnba"), ("nba-nbl", "basketball/nbl"),
-           ("nba-ncaa", "basketball/mens-college-basketball"), ("nba-ncaaw", "basketball/womens-college-basketball"),
+K = {"nba": 20, "wnba": 20, "nbl": 20, "ncaa": 20, "ncaaw": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24, "volleyball": 24}
+HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "nhl": 35, "mlb": 25, "soccer": 65}
+LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "basketball/nbl"),
+           ("ncaa", "basketball/mens-college-basketball"), ("ncaaw", "basketball/womens-college-basketball"),
            ("atp", "tennis/atp"), ("wta", "tennis/wta"), ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"),
            ("nfl", "football/nfl"), ("soccer", "soccer/all")]
 
@@ -23,40 +27,94 @@ def league(path, ev):
         return re.sub(r"^\d{4}(-\d{2})?-", "", slug).replace("-", " ").title()
     return NAMES.get(path) or ev.get("name", "")
 
-def get(url):
+def get(url, retries=3):
+    """Fetch JSON with bounded retries and Retry-After support."""
     global calls, fails
-    calls += 1
+    for attempt in range(retries):
+        calls += 1
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {}  # A missing date/endpoint is not necessarily an outage.
+            if e.code not in (408, 425, 429, 500, 502, 503, 504) or attempt == retries - 1:
+                fails += 1
+                print("skip", url, e)
+                return {}
+            retry_after = e.headers.get("Retry-After")
+            try:
+                delay = min(30.0, max(1.0, float(retry_after))) if retry_after else 2.0 ** attempt
+            except ValueError:
+                delay = 2.0 ** attempt
+            time.sleep(delay)
+        except Exception as e:
+            if attempt == retries - 1:
+                fails += 1
+                print("skip", url, e)
+                return {}
+            time.sleep(2.0 ** attempt)
+    return {}
+
+
+def _score(value):
+    """Parse an ESPN competitor score only when it is a plain numeric score."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        return json.load(urllib.request.urlopen(req, timeout=30))
-    except Exception as e:
-        fails += 1
-        print("skip", url, e)
-        return {}
+        text = str(value).strip()
+        return int(float(text)) if text and re.fullmatch(r"\d+(?:\.0+)?", text) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _competition_result(competition, sport, competitors):
+    """Return (finished, result, home_score, away_score), rejecting invalid finals."""
+    status = competition.get("status", {}).get("type", {})
+    if not status.get("completed"):
+        return False, None, None, None
+    status_name = str(status.get("name", "")).lower()
+    if any(word in status_name for word in ("cancel", "postpon", "suspend", "abandon", "delay")):
+        return True, None, None, None
+    home_score, away_score = _score(competitors[0].get("score")), _score(competitors[1].get("score"))
+    winners = [bool(item.get("winner")) for item in competitors]
+    if winners.count(True) == 1:
+        result = 1.0 if winners[0] else 0.0
+    elif sport == "soccer" and home_score is not None and away_score is not None:
+        result = 1.0 if home_score > away_score else 0.0 if home_score < away_score else 0.5
+    elif sport != "soccer" and home_score is not None and away_score is not None and home_score != away_score:
+        result = 1.0 if home_score > away_score else 0.0
+    else:
+        result = None
+    return True, result, home_score, away_score
 
 def espn(sport, path, day):
     data = get(f"{ESPN}{path}/scoreboard?dates={day:%Y%m%d}&limit=1000" + ("&groups=50" if "college" in path else ""))
+    # Groupings often repeat competitions already present on the event.
     for ev in data.get("events", []):
-        comps = ev.get("competitions", [])
-        for grp in ev.get("groupings", []):
-            comps = comps + grp.get("competitions", [])
-        for c in comps:
-            p = c.get("competitors", [])
-            if len(p) != 2:
+        competitions = {}
+        for competition in ev.get("competitions", []):
+            competitions[str(competition.get("id", id(competition)))] = competition
+        for grouping in ev.get("groupings", []):
+            for competition in grouping.get("competitions", []):
+                competitions[str(competition.get("id", id(competition)))] = competition
+        for competition in competitions.values():
+            competitors = competition.get("competitors", [])
+            if len(competitors) != 2:
                 continue
-            p = sorted(p, key=lambda x: x.get("homeAway") != "home")
-            names = [(x.get("team") or x.get("athlete") or {}).get("displayName") for x in p]
-            if not all(names) or "TBD" in names:
+            competitors = sorted(competitors, key=lambda x: x.get("homeAway") != "home")
+            names = [((item.get("team") or item.get("athlete") or {}).get("displayName")) for item in competitors]
+            if not all(names) or any("TBD" in name.upper() for name in names):
                 continue
-            finished = c.get("status", {}).get("type", {}).get("completed", False)
-            won = None
-            if finished and any(x.get("winner") for x in p):
-                won = int(bool(p[0].get("winner")))
-            elif finished and sport == "soccer":
-                won = 0.5
-            yield dict(league=league(path, ev), id=f"{sport}-{c['id']}", sport=sport, date=c.get("date", ""),
+            finished, won, home_score, away_score = _competition_result(competition, sport, competitors)
+            team_ids = []
+            for item in competitors:
+                team = item.get("team") or item.get("athlete") or {}
+                team_ids.append(f"#{team['id']}" if team.get("id") else key(team.get("displayName", "")))
+            yield dict(league=league(path, ev), id=f"{sport}-{competition.get('id', ev.get('id', 'unknown'))}",
+                       sport=sport, date=competition.get("date", ev.get("date", "")),
                        home=names[0], away=names[1], won=won, finished=finished,
-                       ids=[f"#{x['team']['id']}" for x in p] if sport == "soccer" else None)
+                       home_score=home_score, away_score=away_score,
+                       ids=team_ids if sport == "soccer" else None)
 
 def volleyball(day):
     for e in get(SDB + day.isoformat()).get("events") or []:
@@ -65,17 +123,77 @@ def volleyball(day):
         finished = h not in (None, "") and a not in (None, "") and e.get("strStatus") in ("FT", "AOT", "Match Finished")
         won = int(int(h) > int(a)) if finished and h != a else None
         yield dict(league=e["strLeague"], id="v-" + e["idEvent"], sport=sport, date=e.get("strTimestamp") or e["dateEvent"],
-                   home=e["strHomeTeam"], away=e["strAwayTeam"], won=won, finished=finished)
+                   home=e["strHomeTeam"], away=e["strAwayTeam"], won=won, finished=finished,
+                   home_score=int(h) if finished else None, away_score=int(a) if finished else None)
+
+def record_score(stats, names, prediction, actual_label, actual_index):
+    """Accumulate accuracy, proper scoring rules, and confidence calibration.
+
+    Row layout: [correct, total, brier_sum, logloss_sum,
+                 then seven (count, confidence_sum, correct_sum) bins].
+    Confidence bins cover [0,.4), [.4,.5), [.5,.6), ... [.9,1.0].
+    """
+    probs = prediction.get("probs")
+    pick = prediction.get("pick")
+    correct = int(pick == actual_label)
+    brier = logloss = None
+    if probs and len(probs) in (2, 3):
+        brier, logloss = score_probabilities(probs, actual_index)
+        confidence = max(probs)
+    else:
+        # Legacy records stored only the selected side's probability. Rebuild
+        # the home/away ordering from the selected side; never treat the pick
+        # probability as if it were always the home probability.
+        top = max(0.0, min(1.0, prediction.get("top", 0) / 100))
+        if actual_label == "d":
+            # A legacy two-way prediction has no recoverable draw probability.
+            confidence = None
+        else:
+            legacy_probs = [top, 1 - top] if pick == "h" else [1 - top, top]
+            legacy_actual = 0 if actual_label == "h" else 1
+            brier, logloss = score_probabilities(legacy_probs, legacy_actual)
+            confidence = top
+    edges = (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0000001)
+    bucket = next((i for i, edge in enumerate(edges) if confidence is not None and confidence < edge), 6) if confidence is not None else None
+    for name in names:
+        row = stats.setdefault(name, [0, 0, 0.0, 0.0])
+        while len(row) < 25:
+            row.append(0.0)
+        row[0] += correct
+        row[1] += 1
+        if brier is not None:
+            row[2] += brier
+            row[3] += logloss
+        if bucket is not None:
+            offset = 4 + bucket * 3
+            row[offset] += 1
+            row[offset + 1] += confidence
+            row[offset + 2] += correct
+
 
 def main(back):
     try:
         state = json.load(open("data/state.json"))
     except FileNotFoundError:
         state = {"ratings": {}, "done": []}
-    if state.get("v") != 3:  # keep volleyball, rebuild the rest from history
+    version = state.get("v", 0)
+    if version < 4:  # rebuild legacy mixed basketball rating pools
         back = max(back, 365)
-        state = {"v": 3, "ratings": {k: v for k, v in state["ratings"].items() if k.startswith("volleyball")},
-                 "done": [i for i in state["done"] if i.startswith("v-")]}
+        state = {"ratings": {k: v for k, v in state.get("ratings", {}).items() if k.startswith("volleyball")},
+                 "done": [i for i in state.get("done", []) if i.startswith("v-")],
+                 "pred": {next((n + i[len(o):] for o, n in (("nba-w-", "wnba-"), ("nba-nbl-", "nbl-"),
+                                ("nba-ncaaw-", "ncaaw-"), ("nba-ncaa-", "ncaa-")) if i.startswith(o)), i): q
+                          for i, q in state.get("pred", {}).items()},
+                 "stats": state.get("stats", {})}
+    elif version < 5:  # retain valid v4 ratings and reconstruct recent-form history
+        back = max(back, 365)
+    elif version < 6:  # reconstruct score history for the soccer goal model
+        back = max(back, 365)
+    state["v"] = 13
+    state.setdefault("ratings", {})
+    state.setdefault("done", [])
+    form = state.setdefault("form", {})
+    calibration = state.setdefault("calibration", {})
     done, upcoming, today = set(state["done"]), {}, date.today()
     pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
     for offset in range(-back, 8):
@@ -88,15 +206,23 @@ def main(back):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
             if m["won"] is not None:
+                # Build a deduplicated, last-10 results form table independently
+                # of Elo's done-set so historical form can be reconstructed safely.
+                record_form(form, m["sport"], h, a, m["won"], m["id"], m["date"],
+                            m.get("home_score"), m.get("away_score"))
                 if m["id"] in pred:  # score the prediction saved before the result
                     q = pred.pop(m["id"])
-                    ok = q["pick"] == {1: "h", 0.5: "d", 0: "a"}[m["won"]]
-                    for name in ["all", m["sport"].split("-")[0]] + (["strong"] if q["top"] >= 65 else []):
-                        c = stats.setdefault(name, [0, 0])
-                        c[0] += ok
-                        c[1] += 1
+                    actual_label = {1: "h", 0.5: "d", 0: "a"}[m["won"]]
+                    actual = {"h": 0, "d": 1, "a": 2}[actual_label] if m["sport"] == "soccer" else (0 if actual_label == "h" else 1)
+                    record_score(stats, ["all", m["sport"], "league:" + m["league"]] + (["strong"] if q["top"] >= 65 else []), q, actual_label, actual)
+                    calibration[m["sport"]] = add_calibration_result(
+                        calibration.get(m["sport"], []), q.get("raw_probs"), actual)
                 if m["id"] not in done:
-                    update(table, h, a, m["won"], K.get(m["sport"].split("-")[0], 24), HOME.get(m["sport"].split("-")[0], 0))
+                    base_sport = m["sport"].split("-")[0]
+                    if m["sport"] == "soccer":
+                        update_soccer(table, h, a, m["won"], K.get(base_sport, 24), HOME.get(base_sport, 0))
+                    else:
+                        update(table, h, a, m["won"], K.get(base_sport, 24), HOME.get(base_sport, 0))
                     done.add(m["id"])
             elif not m["finished"] and offset >= 0:
                 upcoming[m["id"]] = m
@@ -108,19 +234,130 @@ def main(back):
         if m["id"] in done:
             continue
         t = state["ratings"][m["sport"]]
-        h, a = map(t.get, m.get("ids") or (key(m["home"]), key(m["away"])))
-        p = draw = None
+        h_key, a_key = m.get("ids") or (key(m["home"]), key(m["away"]))
+        h, a = t.get(h_key), t.get(a_key)
+        p = draw = away_percent = None
+        probs = None
+        goal_meta = basketball_meta = tennis_meta = volleyball_meta = nhl_meta = mlb_meta = nfl_meta = None
+        h_form, h_form_n = form_summary(form, m["sport"], h_key)
+        a_form, a_form_n = form_summary(form, m["sport"], a_key)
+        h_scored, h_conceded, h_score_n = score_form_summary(form, m["sport"], h_key)
+        a_scored, a_conceded, a_score_n = score_form_summary(form, m["sport"], a_key)
         if h and a and min(h[1], a[1]) >= 5:
-            e = prob(h[0], a[0], HOME.get(m["sport"].split("-")[0], 0))
+            base_sport = m["sport"].split("-")[0]
+            is_tennis = base_sport in ("atp", "wta")
+            home_rating = h[0] if is_tennis else h[0] + form_adjustment(form, m["sport"], h_key)
+            away_rating = a[0] if is_tennis else a[0] + form_adjustment(form, m["sport"], a_key)
             if m["sport"] == "soccer":
-                d = 0.27 * (1 - abs(2 * e - 1))
-                e, draw = e - d / 2, round(100 * d)
-            p = round(100 * e)
-        if p is not None:
-            odds = {"h": p, "d": draw or 0, "a": 100 - p - (draw or 0)}
-            best = max(odds, key=odds.get)
-            pred[m["id"]] = {"pick": best, "top": odds[best]}
-        out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {"home_percent": p, "draw_percent": draw})
+                probs, goal_meta = blended_soccer_probabilities(
+                    form, h_key, a_key, home_rating, away_rating, HOME.get(base_sport, 0))
+                basketball_meta = None
+                tennis_meta = None
+                volleyball_meta = None
+            elif is_tennis:
+                probs, tennis_meta = blended_tennis_probabilities(
+                    form, base_sport, h_key, a_key, home_rating, away_rating)
+                goal_meta = basketball_meta = None
+                volleyball_meta = None
+            elif base_sport in BASKETBALL_PRIORS:
+                probs, basketball_meta = blended_basketball_probabilities(
+                    form, base_sport, h_key, a_key, home_rating, away_rating,
+                    HOME.get(base_sport, 0))
+                goal_meta = None
+                tennis_meta = None
+                volleyball_meta = None
+            elif m["sport"].startswith("volleyball-"):
+                probs, volleyball_meta = blended_volleyball_probabilities(
+                    form, m["sport"], h_key, a_key, home_rating, away_rating,
+                    HOME.get(base_sport, 0))
+                goal_meta = basketball_meta = tennis_meta = nhl_meta = None
+            elif m["sport"] == "nhl":
+                probs, nhl_meta = blended_nhl_probabilities(
+                    form, h_key, a_key, home_rating, away_rating, HOME.get(base_sport, 35))
+                goal_meta = basketball_meta = tennis_meta = volleyball_meta = mlb_meta = None
+            elif m["sport"] == "mlb":
+                probs, mlb_meta = blended_mlb_probabilities(
+                    form, h_key, a_key, home_rating, away_rating, HOME.get(base_sport, 25))
+                goal_meta = basketball_meta = tennis_meta = volleyball_meta = nhl_meta = nfl_meta = None
+            elif m["sport"] == "nfl":
+                probs, nfl_meta = blended_nfl_probabilities(
+                    form, h_key, a_key, home_rating, away_rating, HOME.get(base_sport, 55))
+                goal_meta = basketball_meta = tennis_meta = volleyball_meta = nhl_meta = mlb_meta = None
+            else:
+                goal_meta = None
+                basketball_meta = None
+                tennis_meta = None
+                volleyball_meta = None
+                nhl_meta = None
+                mlb_meta = None
+                nfl_meta = None
+                home_probability = prob(home_rating, away_rating, HOME.get(base_sport, 0))
+                probs = [home_probability, 1 - home_probability]
+            p = round(100 * probs[0])
+            if m["sport"] == "soccer":
+                draw = round(100 * probs[1])
+                away_percent = max(0, 100 - p - draw)
+            else:
+                away_percent = 100 - p
+        calibration_meta = {"temperature": 1.0, "samples": len(calibration.get(m["sport"], [])), "applied": False}
+        raw_probs = list(probs) if probs is not None else None
+        if probs is not None:
+            probs, calibration_meta = calibrate_probabilities(
+                probs, calibration.get(m["sport"], []))
+            labels = ("h", "d", "a") if m["sport"] == "soccer" else ("h", "a")
+            best_index = max(range(len(probs)), key=lambda i: probs[i])
+            best = labels[best_index]
+            top = round(100 * probs[best_index])
+            pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs}
+        out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {
+            "home_percent": p, "draw_percent": draw, "away_percent": away_percent,
+            "home_form": round(h_form * 100) if h_form is not None else None,
+            "away_form": round(a_form * 100) if a_form is not None else None,
+            "home_form_games": h_form_n, "away_form_games": a_form_n,
+            "home_avg_scored": round(h_scored, 2) if h_scored is not None else None,
+            "home_avg_conceded": round(h_conceded, 2) if h_conceded is not None else None,
+            "away_avg_scored": round(a_scored, 2) if a_scored is not None else None,
+            "away_avg_conceded": round(a_conceded, 2) if a_conceded is not None else None,
+            "home_score_games": h_score_n, "away_score_games": a_score_n,
+            "calibration_temperature": calibration_meta["temperature"],
+            "calibration_samples": calibration_meta["samples"],
+            "calibration_applied": calibration_meta["applied"],
+            "prediction_model": ("elo-form-dixon-coles-v1" if m["sport"] == "soccer" else "elo-form-basketball-margin-v1" if m["sport"].split("-")[0] in BASKETBALL_PRIORS else "elo-tennis-form-v1" if m["sport"].split("-")[0] in ("atp", "wta") else "elo-volleyball-score-margin-v1" if m["sport"].startswith("volleyball-") else "elo-nhl-final-goals-v1" if m["sport"] == "nhl" else "elo-mlb-final-runs-v1" if m["sport"] == "mlb" else "elo-nfl-final-points-margin-v1" if m["sport"] == "nfl" else "elo-form-v2"),
+            "expected_home_goals": goal_meta["home_goals"] if m["sport"] == "soccer" and goal_meta else None,
+            "expected_away_goals": goal_meta["away_goals"] if m["sport"] == "soccer" and goal_meta else None,
+            "goal_model_weight": goal_meta["score_weight"] if m["sport"] == "soccer" and goal_meta else None,
+            "expected_home_points": basketball_meta["home_points"] if m["sport"].split("-")[0] in BASKETBALL_PRIORS and basketball_meta else None,
+            "expected_away_points": basketball_meta["away_points"] if m["sport"].split("-")[0] in BASKETBALL_PRIORS and basketball_meta else None,
+            "expected_point_margin": basketball_meta["expected_margin"] if m["sport"].split("-")[0] in BASKETBALL_PRIORS and basketball_meta else None,
+            "basketball_model_weight": basketball_meta["score_weight"] if m["sport"].split("-")[0] in BASKETBALL_PRIORS and basketball_meta else None,
+            "tennis_form_weight": tennis_meta["form_weight"] if m["sport"].split("-")[0] in ("atp", "wta") and tennis_meta else None,
+            "tennis_home_recent_win_rate": tennis_meta["home_recent_win_rate"] if m["sport"].split("-")[0] in ("atp", "wta") and tennis_meta else None,
+            "tennis_away_recent_win_rate": tennis_meta["away_recent_win_rate"] if m["sport"].split("-")[0] in ("atp", "wta") and tennis_meta else None,
+            "expected_home_match_score": volleyball_meta["expected_home_match_score"] if m["sport"].startswith("volleyball-") and volleyball_meta else None,
+            "expected_away_match_score": volleyball_meta["expected_away_match_score"] if m["sport"].startswith("volleyball-") and volleyball_meta else None,
+            "expected_match_score_margin": volleyball_meta["expected_match_score_margin"] if m["sport"].startswith("volleyball-") and volleyball_meta else None,
+            "volleyball_model_weight": volleyball_meta["score_weight"] if m["sport"].startswith("volleyball-") and volleyball_meta else None,
+            "expected_home_final_goals": nhl_meta["expected_home_final_goals"] if m["sport"] == "nhl" and nhl_meta else None,
+            "expected_away_final_goals": nhl_meta["expected_away_final_goals"] if m["sport"] == "nhl" and nhl_meta else None,
+            "nhl_model_weight": nhl_meta["score_weight"] if m["sport"] == "nhl" and nhl_meta else None,
+            "nhl_probability_type": nhl_meta["probability_type"] if m["sport"] == "nhl" and nhl_meta else None,
+            "nhl_regulation_probabilities_available": nhl_meta["regulation_probabilities_available"] if m["sport"] == "nhl" and nhl_meta else None,
+            "nhl_goalie_adjustment_available": nhl_meta["goalie_adjustment_available"] if m["sport"] == "nhl" and nhl_meta else None,
+            "expected_home_final_runs": mlb_meta["expected_home_final_runs"] if m["sport"] == "mlb" and mlb_meta else None,
+            "expected_away_final_runs": mlb_meta["expected_away_final_runs"] if m["sport"] == "mlb" and mlb_meta else None,
+            "mlb_model_weight": mlb_meta["score_weight"] if m["sport"] == "mlb" and mlb_meta else None,
+            "mlb_probability_type": mlb_meta["probability_type"] if m["sport"] == "mlb" and mlb_meta else None,
+            "mlb_regulation_probabilities_available": mlb_meta["regulation_probabilities_available"] if m["sport"] == "mlb" and mlb_meta else None,
+            "mlb_pitcher_adjustment_available": mlb_meta["pitcher_adjustment_available"] if m["sport"] == "mlb" and mlb_meta else None,
+            "expected_home_final_points": nfl_meta["expected_home_final_points"] if m["sport"] == "nfl" and nfl_meta else None,
+            "expected_away_final_points": nfl_meta["expected_away_final_points"] if m["sport"] == "nfl" and nfl_meta else None,
+            "expected_final_point_margin": nfl_meta["expected_final_point_margin"] if m["sport"] == "nfl" and nfl_meta else None,
+            "nfl_model_weight": nfl_meta["score_weight"] if m["sport"] == "nfl" and nfl_meta else None,
+            "nfl_probability_type": nfl_meta["probability_type"] if m["sport"] == "nfl" and nfl_meta else None,
+            "nfl_regulation_probabilities_available": nfl_meta["regulation_probabilities_available"] if m["sport"] == "nfl" and nfl_meta else None,
+            "nfl_player_injury_adjustment_available": nfl_meta["player_injury_adjustment_available"] if m["sport"] == "nfl" and nfl_meta else None})
+    state["form"] = form
+    state["calibration"] = calibration
     state["done"] = sorted(done)
     json.dump(state, open("data/state.json", "w"), ensure_ascii=False)
     json.dump(sorted(out, key=lambda x: x["date"]), open("docs/data.json", "w"), ensure_ascii=False, indent=1)
