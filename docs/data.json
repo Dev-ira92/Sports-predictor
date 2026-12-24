@@ -28,7 +28,7 @@
   "date": "2026-12-25T01:15Z",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
-  "home_percent": 54,
+  "home_percent": 52,
   "draw_percent": null
  },
  {
@@ -56,11 +56,19 @@
   "draw_percent": null
  },
  {
+  "sport": "nba-nbl",
+  "date": "2026-12-25T08:30Z",
+  "home": "Sydney Kings",
+  "away": "Illawarra Hawks",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
   "sport": "nba",
   "date": "2026-12-25T17:00Z",
   "home": "New York Knicks",
   "away": "San Antonio Spurs",
-  "home_percent": 44,
+  "home_percent": 48,
   "draw_percent": null
  },
  {
@@ -76,7 +84,7 @@
   "date": "2026-12-25T19:30Z",
   "home": "Boston Celtics",
   "away": "Miami Heat",
-  "home_percent": 72,
+  "home_percent": 77,
   "draw_percent": null
  },
  {
@@ -100,7 +108,7 @@
   "date": "2026-12-26T01:00Z",
   "home": "Minnesota Timberwolves",
   "away": "Oklahoma City Thunder",
-  "home_percent": 72,
+  "home_percent": 66,
   "draw_percent": null
  },
  {
@@ -116,16 +124,72 @@
   "date": "2026-12-26T03:30Z",
   "home": "Golden State Warriors",
   "away": "Denver Nuggets",
-  "home_percent": 57,
+  "home_percent": 49,
   "draw_percent": null
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-26T08:30Z",
+  "home": "Tasmania JackJumpers",
+  "away": "South East Melbourne Phoenix",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T08:40Z",
+  "home": "Western Sydney Wanderers FC",
+  "away": "Newcastle Jets",
+  "home_percent": 55,
+  "draw_percent": 19
  },
  {
   "sport": "soccer",
   "date": "2026-12-26T12:30Z",
   "home": "Aston Villa",
   "away": "Leeds United",
-  "home_percent": 51,
-  "draw_percent": 21
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T12:30Z",
+  "home": "Bolton Wanderers",
+  "away": "Burnley",
+  "home_percent": 68,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T12:30Z",
+  "home": "Sheffield United",
+  "away": "Middlesbrough",
+  "home_percent": 35,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T12:30Z",
+  "home": "Club Brugge",
+  "away": "Royal Charleroi SC",
+  "home_percent": 65,
+  "draw_percent": 15
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T12:30Z",
+  "home": "Aldershot Town",
+  "away": "Woking",
+  "home_percent": 39,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T12:30Z",
+  "home": "Eastleigh",
+  "away": "Worthing",
+  "home_percent": 35,
+  "draw_percent": 26
  },
  {
   "sport": "volleyball-men",
@@ -140,31 +204,455 @@
   "date": "2026-12-26T15:00Z",
   "home": "Everton",
   "away": "Sunderland",
-  "home_percent": 50,
-  "draw_percent": 21
+  "home_percent": 52,
+  "draw_percent": 20
  },
  {
   "sport": "soccer",
   "date": "2026-12-26T15:00Z",
   "home": "Fulham",
   "away": "Brighton & Hove Albion",
-  "home_percent": 36,
-  "draw_percent": 26
+  "home_percent": 29,
+  "draw_percent": 22
  },
  {
   "sport": "soccer",
   "date": "2026-12-26T15:00Z",
   "home": "Ipswich Town",
   "away": "Brentford",
-  "home_percent": 33,
-  "draw_percent": 24
+  "home_percent": 35,
+  "draw_percent": 26
  },
  {
   "sport": "soccer",
   "date": "2026-12-26T15:00Z",
   "home": "Tottenham Hotspur",
   "away": "AFC Bournemouth",
+  "home_percent": 34,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Blackburn Rovers",
+  "away": "Birmingham City",
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Cardiff City",
+  "away": "Millwall",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Charlton Athletic",
+  "away": "Southampton",
+  "home_percent": 26,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Lincoln City",
+  "away": "West Bromwich Albion",
+  "home_percent": 42,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Portsmouth",
+  "away": "Watford",
+  "home_percent": 62,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Preston North End",
+  "away": "Derby County",
+  "home_percent": 39,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Queens Park Rangers",
+  "away": "Bristol City",
+  "home_percent": 59,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Stoke City",
+  "away": "Wrexham",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "West Ham United",
+  "away": "Norwich City",
+  "home_percent": 44,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Wolverhampton Wanderers",
+  "away": "Swansea City",
+  "home_percent": 53,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Celtic",
+  "away": "Motherwell",
+  "home_percent": 76,
+  "draw_percent": 10
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Dundee",
+  "away": "St Mirren",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Falkirk",
+  "away": "Dundee United",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "St Johnstone",
+  "away": "Aberdeen",
+  "home_percent": 59,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "KV Kortrijk",
+  "away": "Cercle Brugge KSV",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Bradford City",
+  "away": "Stockport County",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Burton Albion",
+  "away": "Sheffield Wednesday",
+  "home_percent": 52,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Doncaster Rovers",
+  "away": "Wigan Athletic",
+  "home_percent": 52,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Huddersfield Town",
+  "away": "Blackpool",
+  "home_percent": 68,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Leicester City",
+  "away": "AFC Wimbledon",
+  "home_percent": 72,
+  "draw_percent": 12
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Luton Town",
+  "away": "Bromley",
+  "home_percent": 77,
+  "draw_percent": 10
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Mansfield Town",
+  "away": "Barnsley",
+  "home_percent": 64,
+  "draw_percent": 15
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Milton Keynes Dons",
+  "away": "Leyton Orient",
+  "home_percent": 64,
+  "draw_percent": 15
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Notts County",
+  "away": "Cambridge United",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Oxford United",
+  "away": "Plymouth Argyle",
+  "home_percent": 57,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Peterborough United",
+  "away": "Wycombe Wanderers",
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Stevenage",
+  "away": "Reading",
+  "home_percent": 47,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Barnet",
+  "away": "Colchester United",
+  "home_percent": 74,
+  "draw_percent": 11
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Bristol Rovers",
+  "away": "Walsall",
+  "home_percent": 44,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Cheltenham Town",
+  "away": "Port Vale",
+  "home_percent": 41,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Chesterfield",
+  "away": "Northampton Town",
+  "home_percent": 79,
+  "draw_percent": 9
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Crawley Town",
+  "away": "Gillingham",
+  "home_percent": 42,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Exeter City",
+  "away": "Newport County",
+  "home_percent": 52,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Fleetwood Town",
+  "away": "Crewe Alexandra",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Oldham Athletic",
+  "away": "York City",
+  "home_percent": 36,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Rotherham United",
+  "away": "Rochdale",
+  "home_percent": 33,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Salford City",
+  "away": "Grimsby Town",
+  "home_percent": 51,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Shrewsbury Town",
+  "away": "Swindon Town",
+  "home_percent": 59,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Tranmere Rovers",
+  "away": "Accrington Stanley",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Barrow",
+  "away": "AFC Fylde",
   "home_percent": 46,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Boreham Wood",
+  "away": "Wealdstone",
+  "home_percent": 76,
+  "draw_percent": 10
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Gateshead",
+  "away": "Carlisle United",
+  "home_percent": 21,
+  "draw_percent": 15
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Harrogate Town",
+  "away": "FC Halifax Town",
+  "home_percent": 43,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Hartlepool United",
+  "away": "Boston United",
+  "home_percent": 59,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Kidderminster Harriers",
+  "away": "Forest Green Rovers",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Scunthorpe United",
+  "away": "Altrincham",
+  "home_percent": 33,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Solihull Moors",
+  "away": "Tamworth",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Southend United",
+  "away": "AFC Hornchurch",
+  "home_percent": 67,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Yeovil Town",
+  "away": "Sutton United",
+  "home_percent": 58,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Dunfermline Athletic",
+  "away": "Raith Rovers",
+  "home_percent": 70,
+  "draw_percent": 13
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Livingston",
+  "away": "Stenhousemuir",
+  "home_percent": 38,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T15:00Z",
+  "home": "Partick Thistle",
+  "away": "Queen's Park",
+  "home_percent": 82,
+  "draw_percent": 8
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T16:15Z",
+  "home": "US Avellino",
+  "away": "Juve Stabia",
+  "home_percent": 47,
   "draw_percent": 23
  },
  {
@@ -177,18 +665,34 @@
  },
  {
   "sport": "soccer",
+  "date": "2026-12-26T17:15Z",
+  "home": "OH Leuven",
+  "away": "KVC Westerlo",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
   "date": "2026-12-26T17:30Z",
   "home": "Hull City",
   "away": "Liverpool",
-  "home_percent": 42,
-  "draw_percent": 25
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T17:45Z",
+  "home": "Kilmarnock",
+  "away": "Rangers",
+  "home_percent": 22,
+  "draw_percent": 17
  },
  {
   "sport": "nba",
   "date": "2026-12-26T18:00Z",
   "home": "Washington Wizards",
   "away": "Portland Trail Blazers",
-  "home_percent": 51,
+  "home_percent": 38,
   "draw_percent": null
  },
  {
@@ -201,18 +705,34 @@
  },
  {
   "sport": "soccer",
+  "date": "2026-12-26T19:45Z",
+  "home": "RAAL La Louvière",
+  "away": "Waasland-Beveren",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-26T19:45Z",
+  "home": "Standard Liege",
+  "away": "Union St.-Gilloise",
+  "home_percent": 24,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
   "date": "2026-12-26T20:00Z",
   "home": "Newcastle United",
   "away": "Manchester City",
-  "home_percent": 44,
-  "draw_percent": 24
+  "home_percent": 30,
+  "draw_percent": 22
  },
  {
   "sport": "nba",
   "date": "2026-12-26T20:30Z",
   "home": "Atlanta Hawks",
   "away": "Charlotte Hornets",
-  "home_percent": 79,
+  "home_percent": 78,
   "draw_percent": null
  },
  {
@@ -220,7 +740,7 @@
   "date": "2026-12-26T21:30Z",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
-  "home_percent": 43,
+  "home_percent": 39,
   "draw_percent": null
  },
  {
@@ -228,7 +748,7 @@
   "date": "2026-12-26T22:00Z",
   "home": "Utah Jazz",
   "away": "Indiana Pacers",
-  "home_percent": 57,
+  "home_percent": 55,
   "draw_percent": null
  },
  {
@@ -236,7 +756,7 @@
   "date": "2026-12-26T23:00Z",
   "home": "Brooklyn Nets",
   "away": "New Orleans Pelicans",
-  "home_percent": 74,
+  "home_percent": 70,
   "draw_percent": null
  },
  {
@@ -244,7 +764,7 @@
   "date": "2026-12-26T23:00Z",
   "home": "Florida Panthers",
   "away": "Tampa Bay Lightning",
-  "home_percent": 57,
+  "home_percent": 53,
   "draw_percent": null
  },
  {
@@ -252,7 +772,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Orlando Magic",
   "away": "Toronto Raptors",
-  "home_percent": 74,
+  "home_percent": 73,
   "draw_percent": null
  },
  {
@@ -260,7 +780,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Boston Bruins",
   "away": "New York Islanders",
-  "home_percent": 56,
+  "home_percent": 57,
   "draw_percent": null
  },
  {
@@ -268,7 +788,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Buffalo Sabres",
   "away": "New Jersey Devils",
-  "home_percent": 47,
+  "home_percent": 52,
   "draw_percent": null
  },
  {
@@ -276,7 +796,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Montreal Canadiens",
   "away": "Toronto Maple Leafs",
-  "home_percent": 62,
+  "home_percent": 69,
   "draw_percent": null
  },
  {
@@ -284,7 +804,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Carolina Hurricanes",
   "away": "Pittsburgh Penguins",
-  "home_percent": 67,
+  "home_percent": 73,
   "draw_percent": null
  },
  {
@@ -292,7 +812,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Nashville Predators",
   "away": "Detroit Red Wings",
-  "home_percent": 59,
+  "home_percent": 61,
   "draw_percent": null
  },
  {
@@ -300,7 +820,7 @@
   "date": "2026-12-27T00:00Z",
   "home": "Minnesota Wild",
   "away": "Winnipeg Jets",
-  "home_percent": 59,
+  "home_percent": 61,
   "draw_percent": null
  },
  {
@@ -308,7 +828,7 @@
   "date": "2026-12-27T01:00Z",
   "home": "Chicago Bulls",
   "away": "Detroit Pistons",
-  "home_percent": 59,
+  "home_percent": 45,
   "draw_percent": null
  },
  {
@@ -316,7 +836,7 @@
   "date": "2026-12-27T01:00Z",
   "home": "Dallas Mavericks",
   "away": "Phoenix Suns",
-  "home_percent": 70,
+  "home_percent": 64,
   "draw_percent": null
  },
  {
@@ -324,7 +844,7 @@
   "date": "2026-12-27T01:00Z",
   "home": "Washington Capitals",
   "away": "Columbus Blue Jackets",
-  "home_percent": 56,
+  "home_percent": 57,
   "draw_percent": null
  },
  {
@@ -332,15 +852,23 @@
   "date": "2026-12-27T01:00Z",
   "home": "Minnesota Vikings",
   "away": "Washington Commanders",
-  "home_percent": 66,
+  "home_percent": 67,
   "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T02:00Z",
+  "home": "Cartaginés",
+  "away": "Alajuelense",
+  "home_percent": 45,
+  "draw_percent": 24
  },
  {
   "sport": "nhl",
   "date": "2026-12-27T03:00Z",
   "home": "Calgary Flames",
   "away": "Vancouver Canucks",
-  "home_percent": 61,
+  "home_percent": 65,
   "draw_percent": null
  },
  {
@@ -348,7 +876,7 @@
   "date": "2026-12-27T03:00Z",
   "home": "Los Angeles Kings",
   "away": "Utah Mammoth",
-  "home_percent": 52,
+  "home_percent": 48,
   "draw_percent": null
  },
  {
@@ -356,7 +884,7 @@
   "date": "2026-12-27T03:00Z",
   "home": "San Jose Sharks",
   "away": "Vegas Golden Knights",
-  "home_percent": 53,
+  "home_percent": 51,
   "draw_percent": null
  },
  {
@@ -364,16 +892,160 @@
   "date": "2026-12-27T03:30Z",
   "home": "LA Clippers",
   "away": "Memphis Grizzlies",
-  "home_percent": 39,
+  "home_percent": 52,
   "draw_percent": null
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-27T04:00Z",
+  "home": "Illawarra Hawks",
+  "away": "New Zealand Breakers",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T04:15Z",
+  "home": "Melbourne City",
+  "away": "Sydney FC ",
+  "home_percent": 69,
+  "draw_percent": 13
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T05:50Z",
+  "home": "Adelaide United ",
+  "away": "Central Coast Mariners",
+  "home_percent": 42,
+  "draw_percent": 25
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-27T06:00Z",
+  "home": "Brisbane Bullets",
+  "away": "Cairns Taipans",
+  "home_percent": 48,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T07:00Z",
+  "home": "Melbourne City FC",
+  "away": "Auckland FC",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T09:00Z",
+  "home": "Adelaide United FC",
+  "away": "Central Coast Mariners FC",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T11:30Z",
+  "home": "Modena",
+  "away": "Palermo",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T12:00Z",
+  "home": "Heart of Midlothian",
+  "away": "Hibernian",
+  "home_percent": 62,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T12:30Z",
+  "home": "Anderlecht",
+  "away": "Sint-Truidense",
+  "home_percent": 59,
+  "draw_percent": 17
  },
  {
   "sport": "soccer",
   "date": "2026-12-27T14:00Z",
   "home": "Coventry City",
   "away": "Chelsea",
-  "home_percent": 44,
-  "draw_percent": 24
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Arezzo",
+  "away": "Vicenza",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Catanzaro",
+  "away": "Empoli",
+  "home_percent": 63,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Cremonese",
+  "away": "Ascoli",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Mantova",
+  "away": "Padova",
+  "home_percent": 67,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Sudtirol",
+  "away": "Carrarese",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T14:00Z",
+  "home": "Virtus Entella",
+  "away": "Benevento",
+  "home_percent": 33,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T15:00Z",
+  "home": "Saudi Arabia",
+  "away": "Qatar",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T15:00Z",
+  "home": "Racing Genk",
+  "away": "Lommel SK",
+  "home_percent": 53,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T15:30Z",
+  "home": "Santa Clara",
+  "away": "Estrela",
+  "home_percent": 54,
+  "draw_percent": 19
  },
  {
   "sport": "volleyball-men",
@@ -382,6 +1054,22 @@
   "away": "Barock Volleys MTV Ludwigsburg",
   "home_percent": null,
   "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T16:00Z",
+  "home": "Al Nassr",
+  "away": "Al Wasl",
+  "home_percent": 74,
+  "draw_percent": 11
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T16:15Z",
+  "home": "Cesena",
+  "away": "Pisa",
+  "home_percent": 51,
+  "draw_percent": 21
  },
  {
   "sport": "volleyball-men",
@@ -396,8 +1084,8 @@
   "date": "2026-12-27T16:30Z",
   "home": "Manchester United",
   "away": "Nottingham Forest",
-  "home_percent": 39,
-  "draw_percent": 26
+  "home_percent": 43,
+  "draw_percent": 24
  },
  {
   "sport": "volleyball-men",
@@ -406,6 +1094,14 @@
   "away": "Jastrzębie Barkom",
   "home_percent": null,
   "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T17:30Z",
+  "home": "KAA Gent",
+  "away": "Antwerp",
+  "home_percent": 67,
+  "draw_percent": 14
  },
  {
   "sport": "nfl",
@@ -428,7 +1124,7 @@
   "date": "2026-12-27T18:00Z",
   "home": "New Orleans Saints",
   "away": "Arizona Cardinals",
-  "home_percent": 61,
+  "home_percent": 62,
   "draw_percent": null
  },
  {
@@ -436,7 +1132,7 @@
   "date": "2026-12-27T18:00Z",
   "home": "New York Jets",
   "away": "New England Patriots",
-  "home_percent": 50,
+  "home_percent": 44,
   "draw_percent": null
  },
  {
@@ -452,7 +1148,31 @@
   "date": "2026-12-27T18:00Z",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
-  "home_percent": 49,
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T18:15Z",
+  "home": "KV Mechelen",
+  "away": "Zulte-Waregem",
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-27T18:30Z",
+  "home": "Sampdoria",
+  "away": "Hellas Verona",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-27T19:00Z",
+  "home": "Duquesne Dukes",
+  "away": "Cleary University Cougars",
+  "home_percent": null,
   "draw_percent": null
  },
  {
@@ -460,15 +1180,39 @@
   "date": "2026-12-27T19:00Z",
   "home": "Crystal Palace",
   "away": "Arsenal",
-  "home_percent": 27,
-  "draw_percent": 20
+  "home_percent": 25,
+  "draw_percent": 18
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-27T20:00Z",
+  "home": "Saint Louis Billikens",
+  "away": "Missouri Baptist Spartans",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-27T20:00Z",
+  "home": "LSU Tigers",
+  "away": "Alcorn State Lady Braves",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-27T20:00Z",
+  "home": "Ole Miss Rebels",
+  "away": "Mississippi Valley State Devilettes",
+  "home_percent": 86,
+  "draw_percent": null
  },
  {
   "sport": "nhl",
   "date": "2026-12-27T20:00Z",
   "home": "Chicago Blackhawks",
   "away": "Philadelphia Flyers",
-  "home_percent": 55,
+  "home_percent": 50,
   "draw_percent": null
  },
  {
@@ -476,7 +1220,23 @@
   "date": "2026-12-27T20:30Z",
   "home": "Houston Rockets",
   "away": "Oklahoma City Thunder",
-  "home_percent": 76,
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-27T20:30Z",
+  "home": "Sam Houston Bearkats",
+  "away": "Our Lady of the Lake Saints",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-27T21:00Z",
+  "home": "George Mason Patriots",
+  "away": "McDaniel Green Terror",
+  "home_percent": null,
   "draw_percent": null
  },
  {
@@ -492,7 +1252,7 @@
   "date": "2026-12-27T21:25Z",
   "home": "Kansas City Chiefs",
   "away": "San Francisco 49ers",
-  "home_percent": 47,
+  "home_percent": 43,
   "draw_percent": null
  },
  {
@@ -500,7 +1260,7 @@
   "date": "2026-12-27T22:00Z",
   "home": "St. Louis Blues",
   "away": "New York Rangers",
-  "home_percent": 56,
+  "home_percent": 61,
   "draw_percent": null
  },
  {
@@ -508,7 +1268,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "Cleveland Cavaliers",
   "away": "Washington Wizards",
-  "home_percent": 68,
+  "home_percent": 81,
   "draw_percent": null
  },
  {
@@ -516,7 +1276,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "Miami Heat",
   "away": "Charlotte Hornets",
-  "home_percent": 78,
+  "home_percent": 75,
   "draw_percent": null
  },
  {
@@ -524,7 +1284,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "New York Knicks",
   "away": "Brooklyn Nets",
-  "home_percent": 65,
+  "home_percent": 83,
   "draw_percent": null
  },
  {
@@ -532,7 +1292,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "Orlando Magic",
   "away": "Milwaukee Bucks",
-  "home_percent": 83,
+  "home_percent": 86,
   "draw_percent": null
  },
  {
@@ -540,7 +1300,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "Sacramento Kings",
   "away": "Utah Jazz",
-  "home_percent": 51,
+  "home_percent": 54,
   "draw_percent": null
  },
  {
@@ -548,7 +1308,7 @@
   "date": "2026-12-27T23:00Z",
   "home": "Columbus Blue Jackets",
   "away": "Edmonton Oilers",
-  "home_percent": 47,
+  "home_percent": 50,
   "draw_percent": null
  },
  {
@@ -556,7 +1316,7 @@
   "date": "2026-12-28T00:00Z",
   "home": "Detroit Pistons",
   "away": "Portland Trail Blazers",
-  "home_percent": 64,
+  "home_percent": 69,
   "draw_percent": null
  },
  {
@@ -564,7 +1324,7 @@
   "date": "2026-12-28T00:00Z",
   "home": "San Antonio Spurs",
   "away": "Atlanta Hawks",
-  "home_percent": 70,
+  "home_percent": 73,
   "draw_percent": null
  },
  {
@@ -572,7 +1332,7 @@
   "date": "2026-12-28T00:00Z",
   "home": "Montreal Canadiens",
   "away": "Dallas Stars",
-  "home_percent": 50,
+  "home_percent": 52,
   "draw_percent": null
  },
  {
@@ -580,7 +1340,7 @@
   "date": "2026-12-28T00:00Z",
   "home": "New Jersey Devils",
   "away": "Boston Bruins",
-  "home_percent": 63,
+  "home_percent": 62,
   "draw_percent": null
  },
  {
@@ -588,7 +1348,7 @@
   "date": "2026-12-28T00:00Z",
   "home": "New York Islanders",
   "away": "Ottawa Senators",
-  "home_percent": 51,
+  "home_percent": 50,
   "draw_percent": null
  },
  {
@@ -596,7 +1356,7 @@
   "date": "2026-12-28T01:00Z",
   "home": "Denver Nuggets",
   "away": "Indiana Pacers",
-  "home_percent": 72,
+  "home_percent": 81,
   "draw_percent": null
  },
  {
@@ -604,7 +1364,7 @@
   "date": "2026-12-28T01:00Z",
   "home": "Anaheim Ducks",
   "away": "Colorado Avalanche",
-  "home_percent": 49,
+  "home_percent": 45,
   "draw_percent": null
  },
  {
@@ -612,7 +1372,7 @@
   "date": "2026-12-28T01:20Z",
   "home": "Dallas Cowboys",
   "away": "Jacksonville Jaguars",
-  "home_percent": 43,
+  "home_percent": 45,
   "draw_percent": null
  },
  {
@@ -620,7 +1380,7 @@
   "date": "2026-12-28T01:30Z",
   "home": "Golden State Warriors",
   "away": "Minnesota Timberwolves",
-  "home_percent": 56,
+  "home_percent": 48,
   "draw_percent": null
  },
  {
@@ -628,7 +1388,7 @@
   "date": "2026-12-28T02:00Z",
   "home": "LA Clippers",
   "away": "Philadelphia 76ers",
-  "home_percent": 45,
+  "home_percent": 44,
   "draw_percent": null
  },
  {
@@ -636,7 +1396,4695 @@
   "date": "2026-12-28T02:00Z",
   "home": "Los Angeles Lakers",
   "away": "Memphis Grizzlies",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T06:00Z",
+  "home": "Western Sydney ",
+  "away": "Canberra United ",
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T08:00Z",
+  "home": "Sydney FC",
+  "away": "Macarthur FC",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "AFC Fylde",
+  "away": "Gateshead",
+  "home_percent": 74,
+  "draw_percent": 11
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "AFC Hornchurch",
+  "away": "Boreham Wood",
+  "home_percent": 23,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Altrincham",
+  "away": "Barrow",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Carlisle United",
+  "away": "Hartlepool United",
+  "home_percent": 70,
+  "draw_percent": 13
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "FC Halifax Town",
+  "away": "Scunthorpe United",
+  "home_percent": 67,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Sutton United",
+  "away": "Southend United",
+  "home_percent": 32,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Tamworth",
+  "away": "Kidderminster Harriers",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Woking",
+  "away": "Yeovil Town",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T15:00Z",
+  "home": "Worthing",
+  "away": "Aldershot Town",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T17:00Z",
+  "home": "Drexel Dragons",
+  "away": "Cairn Highlanders",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T17:00Z",
+  "home": "Fairleigh Dickinson Knights",
+  "away": "Manhattanville Valiants",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T17:00Z",
+  "home": "West Georgia Wolves",
+  "away": "Auburn Montgomery Senators",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T18:00Z",
+  "home": "Florida Atlantic Owls",
+  "away": "St. Thomas (FL) Bobcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T18:00Z",
+  "home": "Bowling Green Falcons",
+  "away": "Fresno State Bulldogs",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T18:00Z",
+  "home": "Maritimo",
+  "away": "Braga",
+  "home_percent": 29,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T18:45Z",
+  "home": "Gil Vicente",
+  "away": "Arouca",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T19:00Z",
+  "home": "North Carolina Central Eagles",
+  "away": "Truett McConnell Bears",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T19:00Z",
+  "home": "South Carolina Upstate Spartans",
+  "away": "Virginia Lynchburg Dragons",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T19:00Z",
+  "home": "Florida Gulf Coast Eagles",
+  "away": "Florida Tech Panthers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T19:00Z",
+  "home": "Jacksonville Dolphins",
+  "away": "Fort Lauderdale Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T19:00Z",
+  "home": "St. Bonaventure Bonnies",
+  "away": "Roberts Wesleyan Redhawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:00Z",
+  "home": "Virginia Tech Hokies",
+  "away": "Charleston Cougars",
   "home_percent": 69,
   "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:00Z",
+  "home": "Old Dominion Monarchs",
+  "away": "Morgan State Lady Bears",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:00Z",
+  "home": "IU Indianapolis Jaguars",
+  "away": "Grace (IN) Lancers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:00Z",
+  "home": "St. Thomas Tommies",
+  "away": "Wisconsin Superior Yellowjackets",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:00Z",
+  "home": "Abilene Christian Wildcats",
+  "away": "Nelson (TX) Lions",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-28T19:00Z",
+  "home": "Minnesota Wild",
+  "away": "Vegas Golden Knights",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T19:30Z",
+  "home": "Drexel Dragons",
+  "away": "NJIT Highlanders",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T20:00Z",
+  "home": "Grambling Tigers",
+  "away": "College of Biblical Studies Ambassadors",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T20:00Z",
+  "home": "Southern Jaguars",
+  "away": "Southern New Orleans Knights",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T20:00Z",
+  "home": "Winthrop Eagles",
+  "away": "Morris Hornets",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T20:00Z",
+  "home": "Kentucky Wildcats",
+  "away": "Kent State Golden Flashes",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T20:00Z",
+  "home": "Georgia Lady Bulldogs",
+  "away": "Georgia Southern Eagles",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T20:00Z",
+  "home": "Necaxa",
+  "away": "Club Atlético Morelia",
+  "home_percent": 28,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T20:00Z",
+  "home": "Tijuana",
+  "away": "Puebla",
+  "home_percent": 61,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-28T20:45Z",
+  "home": "FC Porto",
+  "away": "C.D. Nacional",
+  "home_percent": 84,
+  "draw_percent": 7
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T21:00Z",
+  "home": "Mississippi State Bulldogs",
+  "away": "Jackson State Lady Tigers",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T21:00Z",
+  "home": "New Hampshire Wildcats",
+  "away": "Stonehill Skyhawks",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T22:00Z",
+  "home": "UNC Wilmington Seahawks",
+  "away": "Columbia (SC) Fighting Koalas",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T22:00Z",
+  "home": "Longwood Lancers",
+  "away": "Lynchburg Hornets",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T22:00Z",
+  "home": "Portland Pilots",
+  "away": "Evergreen State Geoducks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T22:00Z",
+  "home": "Old Dominion Monarchs",
+  "away": "Charleston Southern Buccaneers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T22:00Z",
+  "home": "Monmouth Hawks",
+  "away": "Cheyney (PA) Wolves",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T22:00Z",
+  "home": "Florida Gulf Coast Eagles",
+  "away": "New College Mighty Banyans",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T22:00Z",
+  "home": "Stanford Cardinal",
+  "away": "Cal Poly Mustangs",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T22:30Z",
+  "home": "Dartmouth Big Green",
+  "away": "Vermont Catamounts",
+  "home_percent": 39,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-28T23:00Z",
+  "home": "Towson Tigers",
+  "away": "Johns Hopkins Blue Jays",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T23:00Z",
+  "home": "South Carolina Gamecocks",
+  "away": "Gardner-Webb Runnin' Bulldogs",
+  "home_percent": 92,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T23:00Z",
+  "home": "Duke Blue Devils",
+  "away": "Syracuse Orange",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T23:00Z",
+  "home": "Jacksonville Dolphins",
+  "away": "Fort Lauderdale Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-28T23:00Z",
+  "home": "Virginia Cavaliers",
+  "away": "Norfolk State Spartans",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:00Z",
+  "home": "Ole Miss Rebels",
+  "away": "Jackson State Tigers",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:00Z",
+  "home": "Kentucky Wildcats",
+  "away": "Gardner-Webb Runnin' Bulldogs",
+  "home_percent": 85,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:00Z",
+  "home": "James Madison Dukes",
+  "away": "Notre Dame (MD) Gators",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:00Z",
+  "home": "Presbyterian Blue Hose",
+  "away": "Columbia International Rams",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:00Z",
+  "home": "High Point Panthers",
+  "away": "Pfeiffer Falcons",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "Pittsburgh Panthers",
+  "away": "Notre Dame Fighting Irish",
+  "home_percent": 39,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "Cleveland State Vikings",
+  "away": "Defiance Yellow Jackets",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "Auburn Tigers",
+  "away": "South Alabama Jaguars",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "SE Louisiana Lady Lions",
+  "away": "Louisiana Christian Wildcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "Clemson Tigers",
+  "away": "Kennesaw State Owls",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "West Florida Argonauts",
+  "away": "UT Arlington Mavericks",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:00Z",
+  "home": "Miami Hurricanes",
+  "away": "Bethune-Cookman Wildcats",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T00:00Z",
+  "home": "Buffalo Sabres",
+  "away": "Detroit Red Wings",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T00:00Z",
+  "home": "Florida Panthers",
+  "away": "Nashville Predators",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T00:00Z",
+  "home": "Washington Capitals",
+  "away": "Edmonton Oilers",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T00:00Z",
+  "home": "Carolina Hurricanes",
+  "away": "Tampa Bay Lightning",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-29T00:30Z",
+  "home": "Toronto Raptors",
+  "away": "New Orleans Pelicans",
+  "home_percent": 79,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:30Z",
+  "home": "Texas Tech Red Raiders",
+  "away": "Mississippi Valley State Delta Devils",
+  "home_percent": 87,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:30Z",
+  "home": "Western Kentucky Hilltoppers",
+  "away": "Bethel (TN) Wildcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:30Z",
+  "home": "Central Arkansas Bears",
+  "away": "Stetson Hatters",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T00:30Z",
+  "home": "Mississippi State Bulldogs",
+  "away": "Campbell Fighting Camels",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:30Z",
+  "home": "Vanderbilt Commodores",
+  "away": "Little Rock Trojans",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T00:30Z",
+  "home": "Arkansas Razorbacks",
+  "away": "UL Monroe Warhawks",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-29T01:00Z",
+  "home": "Boston Celtics",
+  "away": "Cleveland Cavaliers",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "LSU Tigers",
+  "away": "Washington State Cougars",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "South Alabama Jaguars",
+  "away": "Mobile Rams",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "Northern Arizona Lumberjacks",
+  "away": "Benedictine Mesa Redhawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "Southern Indiana Screaming Eagles",
+  "away": "Brescia Bearcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "Tarleton State Texans",
+  "away": "West Florida Argonauts",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "Austin Peay Governors",
+  "away": "UT Southern Firehawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T01:00Z",
+  "home": "Oklahoma Sooners",
+  "away": "UL Monroe Warhawks",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T01:00Z",
+  "home": "Texas Longhorns",
+  "away": "Harvard Crimson",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T01:00Z",
+  "home": "North Carolina Tar Heels",
+  "away": "UNC Wilmington Seahawks",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T01:00Z",
+  "home": "Winnipeg Jets",
+  "away": "San Jose Sharks",
+  "home_percent": 54,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2026-12-29T01:15Z",
+  "home": "Detroit Lions",
+  "away": "New York Giants",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-29T02:00Z",
+  "home": "Phoenix Suns",
+  "away": "Golden State Warriors",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T02:00Z",
+  "home": "Arizona Wildcats",
+  "away": "Incarnate Word Cardinals",
+  "home_percent": 91,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T02:00Z",
+  "home": "Idaho State Bengals",
+  "away": "Northwest Indian RedHawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T02:00Z",
+  "home": "UC Davis Aggies",
+  "away": "Pacific Union Pioneers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-29T02:30Z",
+  "home": "Vancouver Canucks",
+  "away": "Los Angeles Kings",
+  "home_percent": 42,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T03:00Z",
+  "home": "Washington Huskies",
+  "away": "Cornell Big Red",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T03:00Z",
+  "home": "Santa Clara Broncos",
+  "away": "Dominican (CA) Penguins",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-29T03:30Z",
+  "home": "Denver Nuggets",
+  "away": "Minnesota Timberwolves",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T05:15Z",
+  "home": "Melbourne Victory ",
+  "away": "Wellington Phoenix",
+  "home_percent": 44,
+  "draw_percent": 24
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-29T08:30Z",
+  "home": "Sydney Kings",
+  "away": "Melbourne United",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T08:45Z",
+  "home": "Melbourne Victory",
+  "away": "Wellington Phoenix",
+  "home_percent": 46,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T13:00Z",
+  "home": "Londrina",
+  "away": "Operário MS",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T17:00Z",
+  "home": "Clemson Tigers",
+  "away": "Virginia Cavaliers",
+  "home_percent": 45,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T17:00Z",
+  "home": "Ohio Bobcats",
+  "away": "Ohio Wesleyan Battling Bishops",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T18:00Z",
+  "home": "Illinois Fighting Illini",
+  "away": "Iowa Hawkeyes",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T18:00Z",
+  "home": "Central Michigan Chippewas",
+  "away": "IU Wesleyan Wildcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T18:00Z",
+  "home": "Alabama State Lady Hornets",
+  "away": "Rust Bearcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T18:00Z",
+  "home": "Wrexham",
+  "away": "Blackburn Rovers",
+  "home_percent": 61,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T18:45Z",
+  "home": "Casa Pia",
+  "away": "FC Famalicao",
+  "home_percent": 35,
+  "draw_percent": 26
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "Houston Cougars",
+  "away": "Texas A&M-Corpus Christi Islanders",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "UMass Lowell River Hawks",
+  "away": "Emerson Lions",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "UNC Asheville Bulldogs",
+  "away": "Spartanburg Methodist Pioneers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "Delaware Blue Hens",
+  "away": "Georgian Court Lions",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "NJIT Highlanders",
+  "away": "Saint Elizabeth Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "Bryant Bulldogs",
+  "away": "Harvard Crimson",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "Dartmouth Big Green",
+  "away": "Stonehill Skyhawks",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T19:00Z",
+  "home": "Oklahoma State Cowboys",
+  "away": "Houston Christian Huskies",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "Delaware State Hornets",
+  "away": "Notre Dame (MD) Gators",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "North Carolina A&T Aggies",
+  "away": "Lander Senators",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "Elon Phoenix",
+  "away": "North Carolina Wesleyan Battling Bishops",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "Chicago State Cougars",
+  "away": "Howard Bison",
+  "home_percent": 44,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "North Florida Ospreys",
+  "away": "Tarleton State Texans",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T19:00Z",
+  "home": "Marist Red Foxes",
+  "away": "Mount St. Mary's Mountaineers",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:00Z",
+  "home": "Forest Green Rovers",
+  "away": "Solihull Moors",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:30Z",
+  "home": "Hull City",
+  "away": "Leeds United",
+  "home_percent": 39,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:30Z",
+  "home": "Tottenham Hotspur",
+  "away": "Brighton & Hove Albion",
+  "home_percent": 31,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Bristol City",
+  "away": "Stoke City",
+  "home_percent": 31,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Burnley",
+  "away": "Lincoln City",
+  "home_percent": 30,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Derby County",
+  "away": "Sheffield United",
+  "home_percent": 36,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Middlesbrough",
+  "away": "Bolton Wanderers",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Millwall",
+  "away": "Portsmouth",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Norwich City",
+  "away": "Charlton Athletic",
+  "home_percent": 67,
+  "draw_percent": 14
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Swansea City",
+  "away": "Queens Park Rangers",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Watford",
+  "away": "Wolverhampton Wanderers",
+  "home_percent": 28,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "West Bromwich Albion",
+  "away": "Preston North End",
+  "home_percent": 73,
+  "draw_percent": 12
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "AFC Wimbledon",
+  "away": "Luton Town",
+  "home_percent": 21,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Barnsley",
+  "away": "Burton Albion",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Blackpool",
+  "away": "Bradford City",
+  "home_percent": 30,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Bromley",
+  "away": "Oxford United",
+  "home_percent": 29,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Cambridge United",
+  "away": "Doncaster Rovers",
+  "home_percent": 55,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Leyton Orient",
+  "away": "Leicester City",
+  "home_percent": 38,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Plymouth Argyle",
+  "away": "Milton Keynes Dons",
+  "home_percent": 35,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Sheffield Wednesday",
+  "away": "Mansfield Town",
+  "home_percent": 39,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Stockport County",
+  "away": "Huddersfield Town",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Wigan Athletic",
+  "away": "Notts County",
+  "home_percent": 36,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Wycombe Wanderers",
+  "away": "Stevenage",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Accrington Stanley",
+  "away": "Rotherham United",
+  "home_percent": 62,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Colchester United",
+  "away": "Crawley Town",
+  "home_percent": 51,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Crewe Alexandra",
+  "away": "Tranmere Rovers",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Gillingham",
+  "away": "Barnet",
+  "home_percent": 28,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Grimsby Town",
+  "away": "Oldham Athletic",
+  "home_percent": 57,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Newport County",
+  "away": "Shrewsbury Town",
+  "home_percent": 51,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Northampton Town",
+  "away": "Cheltenham Town",
+  "home_percent": 32,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Port Vale",
+  "away": "Bristol Rovers",
+  "home_percent": 58,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Rochdale",
+  "away": "Salford City",
+  "home_percent": 40,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Swindon Town",
+  "away": "Exeter City",
+  "home_percent": 33,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Walsall",
+  "away": "Chesterfield",
+  "home_percent": 33,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "York City",
+  "away": "Fleetwood Town",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Boston United",
+  "away": "Harrogate Town",
+  "home_percent": 32,
+  "draw_percent": 24
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T19:45Z",
+  "home": "Wealdstone",
+  "away": "Eastleigh",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T20:00Z",
+  "home": "Ohio Bobcats",
+  "away": "Bryant & Stratton (OH) Bobcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Wisconsin Badgers",
+  "away": "USC Trojans",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Sam Houston Bearkats",
+  "away": "UNT Dallas Trailblazers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Texas Southern Tigers",
+  "away": "Southern Arkansas Muleriders",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Valparaiso Beacons",
+  "away": "Indiana State Sycamores",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Fairleigh Dickinson Knights",
+  "away": "Bloomfield Deacons",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T20:00Z",
+  "home": "Towson Tigers",
+  "away": "Maryland Eastern Shore Hawks",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:00Z",
+  "home": "Birmingham City",
+  "away": "Cardiff City",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:00Z",
+  "home": "Tigres UANL",
+  "away": "Club Jaiba Brava",
+  "home_percent": 58,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:00Z",
+  "home": "Reading",
+  "away": "Peterborough United",
+  "home_percent": 63,
+  "draw_percent": 16
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:15Z",
+  "home": "Everton",
+  "away": "Manchester City",
+  "home_percent": 29,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:15Z",
+  "home": "Southampton",
+  "away": "West Ham United",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T20:30Z",
+  "home": "Central Michigan Chippewas",
+  "away": "Michigan Dearborn Wolves",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-29T20:45Z",
+  "home": "Benfica",
+  "away": "Sporting CP",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T22:00Z",
+  "home": "Texas Southern Tigers",
+  "away": "Texas A&M-San Antonio Jaguars",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T22:00Z",
+  "home": "Cincinnati Bearcats",
+  "away": "Bethune-Cookman Wildcats",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "Florida Gators",
+  "away": "Long Island University Sharks",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "Rutgers Scarlet Knights",
+  "away": "Delaware State Hornets",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "South Carolina Gamecocks",
+  "away": "South Carolina State Bulldogs",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "UMBC Retrievers",
+  "away": "Coppin State Eagles",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "Florida State Seminoles",
+  "away": "Syracuse Orange",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "Brown Bears",
+  "away": "Maine Black Bears",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:00Z",
+  "home": "Bowling Green Falcons",
+  "away": "Aquinas Saints",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Michigan Wolverines",
+  "away": "Michigan State Spartans",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Penn State Lady Lions",
+  "away": "Purdue Boilermakers",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Mercyhurst Lakers",
+  "away": "Allegheny Gators",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Saint Peter's Peacocks",
+  "away": "Manhattan Jaspers",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Iona Gaels",
+  "away": "Merrimack Warriors",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Siena Saints",
+  "away": "Fairfield Stags",
+  "home_percent": 42,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Buffalo Bulls",
+  "away": "Cornell Big Red",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Chattanooga Mocs",
+  "away": "Samford Bulldogs",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:00Z",
+  "home": "Western Carolina Catamounts",
+  "away": "Mercer Bears",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:07Z",
+  "home": "Binghamton Bearcats",
+  "away": "Marywood Pacers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:30Z",
+  "home": "Nicholls Colonels",
+  "away": "College of Biblical Studies Ambassadors",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:30Z",
+  "home": "UAlbany Great Danes",
+  "away": "Columbia Lions",
+  "home_percent": 50,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-29T23:30Z",
+  "home": "Maryland Terrapins",
+  "away": "Radford Highlanders",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:30Z",
+  "home": "Ohio State Buckeyes",
+  "away": "Oregon Ducks",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:30Z",
+  "home": "Eastern Michigan Eagles",
+  "away": "Davenport Panthers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-29T23:30Z",
+  "home": "Quinnipiac Bobcats",
+  "away": "Rider Broncs",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T00:00Z",
+  "home": "Atlanta Hawks",
+  "away": "Chicago Bulls",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T00:00Z",
+  "home": "Charlotte Hornets",
+  "away": "Orlando Magic",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T00:00Z",
+  "home": "Indiana Pacers",
+  "away": "LA Clippers",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Illinois Fighting Illini",
+  "away": "Seattle U Redhawks",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Tennessee Volunteers",
+  "away": "Norfolk State Spartans",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Miami (OH) RedHawks",
+  "away": "Union Commonwealth (KY) Bulldogs",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Villanova Wildcats",
+  "away": "Fairleigh Dickinson Knights",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Hofstra Pride",
+  "away": "Molloy Lions",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Central Connecticut Blue Devils",
+  "away": "Elms Blazers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "UNLV Rebels",
+  "away": "Westminster (UT) Griffins",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Rider Broncs",
+  "away": "Quinnipiac Bobcats",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Fairfield Stags",
+  "away": "Siena Saints",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Belmont Bruins",
+  "away": "Northern Iowa Panthers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Indiana State Sycamores",
+  "away": "Drake Bulldogs",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Merrimack Warriors",
+  "away": "Iona Gaels",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Mount St. Mary's Mountaineers",
+  "away": "Marist Red Foxes",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Vermont Catamounts",
+  "away": "Western New England Golden Bears",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Le Moyne Dolphins",
+  "away": "SUNY ESF Mighty Oaks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Massachusetts Minutemen",
+  "away": "Akron Zips",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Ball State Cardinals",
+  "away": "East West Phantoms",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Baylor Bears",
+  "away": "Mississippi Valley State Delta Devils",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:00Z",
+  "home": "Georgia Bulldogs",
+  "away": "North Florida Ospreys",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Toledo Rockets",
+  "away": "Saginaw Valley State Cardinals",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Alabama A&M Bulldogs",
+  "away": "Allen Yellow Jackets",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Southern Illinois Salukis",
+  "away": "Murray State Racers",
+  "home_percent": 42,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Indiana Hoosiers",
+  "away": "Rutgers Scarlet Knights",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Columbia Lions",
+  "away": "Oregon State Beavers",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Louisiana Ragin' Cajuns",
+  "away": "Dillard Blue Devils",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "Stetson Hatters",
+  "away": "Central Arkansas Sugar Bears",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "UNC Greensboro Spartans",
+  "away": "Furman Paladins",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:00Z",
+  "home": "East Tennessee State Buccaneers",
+  "away": "Tennessee Tech Golden Eagles",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T00:00Z",
+  "home": "Montreal Canadiens",
+  "away": "Columbus Blue Jackets",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T00:00Z",
+  "home": "Ottawa Senators",
+  "away": "Dallas Stars",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T00:00Z",
+  "home": "Tampa Bay Lightning",
+  "away": "Nashville Predators",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T00:00Z",
+  "home": "New York Rangers",
+  "away": "Detroit Red Wings",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T00:00Z",
+  "home": "Pittsburgh Penguins",
+  "away": "Carolina Hurricanes",
+  "home_percent": 35,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:30Z",
+  "home": "Stephen F. Austin Lumberjacks",
+  "away": "Northwestern State Demons",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T00:30Z",
+  "home": "San José State Spartans",
+  "away": "Lincoln (CA) Oaklanders",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:30Z",
+  "home": "Western Kentucky Lady Toppers",
+  "away": "Arkansas Tech Wonder Boys",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T00:30Z",
+  "home": "Illinois State Redbirds",
+  "away": "Belmont Bruins",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T01:00Z",
+  "home": "Dallas Mavericks",
+  "away": "Miami Heat",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T01:00Z",
+  "home": "Memphis Grizzlies",
+  "away": "San Antonio Spurs",
+  "home_percent": 38,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T01:00Z",
+  "home": "Oklahoma City Thunder",
+  "away": "Milwaukee Bucks",
+  "home_percent": 88,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Texas Longhorns",
+  "away": "East Texas A&M Lions",
+  "home_percent": 85,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Michigan State Spartans",
+  "away": "Pennsylvania Quakers",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Vanderbilt Commodores",
+  "away": "Alcorn State Braves",
+  "home_percent": 88,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Kansas Jayhawks",
+  "away": "LSU New Orleans Privateers",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Miami Hurricanes",
+  "away": "NC State Wolfpack",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Texas A&M Aggies",
+  "away": "Prairie View A&M Panthers",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Arkansas Razorbacks",
+  "away": "UT Rio Grande Valley Vaqueros",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Murray State Racers",
+  "away": "UIC Flames",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Evansville Purple Aces",
+  "away": "Illinois State Redbirds",
+  "home_percent": 48,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Northwestern Wildcats",
+  "away": "Chicago State Cougars",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "TCU Horned Frogs",
+  "away": "Oral Roberts Golden Eagles",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Santa Clara Broncos",
+  "away": "Dominican (CA) Penguins",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Minnesota Golden Gophers",
+  "away": "UTSA Roadrunners",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Grand Canyon Lopes",
+  "away": "Justice Lions",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Kansas State Wildcats",
+  "away": "Omaha Mavericks",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Iowa State Cyclones",
+  "away": "New Hampshire Wildcats",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:00Z",
+  "home": "Colorado Buffaloes",
+  "away": "Denver Pioneers",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T01:00Z",
+  "home": "Nebraska Cornhuskers",
+  "away": "Washington Huskies",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T01:00Z",
+  "home": "UIC Flames",
+  "away": "Evansville Purple Aces",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T01:00Z",
+  "home": "Chicago Blackhawks",
+  "away": "Vegas Golden Knights",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T01:00Z",
+  "home": "Calgary Flames",
+  "away": "San Jose Sharks",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:30Z",
+  "home": "Auburn Tigers",
+  "away": "Morgan State Bears",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T01:30Z",
+  "home": "Iowa Hawkeyes",
+  "away": "South Dakota Coyotes",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "Utah State Aggies",
+  "away": "Pacific Tigers",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "New Mexico Lobos",
+  "away": "Northern New Mexico Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "UTEP Miners",
+  "away": "New Mexico Highlands Cowboys",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "UC Irvine Anteaters",
+  "away": "Fresno State Bulldogs",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "Boise State Broncos",
+  "away": "Lamar Cardinals",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "Bradley Braves",
+  "away": "Valparaiso Beacons",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T02:00Z",
+  "home": "Arizona State Sun Devils",
+  "away": "Southern Illinois Salukis",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T02:00Z",
+  "home": "San Diego State Aztecs",
+  "away": "Point Loma Nazarene Sea Lions",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T02:00Z",
+  "home": "Colorado Avalanche",
+  "away": "St. Louis Blues",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T02:00Z",
+  "home": "Utah Mammoth",
+  "away": "New Jersey Devils",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T02:40Z",
+  "home": "Seattle Kraken",
+  "away": "Philadelphia Flyers",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T03:00Z",
+  "home": "Portland Trail Blazers",
+  "away": "Brooklyn Nets",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T03:00Z",
+  "home": "Sacramento Kings",
+  "away": "Philadelphia 76ers",
+  "home_percent": 28,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "UCLA Bruins",
+  "away": "San Diego State Aztecs",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "San Francisco Dons",
+  "away": "Yale Bulldogs",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "Loyola Marymount Lions",
+  "away": "Pepperdine Waves",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "Saint Mary's Gaels",
+  "away": "Princeton Tigers",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "Nevada Wolf Pack",
+  "away": "South Dakota State Jackrabbits",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "Utah Utes",
+  "away": "Air Force Falcons",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T03:00Z",
+  "home": "Alabama Crimson Tide",
+  "away": "Samford Bulldogs",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T03:00Z",
+  "home": "Anaheim Ducks",
+  "away": "Toronto Maple Leafs",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-30T03:30Z",
+  "home": "Los Angeles Lakers",
+  "away": "Houston Rockets",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T05:50Z",
+  "home": "Brisbane Roar",
+  "away": "Perth Glory",
+  "home_percent": 46,
+  "draw_percent": 23
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-30T08:30Z",
+  "home": "Brisbane Bullets",
+  "away": "Adelaide 36ers",
+  "home_percent": 48,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T08:40Z",
+  "home": "Brisbane Roar FC",
+  "away": "Perth Glory FC",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T17:00Z",
+  "home": "Michigan Wolverines",
+  "away": "Toledo Rockets",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T17:00Z",
+  "home": "George Mason Patriots",
+  "away": "Dayton Flyers",
+  "home_percent": 79,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T18:00Z",
+  "home": "Western Carolina Catamounts",
+  "away": "Chattanooga Mocs",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T18:00Z",
+  "home": "Temple Owls",
+  "away": "Charlotte 49ers",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T18:00Z",
+  "home": "Lafayette Leopards",
+  "away": "Navy Midshipmen",
+  "home_percent": 42,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T18:00Z",
+  "home": "Seton Hall Pirates",
+  "away": "Creighton Bluejays",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T18:00Z",
+  "home": "ABC",
+  "away": "Campinense PB",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T18:00Z",
+  "home": "América Mineiro",
+  "away": "Democrata SL",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T18:00Z",
+  "home": "Tijuana",
+  "away": "FC Juárez",
+  "home_percent": 60,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T18:30Z",
+  "home": "Botafogo PB",
+  "away": "Santa Cruz de Natal",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Nebraska Cornhuskers",
+  "away": "New Haven Chargers",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Western Illinois Leathernecks",
+  "away": "Culver Stockton Wildcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Rice Owls",
+  "away": "Temple Owls",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Holy Cross Crusaders",
+  "away": "Army Black Knights",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Loyola Maryland Greyhounds",
+  "away": "Boston University Terriers",
+  "home_percent": 46,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T19:00Z",
+  "home": "Notre Dame Fighting Irish",
+  "away": "Stanford Cardinal",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T19:00Z",
+  "home": "Delaware Blue Hens",
+  "away": "Saint Francis Red Wolves",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T19:00Z",
+  "home": "Longwood Lancers",
+  "away": "Presbyterian Blue Hose",
+  "home_percent": 84,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T19:00Z",
+  "home": "Wagner Seahawks",
+  "away": "SUNY New Paltz Hawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T19:00Z",
+  "home": "Colgate Raiders",
+  "away": "Bucknell Bison",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T19:00Z",
+  "home": "Lehigh Mountain Hawks",
+  "away": "American University Eagles",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:00Z",
+  "home": "Sampaio Corrêa",
+  "away": "Maranhao",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:30Z",
+  "home": "Coventry City",
+  "away": "Brentford",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:30Z",
+  "home": "Crystal Palace",
+  "away": "AFC Bournemouth",
+  "home_percent": 35,
+  "draw_percent": 26
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:30Z",
+  "home": "Fulham",
+  "away": "Arsenal",
+  "home_percent": 23,
+  "draw_percent": 17
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:30Z",
+  "home": "Manchester United",
+  "away": "Sunderland",
+  "home_percent": 50,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:30Z",
+  "home": "Newcastle United",
+  "away": "Nottingham Forest",
+  "home_percent": 49,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "Aberdeen",
+  "away": "Motherwell",
+  "home_percent": 47,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "Dundee United",
+  "away": "Celtic",
+  "home_percent": 28,
+  "draw_percent": 21
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "Hibernian",
+  "away": "St Mirren",
+  "home_percent": 54,
+  "draw_percent": 20
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "Kilmarnock",
+  "away": "Falkirk",
+  "home_percent": 40,
+  "draw_percent": 25
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "Rangers",
+  "away": "Dundee",
+  "home_percent": 79,
+  "draw_percent": 9
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T19:45Z",
+  "home": "St Johnstone",
+  "away": "Heart of Midlothian",
+  "home_percent": 41,
+  "draw_percent": 25
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T20:00Z",
+  "home": "Colorado State Rams",
+  "away": "South Dakota Mines Hardrockers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "América",
+  "away": "Santos",
+  "home_percent": 58,
+  "draw_percent": 18
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Anápolis",
+  "away": "Ceilândia",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "ASA",
+  "away": "Guarany SE",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Caxias do Sul",
+  "away": "Passo Fundo",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Goiás",
+  "away": "Aparecidense",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Goiatuba EC",
+  "away": "SE Gama",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Ponte Preta",
+  "away": "Uniao Barbarense",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:00Z",
+  "home": "Uberlândia",
+  "away": "CRAC",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:15Z",
+  "home": "Aston Villa",
+  "away": "Liverpool",
+  "home_percent": 46,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:15Z",
+  "home": "Ipswich Town",
+  "away": "Chelsea",
+  "home_percent": 45,
+  "draw_percent": 23
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T20:15Z",
+  "home": "Estoril",
+  "away": "Alverca",
+  "home_percent": 37,
+  "draw_percent": 27
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T21:00Z",
+  "home": "Ohio State Buckeyes",
+  "away": "Oregon Ducks",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T21:00Z",
+  "home": "Navy Midshipmen",
+  "away": "Lafayette Leopards",
+  "home_percent": 79,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T21:00Z",
+  "home": "DePaul Blue Demons",
+  "away": "Seton Hall Pirates",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T21:00Z",
+  "home": "North Carolina Tar Heels",
+  "away": "California Golden Bears",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T21:00Z",
+  "home": "Maryland Terrapins",
+  "away": "Minnesota Golden Gophers",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T21:00Z",
+  "home": "Florida A&M Rattlers",
+  "away": "Fort Lauderdale Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T21:00Z",
+  "home": "Utah Utes",
+  "away": "Houston Cougars",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-30T21:00Z",
+  "home": "New York Islanders",
+  "away": "Washington Capitals",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T21:30Z",
+  "home": "Lehigh Mountain Hawks",
+  "away": "American University Eagles",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T21:30Z",
+  "home": "Western Illinois Leathernecks",
+  "away": "Culver Stockton Wildcats",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T21:30Z",
+  "home": "Ypiranga",
+  "away": "São Luiz-RS",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T22:00Z",
+  "home": "Yale Bulldogs",
+  "away": "New Haven Chargers",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Providence Friars",
+  "away": "St. John's Red Storm",
+  "home_percent": 38,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Purdue Boilermakers",
+  "away": "USC Trojans",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Alabama State Hornets",
+  "away": "Talladega Tornadoes",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Youngstown State Penguins",
+  "away": "Northern Illinois Huskies",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Wofford Terriers",
+  "away": "Tennessee Tech Golden Eagles",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "VMI Keydets",
+  "away": "Furman Paladins",
+  "home_percent": 37,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-30T23:00Z",
+  "home": "Mercer Bears",
+  "away": "East Tennessee State Buccaneers",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "VCU Rams",
+  "away": "St. Bonaventure Bonnies",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Rhode Island Rams",
+  "away": "Fordham Rams",
+  "home_percent": 85,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Richmond Spiders",
+  "away": "Duquesne Dukes",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "East Carolina Pirates",
+  "away": "Rice Owls",
+  "home_percent": 46,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Winthrop Eagles",
+  "away": "High Point Panthers",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Butler Bulldogs",
+  "away": "St. John's Red Storm",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Le Moyne Dolphins",
+  "away": "Marywood Pacers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Boston University Terriers",
+  "away": "Loyola Maryland Greyhounds",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "Army Black Knights",
+  "away": "Holy Cross Crusaders",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "SIU Edwardsville Cougars",
+  "away": "Lindenwood Lions",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:00Z",
+  "home": "North Dakota State Bison",
+  "away": "Dordt Defenders",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-30T23:00Z",
+  "home": "Treze",
+  "away": "Palmeira",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "La Salle Explorers",
+  "away": "George Washington Revolutionaries",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "Ball State Cardinals",
+  "away": "Fresno State Bulldogs",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "South Carolina Upstate Spartans",
+  "away": "UNC Asheville Bulldogs",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "Cincinnati Bearcats",
+  "away": "UCF Knights",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "UT Martin Skyhawks",
+  "away": "Morehead State Eagles",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-30T23:30Z",
+  "home": "Kansas City Roos",
+  "away": "Saint Mary (KS) Spires",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T00:00Z",
+  "home": "Detroit Pistons",
+  "away": "New Orleans Pelicans",
+  "home_percent": 88,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Florida A&M Rattlers",
+  "away": "Thomas Night Hawks",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Fordham Rams",
+  "away": "Saint Louis Billikens",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "George Mason Patriots",
+  "away": "Richmond Spiders",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Saint Joseph's Hawks",
+  "away": "Rhode Island Rams",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Dayton Flyers",
+  "away": "La Salle Explorers",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Duquesne Dukes",
+  "away": "Davidson Wildcats",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Alabama A&M Bulldogs",
+  "away": "William Carey Crusaders",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Bucknell Bison",
+  "away": "Colgate Raiders",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Purdue Fort Wayne Mastodons",
+  "away": "Robert Morris Colonials",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Cleveland State Vikings",
+  "away": "Wright State Raiders",
+  "home_percent": 46,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Northern Kentucky Norse",
+  "away": "IU Indianapolis Jaguars",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Detroit Mercy Titans",
+  "away": "Milwaukee Panthers",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "Oakland Golden Grizzlies",
+  "away": "Green Bay Phoenix",
+  "home_percent": 52,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:00Z",
+  "home": "UNC Greensboro Spartans",
+  "away": "The Citadel Bulldogs",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "West Virginia Mountaineers",
+  "away": "Kansas Jayhawks",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Davidson Wildcats",
+  "away": "Loyola Chicago Ramblers",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Florida Atlantic Owls",
+  "away": "UTSA Roadrunners",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Radford Highlanders",
+  "away": "Gardner-Webb Runnin' Bulldogs",
+  "home_percent": 83,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Villanova Wildcats",
+  "away": "Georgetown Hoyas",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Baylor Bears",
+  "away": "Texas Tech Lady Raiders",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Oklahoma State Cowgirls",
+  "away": "Arizona Wildcats",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Bradley Braves",
+  "away": "Drake Bulldogs",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "North Dakota Fighting Hawks",
+  "away": "Buena Vista Beavers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:00Z",
+  "home": "Troy Trojans",
+  "away": "Marshall Thundering Herd",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T00:00Z",
+  "home": "Florida Panthers",
+  "away": "Buffalo Sabres",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T00:30Z",
+  "home": "Toronto Raptors",
+  "away": "Washington Wizards",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:30Z",
+  "home": "Georgia Tech Yellow Jackets",
+  "away": "Duke Blue Devils",
+  "home_percent": 27,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:30Z",
+  "home": "UAB Blazers",
+  "away": "Tulane Green Wave",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T00:30Z",
+  "home": "Samford Bulldogs",
+  "away": "Covenant Fighting Scots",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:30Z",
+  "home": "Iowa State Cyclones",
+  "away": "TCU Horned Frogs",
+  "home_percent": 48,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:30Z",
+  "home": "Tulane Green Wave",
+  "away": "Wichita State Shockers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:30Z",
+  "home": "North Texas Mean Green",
+  "away": "South Florida Bulls",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T00:30Z",
+  "home": "Omaha Mavericks",
+  "away": "Mount Marty Lancers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T00:30Z",
+  "home": "Boston Bruins",
+  "away": "Edmonton Oilers",
+  "home_percent": 48,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T01:00Z",
+  "home": "Chicago Bulls",
+  "away": "Boston Celtics",
+  "home_percent": 32,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Tulsa Golden Hurricane",
+  "away": "South Florida Bulls",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "St. Bonaventure Bonnies",
+  "away": "VCU Rams",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Loyola Chicago Ramblers",
+  "away": "George Washington Revolutionaries",
+  "home_percent": 50,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Little Rock Trojans",
+  "away": "Stetson Hatters",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Wisconsin Badgers",
+  "away": "Colorado State Rams",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Georgetown Hoyas",
+  "away": "Xavier Musketeers",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:00Z",
+  "home": "Virginia Tech Hokies",
+  "away": "Louisville Cardinals",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:00Z",
+  "home": "Colorado Buffaloes",
+  "away": "Arizona State Sun Devils",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:00Z",
+  "home": "Saint Louis Billikens",
+  "away": "Saint Joseph's Hawks",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:00Z",
+  "home": "Oral Roberts Golden Eagles",
+  "away": "Oklahoma Wesleyan Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:00Z",
+  "home": "Arkansas State Red Wolves",
+  "away": "James Madison Dukes",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:00Z",
+  "home": "Texas State Bobcats",
+  "away": "Brown Bears",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T01:30Z",
+  "home": "Kansas City Roos",
+  "away": "Lincoln (MO) Blue Tigers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T01:30Z",
+  "home": "Air Force Falcons",
+  "away": "Wyoming Cowgirls",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T02:00Z",
+  "home": "Phoenix Suns",
+  "away": "Philadelphia 76ers",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T02:00Z",
+  "home": "Utah Jazz",
+  "away": "New York Knicks",
+  "home_percent": 35,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T02:00Z",
+  "home": "North Dakota Fighting Hawks",
+  "away": "Minnesota Morris Cougars",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T02:00Z",
+  "home": "UT Martin Skyhawks",
+  "away": "Morehead State Eagles",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T02:00Z",
+  "home": "SIU Edwardsville Cougars",
+  "away": "Lindenwood Lions",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:00Z",
+  "home": "UCLA Bruins",
+  "away": "Northwestern Wildcats",
+  "home_percent": 88,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:00Z",
+  "home": "Gonzaga Bulldogs",
+  "away": "South Dakota State Jackrabbits",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:00Z",
+  "home": "New Mexico Lobos",
+  "away": "UTEP Miners",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:00Z",
+  "home": "BYU Cougars",
+  "away": "Kansas State Wildcats",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:00Z",
+  "home": "Washington State Cougars",
+  "away": "Cal State Los Angeles Golden Eagles",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T02:30Z",
+  "home": "Memphis Tigers",
+  "away": "East Carolina Pirates",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T02:30Z",
+  "home": "UNLV Lady Rebels",
+  "away": "UC Davis Aggies",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T02:30Z",
+  "home": "Vancouver Canucks",
+  "away": "Seattle Kraken",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T03:00Z",
+  "home": "Golden State Warriors",
+  "away": "Houston Rockets",
+  "home_percent": 43,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T03:00Z",
+  "home": "Oregon State Beavers",
+  "away": "Western Oregon Wolves",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T03:00Z",
+  "home": "San José State Spartans",
+  "away": "Grand Canyon Lopes",
+  "home_percent": 45,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T03:00Z",
+  "home": "Los Angeles Kings",
+  "away": "Toronto Maple Leafs",
+  "home_percent": 61,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T04:00Z",
+  "home": "Hawai'i Rainbow Wahine",
+  "away": "Nevada Wolf Pack",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T05:00Z",
+  "home": "Howard Bison",
+  "away": "Bowie State Bulldogs",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T05:15Z",
+  "home": "Central Coast Mariners",
+  "away": "Melbourne City",
+  "home_percent": 38,
+  "draw_percent": 27
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-31T06:30Z",
+  "home": "Illawarra Hawks",
+  "away": "South East Melbourne Phoenix",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T08:00Z",
+  "home": "Central Coast Mariners FC",
+  "away": "Melbourne City FC",
+  "home_percent": 36,
+  "draw_percent": 26
+ },
+ {
+  "sport": "nba-nbl",
+  "date": "2026-12-31T08:30Z",
+  "home": "Cairns Taipans",
+  "away": "New Zealand Breakers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T11:00Z",
+  "home": "Felgueiras 1932",
+  "away": "Estrela",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T13:10Z",
+  "home": "Al Ettifaq",
+  "away": "Al Fayha",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T15:10Z",
+  "home": "Al Kholood",
+  "away": "Al Hazem",
+  "home_percent": 56,
+  "draw_percent": 19
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T17:00Z",
+  "home": "Boston College Eagles",
+  "away": "Louisville Cardinals",
+  "home_percent": 32,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T17:00Z",
+  "home": "East Texas A&M Lions",
+  "away": "LSU New Orleans Privateers",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T17:00Z",
+  "home": "Al Ittihad",
+  "away": "Al Taawoun",
+  "home_percent": 63,
+  "draw_percent": 16
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T18:00Z",
+  "home": "Charlotte Hornets",
+  "away": "San Antonio Spurs",
+  "home_percent": 37,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T18:00Z",
+  "home": "Hampton Pirates",
+  "away": "Regent Regent Royals",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T18:00Z",
+  "home": "Columbia Lions",
+  "away": "Sarah Lawrence Gryphons",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T18:00Z",
+  "home": "Georgia State Panthers",
+  "away": "Southern Miss Golden Eagles",
+  "home_percent": 54,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T18:00Z",
+  "home": "App State Mountaineers",
+  "away": "Troy Trojans",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T18:00Z",
+  "home": "Stony Brook Seawolves",
+  "away": "Monmouth Hawks",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Providence Friars",
+  "away": "Marquette Golden Eagles",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Incarnate Word Cardinals",
+  "away": "UT Rio Grande Valley Vaqueros",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Evansville Purple Aces",
+  "away": "Southern Illinois Salukis",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Detroit Mercy Titans",
+  "away": "Robert Morris Colonials",
+  "home_percent": 54,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Northern Kentucky Norse",
+  "away": "Oakland Golden Grizzlies",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "IU Indianapolis Jaguars",
+  "away": "Wright State Raiders",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Milwaukee Panthers",
+  "away": "Purdue Fort Wayne Mastodons",
+  "home_percent": 50,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Wake Forest Demon Deacons",
+  "away": "SMU Mustangs",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Maine Black Bears",
+  "away": "Vermont Catamounts",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T18:00Z",
+  "home": "Binghamton Bearcats",
+  "away": "UMBC Retrievers",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Omaha Mavericks",
+  "away": "Park University Gilbert Buccaneers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "North Dakota State Bison",
+  "away": "Concordia (NE) Clippers",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Bellarmine Knights",
+  "away": "North Alabama Lions",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Queens University Royals",
+  "away": "Austin Peay Governors",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Central Arkansas Bears",
+  "away": "Florida Gulf Coast Eagles",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Old Dominion Monarchs",
+  "away": "UL Monroe Warhawks",
+  "home_percent": 84,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "James Madison Dukes",
+  "away": "Arkansas State Red Wolves",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "UNC Wilmington Seahawks",
+  "away": "Campbell Fighting Camels",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "Elon Phoenix",
+  "away": "North Carolina A&T Aggies",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T19:00Z",
+  "home": "William & Mary Tribe",
+  "away": "Drexel Dragons",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Georgia Lady Bulldogs",
+  "away": "Texas Longhorns",
+  "home_percent": 40,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Pittsburgh Panthers",
+  "away": "Virginia Tech Hokies",
+  "home_percent": 40,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Stetson Hatters",
+  "away": "Little Rock Trojans",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "North Alabama Lions",
+  "away": "Bellarmine Knights",
+  "home_percent": 86,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Nicholls Colonels",
+  "away": "Northwestern State Lady Demons",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Indiana State Sycamores",
+  "away": "Northern Iowa Panthers",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Texas A&M-Corpus Christi Islanders",
+  "away": "Houston Christian Huskies",
+  "home_percent": 66,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "McNeese Cowgirls",
+  "away": "Stephen F. Austin Ladyjacks",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Eastern Illinois Panthers",
+  "away": "Southeast Missouri State Redhawks",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Green Bay Phoenix",
+  "away": "Cleveland State Vikings",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Youngstown State Penguins",
+  "away": "Northern Illinois Huskies",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "North Florida Ospreys",
+  "away": "Abilene Christian Wildcats",
+  "home_percent": 38,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Florida Gulf Coast Eagles",
+  "away": "Central Arkansas Sugar Bears",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Jacksonville Dolphins",
+  "away": "Tarleton State Texans",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "NC State Wolfpack",
+  "away": "Miami Hurricanes",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Georgia Tech Yellow Jackets",
+  "away": "Florida State Seminoles",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "West Georgia Wolves",
+  "away": "Lipscomb Bisons",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "Austin Peay Governors",
+  "away": "Queens University Royals",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T19:00Z",
+  "home": "UMass Lowell River Hawks",
+  "away": "UAlbany Great Danes",
+  "home_percent": 54,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T19:00Z",
+  "home": "Ottawa Senators",
+  "away": "Pittsburgh Penguins",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T19:00Z",
+  "home": "Detroit Red Wings",
+  "away": "Carolina Hurricanes",
+  "home_percent": 31,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T19:00Z",
+  "home": "Tampa Bay Lightning",
+  "away": "Montreal Canadiens",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T19:00Z",
+  "home": "Columbus Blue Jackets",
+  "away": "Washington Capitals",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T20:00Z",
+  "home": "Atlanta Hawks",
+  "away": "Milwaukee Bucks",
+  "home_percent": 90,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T20:00Z",
+  "home": "Cleveland Cavaliers",
+  "away": "LA Clippers",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T20:00Z",
+  "home": "Indiana Pacers",
+  "away": "Orlando Magic",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T20:00Z",
+  "home": "UT Arlington Mavericks",
+  "away": "Jacksonville Dolphins",
+  "home_percent": 75,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T20:00Z",
+  "home": "Lipscomb Bisons",
+  "away": "West Georgia Wolves",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T20:00Z",
+  "home": "Georgia Southern Eagles",
+  "away": "Louisiana Ragin' Cajuns",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T20:00Z",
+  "home": "Coastal Carolina Chanticleers",
+  "away": "Louisiana Tech Bulldogs",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T20:00Z",
+  "home": "Florida Gators",
+  "away": "Kentucky Wildcats",
+  "home_percent": 46,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T20:00Z",
+  "home": "Tulsa Golden Hurricane",
+  "away": "Memphis Tigers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T20:00Z",
+  "home": "Northern Arizona Lumberjacks",
+  "away": "Weber State Wildcats",
+  "home_percent": 61,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T20:00Z",
+  "home": "Texas A&M Aggies",
+  "away": "Tennessee Lady Volunteers",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T20:00Z",
+  "home": "Louisiana Ragin' Cajuns",
+  "away": "Georgia Southern Eagles",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T20:00Z",
+  "home": "Vegas Golden Knights",
+  "away": "St. Louis Blues",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T20:00Z",
+  "home": "Atlante",
+  "away": "Puebla",
+  "home_percent": 55,
+  "draw_percent": 19
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T20:00Z",
+  "home": "Atlético de San Luis",
+  "away": "Correcaminos UAT",
+  "home_percent": 48,
+  "draw_percent": 22
+ },
+ {
+  "sport": "soccer",
+  "date": "2026-12-31T20:00Z",
+  "home": "Querétaro",
+  "away": "Necaxa",
+  "home_percent": 47,
+  "draw_percent": 23
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T20:30Z",
+  "home": "Sam Houston Bearkats",
+  "away": "Missouri State Bears",
+  "home_percent": 76,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T21:00Z",
+  "home": "Minnesota Timberwolves",
+  "away": "Denver Nuggets",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "West Florida Argonauts",
+  "away": "Eastern Kentucky Colonels",
+  "home_percent": 65,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Abilene Christian Wildcats",
+  "away": "North Florida Ospreys",
+  "home_percent": 62,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Sacramento State Hornets",
+  "away": "Cal State Northridge Matadors",
+  "home_percent": 47,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Utah Valley Wolverines",
+  "away": "Cal State Bakersfield Roadrunners",
+  "home_percent": 79,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Weber State Wildcats",
+  "away": "Northern Arizona Lumberjacks",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Marshall Thundering Herd",
+  "away": "South Alabama Jaguars",
+  "home_percent": 67,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "New Mexico State Aggies",
+  "away": "Florida International Panthers",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:00Z",
+  "home": "Charleston Cougars",
+  "away": "Northeastern Huskies",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Cal State Northridge Matadors",
+  "away": "Sacramento State Hornets",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Lamar Cardinals",
+  "away": "SE Louisiana Lady Lions",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Boise State Broncos",
+  "away": "South Dakota Coyotes",
+  "home_percent": 58,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Pepperdine Waves",
+  "away": "San Francisco Dons",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Denver Pioneers",
+  "away": "Santa Clara Broncos",
+  "home_percent": 45,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Northern Colorado Bears",
+  "away": "Montana Lady Griz",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Utah Tech Trailblazers",
+  "away": "Idaho Vandals",
+  "home_percent": 27,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "New Hampshire Wildcats",
+  "away": "Bryant Bulldogs",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T21:00Z",
+  "home": "Missouri Tigers",
+  "away": "Mississippi State Bulldogs",
+  "home_percent": 56,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T21:30Z",
+  "home": "Eastern Illinois Panthers",
+  "away": "Southeast Missouri State Redhawks",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "San Diego State Aztecs",
+  "away": "Life Pacific Warriors",
+  "home_percent": null,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "Creighton Bluejays",
+  "away": "Marquette Golden Eagles",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "Cal State Fullerton Titans",
+  "away": "UC San Diego Tritons",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "UC Riverside Highlanders",
+  "away": "Cal Poly Mustangs",
+  "home_percent": 55,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "Eastern Washington Eagles",
+  "away": "Southern Utah Thunderbirds",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T22:00Z",
+  "home": "Jacksonville State Gamecocks",
+  "away": "Middle Tennessee Blue Raiders",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "Notre Dame Fighting Irish",
+  "away": "California Golden Bears",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "Xavier Musketeers",
+  "away": "UConn Huskies",
+  "home_percent": 34,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "UC Irvine Anteaters",
+  "away": "Long Beach State Beach",
+  "home_percent": 84,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "UC San Diego Tritons",
+  "away": "Cal State Fullerton Titans",
+  "home_percent": 72,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "Loyola Marymount Lions",
+  "away": "Seattle U Redhawks",
+  "home_percent": 85,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "Pacific Tigers",
+  "away": "Portland Pilots",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "San Diego Toreros",
+  "away": "Saint Mary's Gaels",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T22:00Z",
+  "home": "Portland State Vikings",
+  "away": "Montana State Bobcats",
+  "home_percent": 25,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2026-12-31T23:00Z",
+  "home": "Sacramento Kings",
+  "away": "Brooklyn Nets",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T23:00Z",
+  "home": "Florida Atlantic Owls",
+  "away": "Charlotte 49ers",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T23:00Z",
+  "home": "Montana Grizzlies",
+  "away": "Northern Colorado Bears",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2026-12-31T23:00Z",
+  "home": "Kennesaw State Owls",
+  "away": "Western Kentucky Hilltoppers",
+  "home_percent": 69,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T23:00Z",
+  "home": "Southern Indiana Screaming Eagles",
+  "away": "Tennessee State Lady Tigers",
+  "home_percent": 78,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T23:00Z",
+  "home": "Clemson Tigers",
+  "away": "Stanford Cardinal",
+  "home_percent": 77,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T23:00Z",
+  "home": "Syracuse Orange",
+  "away": "North Carolina Tar Heels",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2026-12-31T23:00Z",
+  "home": "Eastern Kentucky Colonels",
+  "away": "West Florida Argonauts",
+  "home_percent": 82,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2026-12-31T23:00Z",
+  "home": "Utah Mammoth",
+  "away": "Colorado Avalanche",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T00:00Z",
+  "home": "Butler Bulldogs",
+  "away": "UConn Huskies",
+  "home_percent": 38,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:00Z",
+  "home": "South Carolina Gamecocks",
+  "away": "Alabama Crimson Tide",
+  "home_percent": 84,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:00Z",
+  "home": "Auburn Tigers",
+  "away": "LSU Tigers",
+  "home_percent": 38,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:00Z",
+  "home": "Murray State Racers",
+  "away": "Illinois State Redbirds",
+  "home_percent": 70,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:00Z",
+  "home": "Cal Poly Mustangs",
+  "away": "UC Riverside Highlanders",
+  "home_percent": 59,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:00Z",
+  "home": "Southern Miss Lady Eagles",
+  "away": "App State Mountaineers",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:30Z",
+  "home": "UL Monroe Warhawks",
+  "away": "Old Dominion Monarchs",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:30Z",
+  "home": "South Alabama Jaguars",
+  "away": "Georgia State Panthers",
+  "home_percent": 73,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T00:30Z",
+  "home": "Louisiana Tech Lady Techsters",
+  "away": "Coastal Carolina Chanticleers",
+  "home_percent": 81,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2027-01-01T01:00Z",
+  "home": "New Orleans Pelicans",
+  "away": "Los Angeles Lakers",
+  "home_percent": 25,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2027-01-01T01:00Z",
+  "home": "Oklahoma City Thunder",
+  "away": "Miami Heat",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T01:00Z",
+  "home": "Wichita State Shockers",
+  "away": "North Texas Mean Green",
+  "home_percent": 74,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T01:00Z",
+  "home": "Gonzaga Bulldogs",
+  "away": "Cornell Big Red",
+  "home_percent": 71,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T01:00Z",
+  "home": "Virginia Cavaliers",
+  "away": "Duke Blue Devils",
+  "home_percent": 53,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T01:00Z",
+  "home": "Ole Miss Rebels",
+  "away": "Oklahoma Sooners",
+  "home_percent": 57,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T01:00Z",
+  "home": "Cal State Bakersfield Roadrunners",
+  "away": "Utah Valley Wolverines",
+  "home_percent": 42,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2027-01-01T01:00Z",
+  "home": "Calgary Flames",
+  "away": "Winnipeg Jets",
+  "home_percent": 49,
+  "draw_percent": null
+ },
+ {
+  "sport": "nfl",
+  "date": "2027-01-01T01:15Z",
+  "home": "Cincinnati Bengals",
+  "away": "Baltimore Ravens",
+  "home_percent": 68,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T01:30Z",
+  "home": "Southern Indiana Screaming Eagles",
+  "away": "Tennessee State Tigers",
+  "home_percent": 39,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T01:30Z",
+  "home": "Southern Utah Thunderbirds",
+  "away": "Eastern Washington Eagles",
+  "home_percent": 61,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba",
+  "date": "2027-01-01T02:00Z",
+  "home": "Phoenix Suns",
+  "away": "New York Knicks",
+  "home_percent": 54,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T02:00Z",
+  "home": "California Baptist Lancers",
+  "away": "UC Santa Barbara Gauchos",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T02:00Z",
+  "home": "Long Beach State Beach",
+  "away": "UC Irvine Anteaters",
+  "home_percent": 44,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T02:00Z",
+  "home": "Montana State Bobcats",
+  "away": "Portland State Vikings",
+  "home_percent": 60,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaa",
+  "date": "2027-01-01T02:00Z",
+  "home": "Idaho Vandals",
+  "away": "Utah Tech Trailblazers",
+  "home_percent": 63,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T02:00Z",
+  "home": "Vanderbilt Commodores",
+  "away": "Arkansas Razorbacks",
+  "home_percent": 80,
+  "draw_percent": null
+ },
+ {
+  "sport": "nba-ncaaw",
+  "date": "2027-01-01T02:00Z",
+  "home": "UC Santa Barbara Gauchos",
+  "away": "California Baptist Lancers",
+  "home_percent": 51,
+  "draw_percent": null
+ },
+ {
+  "sport": "nhl",
+  "date": "2027-01-01T02:00Z",
+  "home": "Dallas Stars",
+  "away": "New York Rangers",
+  "home_percent": 64,
+  "draw_percent": null
+ },
+ {
+  "sport": "soccer",
+  "date": "2027-01-01T04:00Z",
+  "home": "Auckland FC",
+  "away": "Adelaide United FC",
+  "home_percent": 58,
+  "draw_percent": 18
  }
 ]
