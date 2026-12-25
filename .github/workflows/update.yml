@@ -16,6 +16,8 @@ jobs:
       - name: Update matches and ratings
         run: python scripts/update.py "${DAYS:-3}"
         env: {DAYS: "${{ inputs.days }}"}
+      - name: Record prediction history
+        run: python scripts/history.py
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
