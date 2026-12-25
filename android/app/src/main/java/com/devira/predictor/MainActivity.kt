@@ -61,8 +61,10 @@ private fun pickOf(m: Match) = when (best(m)) { m.percent -> "home"; awayPercent
 
 private fun sideName(m: Match, side: String) = when (side) { "home" -> m.home; "away" -> m.away; else -> "مساوی" }
 
+private fun isBasketball(s: String) = s.startsWith("nba") || s in listOf("nbl", "wnba", "ncaa", "ncaaw")
+
 private fun sportName(s: String) = when {
-    s.startsWith("nba") -> "بسکتبال"
+    isBasketball(s) -> "بسکتبال"
     s.startsWith("volleyball") -> "والیبال"
     s == "atp" || s == "wta" -> "تنیس"
     s == "soccer" -> "فوتبال"
@@ -85,6 +87,7 @@ private val sports = listOf("all" to "همه ورزش‌ها", "soccer" to "فو
 private fun inSport(m: Match, id: String) = when (id) {
     "all" -> true
     "tennis" -> m.sport == "atp" || m.sport == "wta"
+    "nba" -> isBasketball(m.sport)
     else -> m.sport.startsWith(id)
 }
 
