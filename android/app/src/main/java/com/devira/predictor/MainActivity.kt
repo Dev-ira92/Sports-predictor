@@ -6,6 +6,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,6 +16,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -29,7 +36,7 @@ import java.time.format.DateTimeFormatter
 private const val BASE = "https://raw.githubusercontent.com/Dev-ira92/Sports-predictor/main/docs/"
 
 data class Match(val sport: String, val date: String, val home: String, val away: String,
-                 val percent: Int?, val draw: Int?, val result: String)
+                 val percent: Int?, val draw: Int?, val result: String, val league: String)
 
 private fun load(file: String): List<Match> {
     val c = URL(BASE + file).openConnection().apply { connectTimeout = 15000; readTimeout = 15000 }
@@ -38,7 +45,7 @@ private fun load(file: String): List<Match> {
         val o = a.getJSONObject(i)
         Match(o.getString("sport"), o.getString("date"), o.getString("home"), o.getString("away"),
             if (o.isNull("home_percent")) null else o.getInt("home_percent"),
-            if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"))
+            if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"), o.optString("league"))
     }
 }
 
@@ -63,6 +70,25 @@ private fun sideName(m: Match, side: String) = when (side) { "home" -> m.home; "
 
 private fun isBasketball(s: String) = s.startsWith("nba") || s in listOf("nbl", "wnba", "ncaa", "ncaaw")
 
+private fun leagueInfo(m: Match): String {
+    val gender = if (m.league.contains("Women", true)) "زنان" else "مردان"
+    return when (m.sport) {
+        "nba" -> "آمریکا/کانادا، مردان، NBA"
+        "wnba" -> "آمریکا، زنان، WNBA"
+        "nbl" -> "استرالیا، مردان، NBL"
+        "ncaa" -> "آمریکا، مردان، دانشگاهی NCAA"
+        "ncaaw" -> "آمریکا، زنان، دانشگاهی NCAA"
+        "nhl" -> "آمریکا/کانادا، مردان، NHL"
+        "nfl" -> "آمریکا، مردان، NFL"
+        "mlb" -> "آمریکا/کانادا، مردان، MLB"
+        "atp" -> "مردان، ATP، ${m.league}"
+        "wta" -> "زنان، WTA، ${m.league}"
+        "volleyball-men" -> "مردان، ${m.league}"
+        "volleyball-women" -> "زنان، ${m.league}"
+        else -> m.league
+    }
+}
+
 private fun sportName(s: String) = when {
     isBasketball(s) -> "بسکتبال"
     s.startsWith("volleyball") -> "والیبال"
@@ -78,7 +104,7 @@ private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
     val p = m.percent
     val result = if (p == null) "داده کافی نیست" else
         "${m.home}: $p%" + (m.draw?.let { " | مساوی: $it%" } ?: "") + " | ${m.away}: ${100 - p - (m.draw ?: 0)}%"
-    "${sportName(m.sport)}  ${localTime(m.date)}\n${m.home} - ${m.away}\n$result"
+    "${sportName(m.sport)}  ${localTime(m.date)}\n${leagueInfo(m)}\n${m.home} - ${m.away}\n$result"
 }
 
 private val sports = listOf("all" to "همه ورزش‌ها", "soccer" to "فوتبال", "nba" to "بسکتبال",
@@ -138,6 +164,8 @@ fun App() {
     var team by remember { mutableStateOf<String?>(null) }
     var query by remember { mutableStateOf("") }
     var search by remember { mutableStateOf(false) }
+    val prefs = LocalContext.current.getSharedPreferences("app", 0)
+    var font by remember { mutableFloatStateOf(prefs.getFloat("font", 1.15f)) }
 
     LaunchedEffect(reload) {
         games = null
@@ -173,6 +201,8 @@ fun App() {
         dismissButton = { TextButton(onClick = { query = ""; search = false }) { Text("پاک کردن") } },
         text = { OutlinedTextField(query, { query = it }, label = { Text("تیم یا بازیکن") }, singleLine = true) })
 
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * font)) {
     Scaffold(bottomBar = {
         NavigationBar {
             listOf("⚽" to "بازی", "🎯" to "میکس", "📊" to "سوابق").forEachIndexed { i, t ->
@@ -182,7 +212,7 @@ fun App() {
         }
     }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (page == 1) {
                     Picker("حداقل احتمال", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it }
                     Picker("ورزش", sports, mixSport) { mixSport = it }
@@ -195,12 +225,18 @@ fun App() {
                     }
                 }
             }
-            Row(Modifier.padding(horizontal = 12.dp)) {
+            Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState())) {
                 TextButton(onClick = { reload++ }) { Text("به‌روزرسانی") }
+                Picker("اندازه فونت", listOf(1f to "فونت عادی", 1.15f to "فونت بزرگ", 1.3f to "خیلی بزرگ", 1.5f to "بزرگ‌ترین"), font) {
+                    font = it; prefs.edit().putFloat("font", it).apply()
+                }
                 if (page < 2) TextButton(onClick = { export = report(list); saveFile.launch("predictions.txt") },
                     enabled = list.isNotEmpty()) { Text("خروجی TXT") }
                 if (page == 0) team?.let { TextButton(onClick = { team = null }) { Text("✕ $it") } }
             }
+            if (list.isNotEmpty()) Text(
+                "${list.size} " + if (page == 1) "انتخاب میکس" else if (page == 2) "پیش‌بینی ثبت‌شده" else "بازی",
+                Modifier.padding(horizontal = 16.dp))
             if (page == 2) TabRow(selectedTabIndex = view) {
                 listOf("پیش‌بینی‌ها و نتایج", "بررسی عملکرد").forEachIndexed { i, t ->
                     Tab(selected = view == i, onClick = { view = i }, text = { Text(t) })
@@ -214,6 +250,7 @@ fun App() {
                 else -> LazyColumn { items(list) { m -> MatchCard(m) { if (page == 0) team = it } } }
             }
         }
+    }
     }
 }
 
@@ -238,13 +275,21 @@ fun Performance(list: List<Match>) {
 fun MatchCard(m: Match, pick: (String) -> Unit) {
     Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp)) {
         Column(Modifier.padding(14.dp)) {
-            Text(sportName(m.sport) + "  •  " + localTime(m.date), style = MaterialTheme.typography.labelMedium)
+            Text(sportName(m.sport) + "  •  " + localTime(m.date), style = MaterialTheme.typography.bodyMedium)
+            Text(leagueInfo(m), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             listOf(m.home to m.percent, m.away to awayPercent(m)).forEach { (name, p) ->
-                Text((if ((p ?: 0) >= 65) "🟢 " else "") + name + (p?.let { "  •  $it%" } ?: ""),
+                Text(buildAnnotatedString {
+                    val strong = (p ?: 0) >= 65
+                    append((if (strong) "🟢 " else "") + name)
+                    if (p != null) {
+                        append("  •  ")
+                        withStyle(SpanStyle(color = if (strong) Color(0xFF4CD964) else Color.Unspecified)) { append("$p%") }
+                    }
+                },
                     Modifier.fillMaxWidth().clickable { pick(name) }.padding(vertical = 4.dp))
             }
             m.draw?.let { Text("مساوی  •  $it%") }
-            if (m.percent == null) Text("داده کافی نیست", style = MaterialTheme.typography.labelSmall)
+            if (m.percent == null) Text("داده کافی نیست", style = MaterialTheme.typography.bodyMedium)
             if (m.result.isNotEmpty()) Text(
                 (if (pickOf(m) == m.result) "✅ " else "❌ ") + "نتیجه: " +
                     (if (m.result == "draw") "مساوی" else "برد " + sideName(m, m.result)))
