@@ -67,7 +67,7 @@ def main():
         t = starts(m["date"])
         if t and t > now and m.get("home_percent") is not None:
             key = "|".join([m["sport"], m["date"], m["home"], m["away"]])
-            pending[key] = {k: m.get(k) for k in ("sport", "date", "home", "away", "home_percent", "draw_percent")}
+            pending[key] = {k: m.get(k) for k in ("sport", "league", "date", "home", "away", "home_percent", "draw_percent")}
     cache = {}
     for key, m in list(pending.items()):
         t = starts(m["date"])
