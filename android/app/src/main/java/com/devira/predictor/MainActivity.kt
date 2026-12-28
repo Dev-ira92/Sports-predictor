@@ -103,7 +103,7 @@ private fun sportName(s: String) = when {
 private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
     val p = m.percent
     val result = if (p == null) "داده کافی نیست" else
-        "${m.home}: $p%" + (m.draw?.let { " | مساوی: $it%" } ?: "") + " | ${m.away}: ${100 - p - (m.draw ?: 0)}%"
+        "\u2068${m.home}\u2069: $p%" + (m.draw?.let { "\nمساوی: $it%" } ?: "") + "\n\u2068${m.away}\u2069: ${100 - p - (m.draw ?: 0)}%"
     "${sportName(m.sport)}  ${localTime(m.date)}\n${leagueInfo(m)}\n${m.home} - ${m.away}\n$result"
 }
 
@@ -277,18 +277,20 @@ fun MatchCard(m: Match, pick: (String) -> Unit) {
         Column(Modifier.padding(14.dp)) {
             Text(sportName(m.sport) + "  •  " + localTime(m.date), style = MaterialTheme.typography.bodyMedium)
             Text(leagueInfo(m), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            // Table rows: name and percent sit in separate cells, so Persian and English do not mix.
             listOf(m.home to m.percent, m.away to awayPercent(m)).forEach { (name, p) ->
-                Text(buildAnnotatedString {
-                    val strong = (p ?: 0) >= 65
-                    append((if (strong) "🟢 " else "") + name)
-                    if (p != null) {
-                        append("  •  ")
-                        withStyle(SpanStyle(color = if (strong) Color(0xFF4CD964) else Color.Unspecified)) { append("$p%") }
-                    }
-                },
-                    Modifier.fillMaxWidth().clickable { pick(name) }.padding(vertical = 4.dp))
+                val strong = (p ?: 0) >= 65
+                Row(Modifier.fillMaxWidth().clickable { pick(name) }.padding(vertical = 4.dp)) {
+                    Text((if (strong) "🟢 " else "") + name, Modifier.weight(1f))
+                    if (p != null) Text("$p%", color = if (strong) Color(0xFF4CD964) else Color.Unspecified)
+                }
             }
-            m.draw?.let { Text("مساوی  •  $it%") }
+            m.draw?.let {
+                Row(Modifier.fillMaxWidth()) {
+                    Text("مساوی", Modifier.weight(1f))
+                    Text("$it%")
+                }
+            }
             if (m.percent == null) Text("داده کافی نیست", style = MaterialTheme.typography.bodyMedium)
             if (m.result.isNotEmpty()) Text(
                 (if (pickOf(m) == m.result) "✅ " else "❌ ") + "نتیجه: " +
