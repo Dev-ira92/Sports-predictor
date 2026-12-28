@@ -97,6 +97,8 @@ private fun sportName(s: String) = when {
     s == "nhl" -> "هاکی"
     s == "nfl" -> "فوتبال آمریکایی"
     s == "mlb" -> "بیسبال"
+    s == "handball" -> "هندبال"
+    s == "rugby" -> "راگبی"
     else -> s
 }
 
@@ -108,7 +110,8 @@ private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
 }
 
 private val sports = listOf("all" to "همه ورزش‌ها", "soccer" to "فوتبال", "nba" to "بسکتبال",
-    "volleyball" to "والیبال", "tennis" to "تنیس", "nhl" to "هاکی", "nfl" to "فوتبال آمریکایی", "mlb" to "بیسبال")
+    "volleyball" to "والیبال", "tennis" to "تنیس", "nhl" to "هاکی", "nfl" to "فوتبال آمریکایی", "mlb" to "بیسبال",
+    "handball" to "هندبال", "rugby" to "راگبی")
 
 private fun inSport(m: Match, id: String) = when (id) {
     "all" -> true
