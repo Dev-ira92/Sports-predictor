@@ -303,9 +303,9 @@ fun Performance(list: List<Match>) {
 @Composable
 fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
     val green = Color(0xFF4CD964)
+    val favourite = if (m.percent == null) "" else pickOf(m)
     val likely = favourite.isNotEmpty() && best(m) >= minimum
     val accent = if (likely) green else MaterialTheme.colorScheme.primary
-    val favourite = if (m.percent == null) "" else pickOf(m)
     val small = MaterialTheme.typography.labelMedium
     Card(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
