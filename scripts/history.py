@@ -1,6 +1,7 @@
 """Records pre-match predictions and their results. Independent of update.py."""
 import json, urllib.request
 from datetime import datetime, timedelta, timezone
+import apisports
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
@@ -35,6 +36,11 @@ def side(home, away):
 def results(sport, day):
     """{(home, away): 'home' | 'away' | 'draw'} for finished matches of one day."""
     out = {}
+    if sport in apisports.HOSTS:
+        for g in apisports.games(sport, day):
+            if g["finished"]:
+                out[g["home"], g["away"]] = side(g["home_score"], g["away_score"])
+        return out
     if sport.startswith("volleyball"):
         for e in get(SDB + day.isoformat()).get("events") or []:
             h, a = e.get("intHomeScore"), e.get("intAwayScore")
@@ -74,6 +80,8 @@ def main():
         if t > now - timedelta(hours=2):
             continue
         for day in (t.date(), t.date() - timedelta(days=1)):  # ESPN days follow US time
+            if m["sport"] in apisports.HOSTS and (now.date() - day).days > 1:
+                continue
             k = (m["sport"], day)
             if k not in cache:
                 cache[k] = results(*k)

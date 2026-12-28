@@ -11,7 +11,7 @@ from model import (soccer_probabilities, update_soccer, score_probabilities,
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
 K = {"nba": 20, "wnba": 20, "nbl": 20, "ncaa": 20, "ncaaw": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24, "volleyball": 24}
-HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "nhl": 35, "mlb": 25, "soccer": 65}
+HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "handball": 60, "rugby": 60, "nhl": 35, "mlb": 25, "soccer": 65}
 LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "basketball/nbl"),
            ("ncaa", "basketball/mens-college-basketball"), ("ncaaw", "basketball/womens-college-basketball"),
            ("atp", "tennis/atp"), ("wta", "tennis/wta"), ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"),
@@ -214,6 +214,9 @@ def main(back):
         if -3 <= offset <= 3:
             found += list(volleyball(day))
             time.sleep(2)
+        if -1 <= offset <= 1:
+            for sport in apisports.HOSTS:
+                found += apisports.games(sport, day)
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
