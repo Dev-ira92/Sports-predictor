@@ -11,7 +11,7 @@ from model import (soccer_probabilities, update_soccer, score_probabilities,
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
 K = {"nba": 20, "wnba": 20, "nbl": 20, "ncaa": 20, "ncaaw": 20, "atp": 32, "wta": 32, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24, "volleyball": 24}
-HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "handball": 60, "rugby": 60, "nhl": 35, "mlb": 25, "soccer": 65}
+HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "handball": 60, "rugby": 60, "basketball": 80, "nhl": 35, "mlb": 25, "soccer": 65}
 LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "basketball/nbl"),
            ("ncaa", "basketball/mens-college-basketball"), ("ncaaw", "basketball/womens-college-basketball"),
            ("atp", "tennis/atp"), ("wta", "tennis/wta"), ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"),
@@ -20,7 +20,7 @@ LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "bask
 calls = fails = 0
 
 # Margin that counts as a normal win. Sports not listed ignore the margin.
-MARGIN_UNIT = {"soccer": 1, "nba": 8, "wnba": 8, "nbl": 8, "ncaa": 8, "ncaaw": 8, "nfl": 7}
+MARGIN_UNIT = {"basketball": 8, "soccer": 1, "nba": 8, "wnba": 8, "nbl": 8, "ncaa": 8, "ncaaw": 8, "nfl": 7}
 
 
 def margin_multiplier(sport, result, home_score, away_score):
@@ -216,7 +216,13 @@ def main(back):
             time.sleep(2)
         if -1 <= offset <= 1:
             for sport in apisports.HOSTS:
-                found += apisports.games(sport, day)
+                extra = apisports.games(sport, day)
+                if sport == "volleyball":  # skip matches the old volleyball source already has
+                    def pair(x):
+                        return tuple(key(n.removesuffix(" W")) for n in (x["home"], x["away"]))
+                    known = {pair(x) for x in found if x["sport"].startswith("volleyball-")}
+                    extra = [x for x in extra if pair(x) not in known]
+                found += extra
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
@@ -229,7 +235,7 @@ def main(back):
                     q = pred.pop(m["id"])
                     actual_label = {1: "h", 0.5: "d", 0: "a"}[m["won"]]
                     actual = {"h": 0, "d": 1, "a": 2}[actual_label] if m["sport"] == "soccer" else (0 if actual_label == "h" else 1)
-                    record_score(stats, ["all", m["sport"], "league:" + m["league"]] + (["strong"] if q["top"] >= 65 else []), q, actual_label, actual)
+                    record_score(stats, ["all", m["sport"], "league:" + m["league"]] + (["strict"] if q.get("strong") else []), q, actual_label, actual)
                     calibration[m["sport"]] = add_calibration_result(
                         calibration.get(m["sport"], []), q.get("raw_probs"), actual)
                 if m["id"] not in done:
@@ -336,9 +342,18 @@ def main(back):
             best_index = max(range(len(probs)), key=lambda i: probs[i])
             best = labels[best_index]
             top = round(100 * probs[best_index])
-            pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs}
+            # Strict mark: high chance, enough games, and model and market agree.
+            def favourite(values):
+                return max(range(len(values)), key=lambda i: values[i])
+            strong = bool(probs[best_index] >= 0.70 and h and a and min(h[1], a[1]) >= 10
+                          and market_probs and raw_probs
+                          and favourite(market_probs) == favourite(raw_probs) == best_index)
+            pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs, "strong": strong}
+        if probs is None and m.get("api"):
+            continue  # listed once both teams have enough results
         out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {
             "market_used": market_probs is not None,
+            "strong": probs is not None and pred[m["id"]]["strong"],
             "home_percent": p, "draw_percent": draw, "away_percent": away_percent,
             "home_form": round(h_form * 100) if h_form is not None else None,
             "away_form": round(a_form * 100) if a_form is not None else None,

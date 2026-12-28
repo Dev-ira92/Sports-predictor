@@ -40,7 +40,7 @@ def fetch(get=None, days=(0, 1)):
         day = date.today() + timedelta(days=offset)
         games = {g["fixture"]["id"]: g for g in call(f"fixtures?date={day}").get("response", [])}
         page, pages = 1, 1
-        while games and page <= pages:
+        while games and page <= min(pages, 3):  # free plan: page 3 at most
             data = call(f"odds?date={day}&page={page}")
             pages = data.get("paging", {}).get("total", 0)
             for item in data.get("response", []):
@@ -66,8 +66,17 @@ def _event(game, item):
             "commence_time": game["fixture"]["date"], "bookmakers": books}
 
 
-HOSTS = {"handball": "v1.handball", "rugby": "v1.rugby"}
-FINISHED = ("FT", "AET", "AP", "PEN")
+HOSTS = {"handball": "v1.handball", "rugby": "v1.rugby",
+         "basketball": "v1.basketball", "volleyball": "v1.volleyball"}
+FINISHED = ("FT", "AET", "AOT", "AP", "PEN")
+# These leagues already come from ESPN.
+ESPN_LEAGUES = ("nba", "wnba", "ncaa", "ncaab", "ncaaw", "ncaa women")
+
+
+def _from_espn(game):
+    name = str(game.get("league", {}).get("name", "")).lower()
+    country = str(game.get("country", {}).get("name", "")).lower()
+    return name in ESPN_LEAGUES or (name == "nbl" and country == "australia")
 
 
 def games(sport, day, get=None):
@@ -92,7 +101,11 @@ def games(sport, day, get=None):
     for g in data.get("response", []):
         try:
             status = g["status"]["short"]
+            if sport == "basketball" and _from_espn(g):
+                continue
             h, a = g["scores"]["home"], g["scores"]["away"]
+            if isinstance(h, dict):  # basketball reports points per quarter plus a total
+                h, a = h.get("total"), a.get("total")
             done = status in FINISHED and h is not None and a is not None
             if not done and status != "NS":
                 continue
@@ -101,7 +114,9 @@ def games(sport, day, get=None):
                 home=g["teams"]["home"]["name"], away=g["teams"]["away"]["name"],
                 # Draws are left unrated: the two-way model has no draw outcome.
                 won=(1.0 if h > a else 0.0) if done and h != a else None, finished=done,
-                home_score=int(h) if done else None, away_score=int(a) if done else None, ids=None))
+                home_score=int(h) if done else None, away_score=int(a) if done else None,
+                # Team ids keep same-named teams (men, women, countries) apart.
+                ids=[f"#{g['teams'][side]['id']}" for side in ("home", "away")], api=True))
         except (KeyError, TypeError, ValueError):
             continue
     return out
