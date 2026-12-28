@@ -4,7 +4,7 @@ from datetime import datetime
 
 API = "https://api.the-odds-api.com/v4/sports/"
 KEY = os.environ.get("ODDS_API_KEY", "")
-WEIGHT = float(os.environ.get("MARKET_WEIGHT") or 0.75)
+WEIGHT = float(os.environ.get("MARKET_WEIGHT") or 0.9)  # backtested on 2025-27 football
 MAX_CALLS = int(os.environ.get("ODDS_MAX_CALLS") or 14)  # 1 credit each; free plan is 500/month
 SPORTS = {"soccer": ["soccer_epl", "soccer_uefa_champs_league", "soccer_spain_la_liga", "soccer_italy_serie_a",
                      "soccer_germany_bundesliga", "soccer_france_ligue_one"],
