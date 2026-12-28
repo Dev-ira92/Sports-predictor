@@ -1,6 +1,6 @@
 name: update
 on:
-  schedule: [{cron: "17 3 * * *"}]
+  schedule: [{cron: "17 3,15 * * *"}]
   workflow_dispatch:
     inputs:
       days: {description: "days of history", default: "3"}
@@ -15,7 +15,7 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Update matches and ratings
         run: python scripts/update.py "${DAYS:-3}"
-        env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}"}
+        env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", ODDS_MAX_CALLS: "8"}
       - name: Record prediction history
         run: python scripts/history.py
       - run: |
