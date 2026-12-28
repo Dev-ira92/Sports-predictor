@@ -15,7 +15,7 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Update matches and ratings
         run: python scripts/update.py "${DAYS:-3}"
-        env: {DAYS: "${{ inputs.days }}"}
+        env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}"}
       - name: Record prediction history
         run: python scripts/history.py
       - run: |

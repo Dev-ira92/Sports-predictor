@@ -1,0 +1,10 @@
+name: test-apisports
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/check_apisports.py
+        env: {APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}"}
