@@ -1,4 +1,6 @@
-import json, re, sys, time, urllib.request, urllib.error
+import json, math, re, sys, time, urllib.request, urllib.error
+import apisports
+import odds
 from datetime import date, timedelta
 from common import key, prob, update
 from calibration import calibrate_probabilities, add_calibration_result
@@ -16,6 +18,16 @@ LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "bask
            ("nfl", "football/nfl"), ("soccer", "soccer/all")]
 
 calls = fails = 0
+
+# Margin that counts as a normal win. Sports not listed ignore the margin.
+MARGIN_UNIT = {"soccer": 1, "nba": 8, "wnba": 8, "nbl": 8, "ncaa": 8, "ncaaw": 8, "nfl": 7}
+
+
+def margin_multiplier(sport, result, home_score, away_score):
+    unit = MARGIN_UNIT.get(sport)
+    if not unit or result == 0.5 or home_score is None or away_score is None:
+        return 1.0
+    return math.log2(1 + max(1, abs(home_score - away_score)) / unit)
 
 NAMES = {"basketball/nba": "NBA", "basketball/wnba": "WNBA", "basketball/nbl": "NBL", "hockey/nhl": "NHL",
          "basketball/mens-college-basketball": "NCAA مردان", "basketball/womens-college-basketball": "NCAA زنان",
@@ -219,10 +231,12 @@ def main(back):
                         calibration.get(m["sport"], []), q.get("raw_probs"), actual)
                 if m["id"] not in done:
                     base_sport = m["sport"].split("-")[0]
+                    k_value = K.get(base_sport, 24) * margin_multiplier(
+                        m["sport"], m["won"], m.get("home_score"), m.get("away_score"))
                     if m["sport"] == "soccer":
-                        update_soccer(table, h, a, m["won"], K.get(base_sport, 24), HOME.get(base_sport, 0))
+                        update_soccer(table, h, a, m["won"], k_value, HOME.get(base_sport, 0))
                     else:
-                        update(table, h, a, m["won"], K.get(base_sport, 24), HOME.get(base_sport, 0))
+                        update(table, h, a, m["won"], k_value, HOME.get(base_sport, 0))
                     done.add(m["id"])
             elif not m["finished"] and offset >= 0:
                 upcoming[m["id"]] = m
@@ -230,6 +244,7 @@ def main(back):
     if fails > calls * 0.3:  # sources are down: keep the previous files
         sys.exit(f"{fails}/{calls} requests failed, nothing saved")
     out = []
+    events = odds.fetch({m["sport"] for m in upcoming.values()}) + apisports.fetch()
     for m in upcoming.values():
         if m["id"] in done:
             continue
@@ -304,12 +319,23 @@ def main(back):
         if probs is not None:
             probs, calibration_meta = calibrate_probabilities(
                 probs, calibration.get(m["sport"], []))
+        market_probs = odds.market(m, events)
+        probs = odds.blend(probs, market_probs)
+        if probs is not None:
+            # Show the same numbers that get scored (calibrated and blended).
+            p = round(100 * probs[0])
+            if m["sport"] == "soccer":
+                draw = round(100 * probs[1])
+                away_percent = max(0, 100 - p - draw)
+            else:
+                draw, away_percent = None, 100 - p
             labels = ("h", "d", "a") if m["sport"] == "soccer" else ("h", "a")
             best_index = max(range(len(probs)), key=lambda i: probs[i])
             best = labels[best_index]
             top = round(100 * probs[best_index])
             pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs}
         out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {
+            "market_used": market_probs is not None,
             "home_percent": p, "draw_percent": draw, "away_percent": away_percent,
             "home_form": round(h_form * 100) if h_form is not None else None,
             "away_form": round(a_form * 100) if a_form is not None else None,
