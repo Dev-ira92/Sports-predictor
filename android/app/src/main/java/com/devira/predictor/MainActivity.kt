@@ -7,6 +7,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -128,28 +131,36 @@ private fun inSport(m: Match, id: String) = when (id) {
     else -> m.sport.startsWith(id)
 }
 
-private val nightBlue = darkColorScheme(
-    primary = Color(0xFF8AB4FF), onPrimary = Color(0xFF06122B), background = Color(0xFF0A1128),
-    surface = Color(0xFF0A1128), surfaceVariant = Color(0xFF17234A), surfaceContainer = Color(0xFF111B3A),
-    surfaceContainerHigh = Color(0xFF17234A), surfaceContainerHighest = Color(0xFF17234A),
-    secondaryContainer = Color(0xFF24366B), onBackground = Color(0xFFE6ECFF), onSurface = Color(0xFFE6ECFF))
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MaterialTheme(colorScheme = nightBlue) {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { App() }
-        } }
+        setContent {
+            val prefs = getSharedPreferences("app", 0)
+            var mode by remember { mutableIntStateOf(prefs.getInt("look", 1)) } // auto, light, dark
+            val dark = if (mode == 0) isSystemInDarkTheme() else mode == 2
+            SideEffect {
+                val bar = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                enableEdgeToEdge(bar, bar)
+            }
+            AppTheme(dark) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Box(Modifier.fillMaxSize().pageBackground()) {
+                        App(mode) { mode = it; prefs.edit().putInt("look", it).apply() }
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
 fun <T> Picker(title: String, options: List<Pair<T, String>>, value: T, onPick: (T) -> Unit) {
     var show by remember { mutableStateOf(false) }
-    OutlinedButton(onClick = { show = true }) { Text(options.first { it.first == value }.second + " ▾") }
+    OutlinedButton(onClick = { show = true }, modifier = Modifier.panel(20, 0), border = null) { Text(options.first { it.first == value }.second + " ▾") }
     if (show) AlertDialog(
         onDismissRequest = { show = false },
-        confirmButton = { TextButton(onClick = { show = false }) { Text("Close") } },
+        confirmButton = { GradientButton("Close") { show = false } },
         title = { Text(title) },
         text = {
             LazyColumn {
@@ -162,7 +173,7 @@ fun <T> Picker(title: String, options: List<Pair<T, String>>, value: T, onPick: 
 }
 
 @Composable
-fun App() {
+fun App(mode: Int, onMode: (Int) -> Unit) {
     var page by remember { mutableIntStateOf(0) }
     var reload by remember { mutableIntStateOf(0) }
     var games by remember { mutableStateOf<List<Match>?>(null) }
@@ -210,21 +221,25 @@ fun App() {
 
     if (search) AlertDialog(
         onDismissRequest = { search = false },
-        confirmButton = { TextButton(onClick = { search = false }) { Text("OK") } },
+        confirmButton = { GradientButton("OK") { search = false } },
         dismissButton = { TextButton(onClick = { query = ""; search = false }) { Text("Clear") } },
-        text = { OutlinedTextField(query, { query = it }, label = { Text("Team or player") }, singleLine = true) })
+        text = { OutlinedTextField(query, { query = it }, label = { Text("Team or player") }, singleLine = true, shape = MaterialTheme.shapes.extraSmall,
+            modifier = Modifier.panel(20, 0),
+            colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color(0xFF12B1D1))) })
 
     val density = LocalDensity.current
     CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * font)) {
-    Scaffold(bottomBar = {
-        NavigationBar {
-            listOf("⚽" to "Games", "🎯" to "Mix", "📊" to "History").forEachIndexed { i, t ->
-                NavigationBarItem(selected = page == i, onClick = { page = i; team = null },
-                    icon = { Text(t.first) }, label = { Text(t.second) })
-            }
-        }
+    Scaffold(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground, bottomBar = {
+        val last = LocalDate.now().plusDays(days - 1L)
+        val mixCount = open.count { m -> inSport(m, mixSport) && best(m) >= minimum && day(m.date)?.let { it <= last } == true }
+        GliderTabs(listOf("⚽ Games", "🎯 Mix", "📊 History"), page,
+            Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+            badgeTab = 1, badge = mixCount) { page = it; team = null }
     }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
+            Text("Sports Predictor", Modifier.fillMaxWidth().padding(vertical = 10.dp), textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Black)
             Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (page == 1) {
                     Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
@@ -235,7 +250,7 @@ fun App() {
                     if (page == 0) {
                         Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
                         Picker("Sort", listOf(false to "Time", true to "Highest chance"), strongest) { strongest = it }
-                        OutlinedButton(onClick = { search = true }) { Text(if (query.isBlank()) "🔍" else "🔍 ●") }
+                        GradientButton(if (query.isBlank()) "🔍" else "🔍 ●") { search = true }
                     }
                 }
             }
@@ -252,6 +267,8 @@ fun App() {
                             font = sizes[(sizes.indexOf(font) + 1) % sizes.size]
                             prefs.edit().putFloat("font", font).apply()
                         })
+                        DropdownMenuItem(text = { Text("Theme: " + listOf("Auto", "Light", "Dark")[mode]) },
+                            onClick = { onMode((mode + 1) % 3) })
                         if (page < 2) DropdownMenuItem(text = { Text("Export TXT") }, enabled = list.isNotEmpty(),
                             onClick = { menu = false; export = report(list); saveFile.launch("predictions.txt") })
                     }
@@ -260,11 +277,8 @@ fun App() {
             if (list.isNotEmpty()) Text(
                 "${list.size} " + if (page == 1) "mix picks" else if (page == 2) "saved predictions" else "games",
                 Modifier.padding(horizontal = 16.dp))
-            if (page == 2) TabRow(selectedTabIndex = view) {
-                listOf("Results", "Performance").forEachIndexed { i, t ->
-                    Tab(selected = view == i, onClick = { view = i }, text = { Text(t) })
-                }
-            }
+            if (page == 2) GliderTabs(listOf("Results", "Performance"), view,
+                Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { view = it }
             when {
                 page == 2 && view == 1 -> Performance(list)
                 page < 2 && failed -> Text("Could not load data", Modifier.padding(16.dp))
@@ -292,7 +306,7 @@ fun Performance(list: List<Match>) {
         }
         HorizontalDivider()
     }
-    Column(Modifier.padding(16.dp)) {
+    Column(Modifier.padding(12.dp).fillMaxWidth().panel().padding(horizontal = 18.dp, vertical = 10.dp)) {
         line(listOf("Chance", "Games", "Correct", "Rate"), FontWeight.Bold)
         rows.forEach { (label, group) ->
             val hit = group.count { pickOf(it) == it.result }
@@ -304,13 +318,13 @@ fun Performance(list: List<Match>) {
 
 @Composable
 fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
-    val green = Color(0xFF4CD964)
+    val green = if (LocalDark.current) Color(0xFF2EB976) else Color(0xFF0D9A58)
     val favourite = if (m.percent == null) "" else pickOf(m)
     val likely = favourite.isNotEmpty() && best(m) >= minimum
     val accent = if (likely) green else MaterialTheme.colorScheme.primary
     val small = MaterialTheme.typography.labelMedium
-    Card(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 7.dp).panel()) {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
             Row(Modifier.fillMaxWidth()) {
                 Text(sportName(m.sport) + " • " + leagueInfo(m),
                     Modifier.weight(1f), style = small, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -337,8 +351,8 @@ fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
             }
             m.percent?.let { p ->
                 LinearProgressIndicator(progress = { p / 100f },
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(3.dp),
-                    color = accent)
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(5.dp),
+                    color = accent, trackColor = accent.copy(alpha = 0.15f))
             }
             if (m.result.isNotEmpty()) Text(
                 (if (pickOf(m) == m.result) "✅ " else "❌ ") + "Result: " +
