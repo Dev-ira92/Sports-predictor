@@ -100,9 +100,9 @@ private fun sportName(s: String) = when {
     s.startsWith("volleyball") -> "Volleyball"
     s == "atp" || s == "wta" -> "Tennis"
     s == "soccer" -> "Football"
-    s == "nhl" -> "Hockey"
+    s == "nhl" || s == "hockey" -> "Hockey"
     s == "nfl" -> "American Football"
-    s == "mlb" -> "Baseball"
+    s == "mlb" || s == "baseball" -> "Baseball"
     s == "handball" -> "Handball"
     s == "rugby" -> "Rugby"
     else -> s
@@ -123,6 +123,8 @@ private fun inSport(m: Match, id: String) = when (id) {
     "all" -> true
     "tennis" -> m.sport == "atp" || m.sport == "wta"
     "nba" -> isBasketball(m.sport)
+    "nhl" -> m.sport == "nhl" || m.sport == "hockey"
+    "mlb" -> m.sport == "mlb" || m.sport == "baseball"
     else -> m.sport.startsWith(id)
 }
 
