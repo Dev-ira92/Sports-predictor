@@ -11,9 +11,10 @@ jobs:
         with: {distribution: temurin, java-version: "17"}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.9"}
-      - run: echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.p12
+      - run: echo "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > android/app/release.p12
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      - run: sha256sum android/app/release.p12
       - run: gradle -p android :app:assembleRelease
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
