@@ -72,10 +72,9 @@ private fun localTime(s: String): String {
 
 private fun countdown(start: Instant, now: Instant): String {
     val min = java.time.Duration.between(now, start).toMinutes()
-    if (min < 1) return "کمتر از یک دقیقه مانده"
-    val parts = listOf(min / 1440 to "روز", min / 60 % 24 to "ساعت", min % 60 to "دقیقه")
-    val text = parts.filter { it.first > 0 }.joinToString(" و ") { "${it.first} ${it.second}" }
-    return text.map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("") + " مانده"
+    if (min < 1) return "Starts in less than a minute"
+    val parts = listOf(min / 1440 to "d", min / 60 % 24 to "h", min % 60 to "m")
+    return "Starts in " + parts.filter { it.first > 0 }.joinToString(" ") { "${it.first}${it.second}" }
 }
 
 private fun day(s: String): LocalDate? = startsAt(s)?.atZone(tehran)?.toLocalDate()
