@@ -28,6 +28,21 @@ def _norm(name):
     return " ".join(w for w in re.findall(r"[a-z0-9]+", text) if w not in ("fc", "afc", "cf", "sc", "ac"))
 
 
+# Short names used by football-data.co.uk
+ALIASES = {"man city": "manchester city", "man united": "manchester united", "nott m forest": "nottingham forest",
+           "wolves": "wolverhampton wanderers", "qpr": "queens park rangers", "queen s park": "queens park",
+           "west brom": "west bromwich albion", "sheffield weds": "sheffield wednesday",
+           "peterboro": "peterborough united", "bristol rvs": "bristol rovers", "raith rvs": "raith rovers",
+           "boston utd": "boston united", "hearts": "heart of midlothian", "sp braga": "braga",
+           "c d nacional": "nacional"}
+
+
+def _same(a, b):
+    """Equal names, or one is the start of the other ("blackburn" / "blackburn rovers")."""
+    a, b = ALIASES.get(a, a), ALIASES.get(b, b)
+    return a == b or a.startswith(b + " ") or b.startswith(a + " ")
+
+
 def _time(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()
 
@@ -66,16 +81,18 @@ def market(match, events):
     """[home, away] or [home, draw, away] from odds, or None when not matched."""
     home, away = _norm(match["home"]), _norm(match["away"])
     for e in events:
-        names = {_norm(e.get("home_team", "")), _norm(e.get("away_team", ""))}
-        if names != {home, away}:
+        first, second = _norm(e.get("home_team", "")), _norm(e.get("away_team", ""))
+        if not (_same(home, first) and _same(away, second) or _same(home, second) and _same(away, first)):
             continue
+        swapped = not (_same(home, first) and _same(away, second))
         try:
             if abs(_time(e["commence_time"]) - _time(match["date"])) > 36 * 3600:
                 continue
         except (KeyError, ValueError, TypeError):
             continue
         p = devig(e)
-        labels = [home, "draw", away] if match["sport"] == "soccer" else [home, away]
+        ours = [second, first] if swapped else [first, second]
+        labels = [ours[0], "draw", ours[1]] if match["sport"] == "soccer" else ours
         if all(n in p for n in labels):
             values = [p[n] for n in labels]
             return [v / sum(values) for v in values]

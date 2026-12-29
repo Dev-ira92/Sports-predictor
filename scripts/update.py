@@ -1,5 +1,6 @@
 import json, math, re, sys, time, urllib.request, urllib.error
 import apisports
+import footballdata
 import odds
 from datetime import date, timedelta
 from common import key, prob, update
@@ -253,7 +254,7 @@ def main(back):
     if fails > calls * 0.3:  # sources are down: keep the previous files
         sys.exit(f"{fails}/{calls} requests failed, nothing saved")
     out = []
-    events = odds.fetch({m["sport"] for m in upcoming.values()}) + apisports.fetch()
+    events = odds.fetch({m["sport"] for m in upcoming.values()}) + apisports.fetch() + footballdata.fetch()
     for m in upcoming.values():
         if m["id"] in done:
             continue
