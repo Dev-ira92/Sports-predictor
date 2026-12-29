@@ -7,19 +7,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import android.os.Bundle
-import androidx.compose.foundation.verticalScroll
-import android.content.Context
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -42,6 +29,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.net.URL
@@ -55,17 +43,11 @@ import java.time.format.DateTimeFormatter
 private const val BASE = "https://raw.githubusercontent.com/Dev-ira92/Sports-predictor/main/docs/"
 
 data class Match(val sport: String, val date: String, val home: String, val away: String,
-                 val percent: Int?, val draw: Int?, val result: String, val league: String, val strong: Boolean) {
-    val start by lazy { startsAt(date) }
-}
+                 val percent: Int?, val draw: Int?, val result: String, val league: String, val strong: Boolean)
 
-private fun load(file: String, dir: java.io.File): List<Match> {
-    val cache = java.io.File(dir, file)
-    val text = runCatching {
-        val c = URL(BASE + file).openConnection().apply { connectTimeout = 15000; readTimeout = 15000 }
-        c.getInputStream().bufferedReader().use { it.readText() }.also { JSONArray(it); cache.writeText(it) }
-    }.getOrElse { if (cache.exists()) cache.readText() else throw it }
-    val a = JSONArray(text)
+private fun load(file: String): List<Match> {
+    val c = URL(BASE + file).openConnection().apply { connectTimeout = 15000; readTimeout = 15000 }
+    val a = JSONArray(c.getInputStream().bufferedReader().use { it.readText() })
     return List(a.length()) { i ->
         val o = a.getJSONObject(i)
         Match(o.getString("sport"), o.getString("date"), o.getString("home"), o.getString("away"),
@@ -80,23 +62,25 @@ private fun startsAt(s: String): Instant? = runCatching {
 
 private val tehran = ZoneOffset.ofHoursMinutes(3, 30)
 
-private fun fa(s: String) = s.map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("")
-
+// Iran time and the Persian (Jalali) calendar.
 private fun localTime(s: String): String {
     val t = startsAt(s) ?: return s
-    val f = android.icu.text.SimpleDateFormat("EEEE d MMMM، HH:mm", android.icu.util.ULocale("fa_IR@calendar=persian"))
+    val f = android.icu.text.SimpleDateFormat("MM/dd  HH:mm", android.icu.util.ULocale("en_US@calendar=persian"))
     f.timeZone = android.icu.util.TimeZone.getTimeZone("GMT+03:30")
     return f.format(java.util.Date.from(t))
 }
 
 private fun countdown(start: Instant, now: Instant): String {
     val min = java.time.Duration.between(now, start).toMinutes()
-    if (min < 1) return "کمتر از یک دقیقه"
+    if (min < 1) return "کمتر از یک دقیقه مانده"
     val parts = listOf(min / 1440 to "روز", min / 60 % 24 to "ساعت", min % 60 to "دقیقه")
-    return fa(parts.filter { it.first > 0 }.joinToString(" و ") { "${it.first} ${it.second}" }) + " مانده"
+    val text = parts.filter { it.first > 0 }.joinToString(" و ") { "${it.first} ${it.second}" }
+    return text.map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("") + " مانده"
 }
 
 private fun day(s: String): LocalDate? = startsAt(s)?.atZone(tehran)?.toLocalDate()
+
+private fun isOpen(m: Match) = startsAt(m.date)?.isAfter(Instant.now()) == true
 
 private fun awayPercent(m: Match) = m.percent?.let { 100 - it - (m.draw ?: 0) }
 
@@ -147,9 +131,9 @@ private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
     "${sportName(m.sport)}  ${localTime(m.date)}\n${leagueInfo(m)}\n${m.home} - ${m.away}\n$result"
 }
 
-private val sports = listOf("all" to "همه", "soccer" to "⚽ فوتبال", "nba" to "🏀 بسکتبال",
-    "volleyball" to "🏐 والیبال", "tennis" to "🎾 تنیس", "nhl" to "🏒 هاکی", "nfl" to "🏈 فوتبال آمریکایی",
-    "mlb" to "⚾ بیسبال", "handball" to "🤾 هندبال", "rugby" to "🏉 راگبی")
+private val sports = listOf("all" to "All sports", "soccer" to "Football", "nba" to "Basketball",
+    "volleyball" to "Volleyball", "tennis" to "Tennis", "nhl" to "Hockey", "nfl" to "American Football", "mlb" to "Baseball",
+    "handball" to "Handball", "rugby" to "Rugby")
 
 private fun inSport(m: Match, id: String) = when (id) {
     "all" -> true
@@ -160,212 +144,227 @@ private fun inSport(m: Match, id: String) = when (id) {
     else -> m.sport.startsWith(id)
 }
 
+private val nightBlue = darkColorScheme(
+    primary = Color(0xFF8AB4FF), onPrimary = Color(0xFF06122B), background = Color(0xFF0A1128),
+    surface = Color(0xFF0A1128), surfaceVariant = Color(0xFF17234A), surfaceContainer = Color(0xFF111B3A),
+    surfaceContainerHigh = Color(0xFF17234A), surfaceContainerHighest = Color(0xFF17234A),
+    secondaryContainer = Color(0xFF24366B), onBackground = Color(0xFFE6ECFF), onSurface = Color(0xFFE6ECFF))
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            val prefs = getSharedPreferences("app", Context.MODE_PRIVATE)
-            var mode by remember { mutableIntStateOf(prefs.getInt("theme", 0)) }
-            var font by remember { mutableFloatStateOf(prefs.getFloat("font", 1f)) }
-            val dark = if (mode == 0) isSystemInDarkTheme() else mode == 2
-            SideEffect {
-                val clear = android.graphics.Color.TRANSPARENT
-                val bar = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
-                enableEdgeToEdge(bar, bar)
-            }
-            val density = LocalDensity.current
-            AppTheme(dark) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl,
-                    LocalDensity provides Density(density.density, density.fontScale * font)) {
-                    App(mode, { mode = it; prefs.edit().putInt("theme", it).apply() },
-                        font, { font = it; prefs.edit().putFloat("font", it).apply() })
+        setContent { MaterialTheme(colorScheme = nightBlue) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { App() }
+        } }
+    }
+}
+
+@Composable
+fun <T> Picker(title: String, options: List<Pair<T, String>>, value: T, onPick: (T) -> Unit) {
+    var show by remember { mutableStateOf(false) }
+    OutlinedButton(onClick = { show = true }) { Text(options.first { it.first == value }.second + " ▾") }
+    if (show) AlertDialog(
+        onDismissRequest = { show = false },
+        confirmButton = { TextButton(onClick = { show = false }) { Text("Close") } },
+        title = { Text(title) },
+        text = {
+            LazyColumn {
+                items(options) { o ->
+                    Text((if (o.first == value) "● " else "○ ") + o.second,
+                        Modifier.fillMaxWidth().clickable { onPick(o.first); show = false }.padding(vertical = 12.dp))
                 }
             }
-        }
-    }
+        })
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun <T> Choices(title: String, options: List<Pair<T, String>>, value: T, onPick: (T) -> Unit) {
-    Text(title, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.labelLarge)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEach { (v, label) -> FilterChip(v == value, { onPick(v) }, { Text(label) }) }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun App(mode: Int, onMode: (Int) -> Unit, font: Float, onFont: (Float) -> Unit) {
-    val context = LocalContext.current
-    val prefs = context.getSharedPreferences("app", Context.MODE_PRIVATE)
-    var minimum by remember { mutableIntStateOf(prefs.getInt("minimum", 70)) }
+fun App() {
+    var page by remember { mutableIntStateOf(0) }
+    var reload by remember { mutableIntStateOf(0) }
     var games by remember { mutableStateOf<List<Match>?>(null) }
     var past by remember { mutableStateOf(emptyList<Match>()) }
-    var loading by remember { mutableStateOf(true) }
-    var reload by remember { mutableIntStateOf(0) }
-    var now by remember { mutableStateOf(Instant.now()) }
+    var failed by remember { mutableStateOf(false) }
     var sport by remember { mutableStateOf("all") }
-    var days by remember { mutableIntStateOf(7) }
-    var byChance by remember { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
+    var mixSport by remember { mutableStateOf("all") }
+        var days by remember { mutableIntStateOf(7) }
+    var strongest by remember { mutableStateOf(false) }
     var view by remember { mutableIntStateOf(0) }
-    var sheet by remember { mutableStateOf(false) }
+    var team by remember { mutableStateOf<String?>(null) }
+    var query by remember { mutableStateOf("") }
+    var search by remember { mutableStateOf(false) }
+    val prefs = LocalContext.current.getSharedPreferences("app", 0)
+    var font by remember { mutableFloatStateOf(prefs.getFloat("font", 1f)) }
+    var minimum by remember { mutableIntStateOf(prefs.getInt("minimum", 70)) }
+
+    LaunchedEffect(reload) {
+        games = null
+        failed = false
+        withContext(Dispatchers.IO) {
+            runCatching { load("data.json") }.onSuccess { games = it }.onFailure { failed = true }
+            past = runCatching { load("history.json") }.getOrDefault(emptyList())
+        }
+    }
+
+    val context = LocalContext.current
     var export by remember { mutableStateOf("") }
-    val pager = rememberPagerState { 3 }
-    val scope = rememberCoroutineScope()
     val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         if (uri != null) context.contentResolver.openOutputStream(uri)?.use { it.write(export.toByteArray()) }
     }
-    LaunchedEffect(reload) {
-        loading = true
-        withContext(Dispatchers.IO) {
-            runCatching { load("data.json", context.filesDir) }.onSuccess { games = it }
-            runCatching { load("history.json", context.filesDir) }.onSuccess { past = it }
+
+    val open = games.orEmpty().filter { isOpen(it) }
+    val list = when (page) {
+        0 -> open.filter { m -> inSport(m, sport) && (team == null || m.home == team || m.away == team) &&
+                (m.home.contains(query.trim(), true) || m.away.contains(query.trim(), true)) }
+            .let { l -> if (strongest) l.sortedByDescending { best(it) } else l }
+        1 -> {
+            val last = LocalDate.now(tehran).plusDays(days - 1L)
+            open.filter { m -> inSport(m, mixSport) && best(m) >= minimum && day(m.date)?.let { it <= last } == true }
+                .sortedByDescending { best(it) }
         }
-        loading = false
-    }
-    LaunchedEffect(Unit) { while (true) { delay(20_000); now = Instant.now() } }
-
-    val upcoming = remember(games, sport, query, now) {
-        games.orEmpty().filter { m -> m.start?.isAfter(now) == true && inSport(m, sport) &&
-            (m.home.contains(query.trim(), true) || m.away.contains(query.trim(), true)) }.sortedBy { it.start }
-    }
-    val shown = remember(upcoming, byChance) { if (byChance) upcoming.sortedByDescending { best(it) } else upcoming }
-    val mix = remember(upcoming, minimum, days, now) {
-        val last = now.atZone(tehran).toLocalDate().plusDays(days - 1L)
-        upcoming.filter { m -> best(m) >= minimum && day(m.date)?.let { it <= last } == true }
-            .sortedByDescending { best(it) }
-    }
-    val history = remember(past, sport, query) {
-        past.filter { inSport(it, sport) && (it.home.contains(query.trim(), true) || it.away.contains(query.trim(), true)) }.asReversed()
+        else -> past.filter { inSport(it, sport) }.asReversed()
     }
 
+    if (search) AlertDialog(
+        onDismissRequest = { search = false },
+        confirmButton = { TextButton(onClick = { search = false }) { Text("OK") } },
+        dismissButton = { TextButton(onClick = { query = ""; search = false }) { Text("Clear") } },
+        text = { OutlinedTextField(query, { query = it }, label = { Text("Team or player") }, singleLine = true) })
+
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * font)) {
     Scaffold(bottomBar = {
-        NavigationBar(tonalElevation = 0.dp) {
-            listOf("⚽" to "بازی‌ها", "🎯" to "ترکیبی", "📊" to "تاریخچه").forEachIndexed { i, t ->
-                NavigationBarItem(selected = pager.targetPage == i,
-                    onClick = { scope.launch { pager.animateScrollToPage(i) } },
+        NavigationBar {
+            listOf("⚽" to "Games", "🎯" to "Mix", "📊" to "History").forEachIndexed { i, t ->
+                NavigationBarItem(selected = page == i, onClick = { page = i; team = null },
                     icon = { Text(t.first) }, label = { Text(t.second) })
             }
         }
     }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("پیش‌بینی ورزشی", style = MaterialTheme.typography.titleLarge)
-                    Text("زمان‌ها به وقت ایران", style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                TextButton(onClick = { reload++ }, enabled = !loading) { Text("تازه‌سازی") }
-                FilledTonalButton(onClick = { sheet = true }) { Text("فیلترها") }
-            }
-            OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                placeholder = { Text("جستجوی تیم یا بازیکن") }, singleLine = true, shape = CircleShape,
-                trailingIcon = { if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("✕") } })
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                sports.forEach { (id, label) -> FilterChip(sport == id, { sport = id }, { Text(label) }, shape = CircleShape) }
-            }
-            if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            HorizontalPager(pager, Modifier.weight(1f), beyondViewportPageCount = 2) { page ->
-                when (page) {
-                    0 -> Matches(shown, now, minimum, if (games == null && !loading) "دریافت اطلاعات ناموفق بود. اینترنت را بررسی و تازه‌سازی کنید." else "بازی‌ای پیدا نشد") { query = it }
-                    1 -> Matches(mix, now, minimum, "با این فیلترها پیشنهادی نیست. درصد یا بازه را تغییر دهید.") { query = it }
-                    else -> Column {
-                        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf("نتایج", "عملکرد").forEachIndexed { i, t -> FilterChip(view == i, { view = i }, { Text(t) }) }
-                        }
-                        if (view == 0) Matches(history, now, minimum, "هنوز تاریخچه‌ای نیست") { query = it }
-                        else Performance(history)
+            Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (page == 1) {
+                    Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
+                    Picker("Sport", sports, mixSport) { mixSport = it }
+                    Picker("Date", listOf(1 to "Today", 2 to "Until tomorrow", 3 to "3 days", 7 to "1 week"), days) { days = it }
+                } else {
+                    Picker("Sport", sports, sport) { sport = it; team = null }
+                    if (page == 0) {
+                        Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
+                        Picker("Sort", listOf(false to "Time", true to "Highest chance"), strongest) { strongest = it }
+                        OutlinedButton(onClick = { search = true }) { Text(if (query.isBlank()) "🔍" else "🔍 ●") }
                     }
                 }
             }
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (page == 0) team?.let { TextButton(onClick = { team = null }) { Text("✕ $it") } }
+                Spacer(Modifier.weight(1f))
+                Box {
+                    var menu by remember { mutableStateOf(false) }
+                    TextButton(onClick = { menu = true }) { Text("⋮ More") }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text("Refresh") }, onClick = { menu = false; reload++ })
+                        DropdownMenuItem(text = { Text("Font size") }, onClick = {
+                            val sizes = listOf(1f, 1.15f, 1.3f, 1.5f)
+                            font = sizes[(sizes.indexOf(font) + 1) % sizes.size]
+                            prefs.edit().putFloat("font", font).apply()
+                        })
+                        if (page < 2) DropdownMenuItem(text = { Text("Export TXT") }, enabled = list.isNotEmpty(),
+                            onClick = { menu = false; export = report(list); saveFile.launch("predictions.txt") })
+                    }
+                }
+            }
+            if (list.isNotEmpty()) Text(
+                "${list.size} " + if (page == 1) "mix picks" else if (page == 2) "saved predictions" else "games",
+                Modifier.padding(horizontal = 16.dp))
+            if (page == 2) TabRow(selectedTabIndex = view) {
+                listOf("Results", "Performance").forEachIndexed { i, t ->
+                    Tab(selected = view == i, onClick = { view = i }, text = { Text(t) })
+                }
+            }
+            when {
+                page == 2 && view == 1 -> Performance(list)
+                page < 2 && failed -> Text("Could not load data", Modifier.padding(16.dp))
+                page < 2 && games == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                list.isEmpty() -> Text(if (page == 2) "No history yet" else "No games", Modifier.padding(16.dp))
+                else -> LazyColumn { items(list) { m -> MatchCard(m, minimum) { if (page == 0) team = it } } }
+            }
         }
     }
-    if (sheet) ModalBottomSheet(onDismissRequest = { sheet = false }) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Choices("حداقل احتمال", listOf(55, 60, 65, 70, 75, 80, 90).map { it to fa("$it%") }, minimum) {
-                minimum = it; prefs.edit().putInt("minimum", it).apply() }
-            Choices("بازهٔ ترکیبی", listOf(1 to "امروز", 2 to "تا فردا", 3 to "۳ روز", 7 to "یک هفته"), days) { days = it }
-            Choices("ترتیب بازی‌ها", listOf(false to "زمان", true to "بیشترین احتمال"), byChance) { byChance = it }
-            Choices("پوسته", listOf(0 to "خودکار", 1 to "روشن", 2 to "تیره"), mode, onMode)
-            Choices("اندازهٔ متن", listOf(0.9f to "کوچک", 1f to "عادی", 1.15f to "بزرگ", 1.3f to "خیلی بزرگ"), font, onFont)
-            val list = if (pager.currentPage == 1) mix else shown
-            OutlinedButton(onClick = { export = report(list); saveFile.launch("predictions.txt") },
-                enabled = list.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) { Text("خروجی متنی") }
+    }
+}
+
+@Composable
+fun Performance(list: List<Match>) {
+    val ranges = listOf(0..64, 65..69, 70..74, 75..79, 80..84, 85..89, 90..100)
+    val rows = ranges.map { r -> (if (r.first == 0) "Under 65%" else "${r.first}-${r.last}%") to list.filter { best(it) in r } } +
+        ("Total" to list)
+    @Composable
+    fun line(cells: List<String>, weight: FontWeight) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+            cells.forEachIndexed { i, text ->
+                Text(text, Modifier.weight(if (i == 0) 1.6f else 1f), fontWeight = weight,
+                    textAlign = if (i == 0) TextAlign.Start else TextAlign.End)
+            }
+        }
+        HorizontalDivider()
+    }
+    Column(Modifier.padding(16.dp)) {
+        line(listOf("Chance", "Games", "Correct", "Rate"), FontWeight.Bold)
+        rows.forEach { (label, group) ->
+            val hit = group.count { pickOf(it) == it.result }
+            line(listOf(label, "${group.size}", "$hit",
+                if (group.isEmpty()) "—" else "${100 * hit / group.size}%"), FontWeight.Normal)
         }
     }
 }
 
 @Composable
-private fun Matches(list: List<Match>, now: Instant, minimum: Int, empty: String, pick: (String) -> Unit) {
-    if (list.isEmpty()) Box(Modifier.fillMaxSize().padding(32.dp), Alignment.Center) { Text(empty, textAlign = TextAlign.Center) }
-    else LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        items(list) { MatchCard(it, now, minimum, pick) }
-    }
-}
-
-@Composable
-private fun MatchCard(m: Match, now: Instant, minimum: Int, pick: (String) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val muted = colors.onSurfaceVariant
+fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
+    val green = Color(0xFF4CD964)
     val favourite = if (m.percent == null) "" else pickOf(m)
-    val accent = if (favourite.isNotEmpty() && best(m) >= minimum)
-        (if (colors.background.red < 0.5f) Color(0xFF6FCF97) else Color(0xFF1F7A4D)) else colors.primary
-    Surface(shape = RoundedCornerShape(20.dp), color = colors.surface) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(sportName(m.sport).let { n -> sports.firstOrNull { inSport(m, it.first) && it.first != "all" }?.second ?: n } +
-                "  |  " + leagueInfo(m), style = MaterialTheme.typography.labelMedium, color = muted,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-            listOf(Triple("home", m.home, m.percent), Triple("draw", "مساوی", m.draw),
-                Triple("away", m.away, awayPercent(m))).forEach { (side, name, p) ->
-                if (side == "draw" && p == null) return@forEach
-                val chosen = side == favourite
-                Column(Modifier.clickable(enabled = side != "draw") { pick(name) }) {
-                    Row {
-                        Text(name, Modifier.weight(1f), style = if (side == "draw") MaterialTheme.typography.bodySmall
-                            else MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            color = if (chosen) accent else colors.onSurface)
-                        Text(p?.let { fa("$it%") } ?: "—", style = MaterialTheme.typography.titleMedium,
-                            color = if (chosen) accent else muted)
-                    }
-                    Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(colors.surfaceVariant)) {
-                        Box(Modifier.fillMaxWidth((p ?: 0) / 100f).fillMaxHeight()
-                            .background(if (chosen) accent else muted.copy(alpha = 0.5f)))
+    val likely = favourite.isNotEmpty() && best(m) >= minimum
+    val accent = if (likely) green else MaterialTheme.colorScheme.primary
+    val small = MaterialTheme.typography.labelMedium
+    Card(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Row(Modifier.fillMaxWidth()) {
+                Text(sportName(m.sport) + " • " + leagueInfo(m),
+                    Modifier.weight(1f), style = small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(localTime(m.date), style = small)
+            }
+            val start = startsAt(m.date)
+            if (start != null && m.result.isEmpty()) {
+                val now by produceState(Instant.now()) { while (true) { delay(20_000); value = Instant.now() } }
+                if (start.isAfter(now)) Text("⏳ " + countdown(start, now), Modifier.padding(top = 4.dp),
+                    style = small, color = MaterialTheme.colorScheme.primary)
+            }
+            // Three fixed cells (home, draw, away) keep Persian and English apart.
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                listOf(Triple("home", m.home, m.percent), Triple("draw", "Draw", m.draw),
+                    Triple("away", m.away, awayPercent(m))).forEach { (side, name, p) ->
+                    if (side != "draw" || p != null) {
+                        val chosen = side == favourite
+                        Column(Modifier.weight(if (side == "draw") 0.5f else 1f)
+                            .clickable(enabled = side != "draw") { pick(name) },
+                            horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                color = if (chosen && likely) green else Color.Unspecified,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal)
+                            Text(p?.let { "$it%" } ?: "—", style = MaterialTheme.typography.titleMedium,
+                                color = if (chosen) accent else Color.Unspecified)
+                        }
                     }
                 }
             }
-            Text(localTime(m.date), style = MaterialTheme.typography.bodySmall, color = muted)
-            val start = m.start
-            val status = when {
-                m.result.isNotEmpty() -> (if (pickOf(m) == m.result) "✅ " else "❌ ") +
-                    (if (m.result == "draw") "نتیجه: مساوی" else "برنده: " + sideName(m, m.result))
-                start != null && start.isAfter(now) -> "⏳ " + countdown(start, now)
-                else -> null
+            m.percent?.let { p ->
+                LinearProgressIndicator(progress = { p / 100f },
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(3.dp),
+                    color = accent)
             }
-            status?.let { Surface(shape = CircleShape, color = colors.secondaryContainer) {
-                Text(it, Modifier.padding(horizontal = 12.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
-            } }
-        }
-    }
-}
-
-@Composable
-private fun Performance(list: List<Match>) {
-    val rows = listOf(0..64, 65..69, 70..74, 75..79, 80..84, 85..89, 90..100).map { r ->
-        (if (r.first == 0) "زیر ۶۵٪" else fa("${r.first} تا ${r.last}%")) to list.filter { best(it) in r }
-    } + ("مجموع" to list)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        (listOf(listOf("احتمال", "بازی", "درست", "دقت")) + rows.map { (label, g) ->
-            val hit = g.count { pickOf(it) == it.result }
-            listOf(label, fa("${g.size}"), fa("$hit"), if (g.isEmpty()) "—" else fa("${100 * hit / g.size}%"))
-        }).forEach { cells ->
-            Row(Modifier.padding(vertical = 10.dp)) {
-                cells.forEachIndexed { i, t -> Text(t, Modifier.weight(if (i == 0) 1.6f else 1f)) }
-            }
-            HorizontalDivider()
+            if (m.result.isNotEmpty()) Text(
+                (if (pickOf(m) == m.result) "✅ " else "❌ ") + "Result: " +
+                    (if (m.result == "draw") "Draw" else "Winner: " + sideName(m, m.result)), style = small)
         }
     }
 }
