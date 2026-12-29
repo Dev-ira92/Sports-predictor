@@ -67,7 +67,8 @@ def _event(game, item):
 
 
 HOSTS = {"handball": "v1.handball", "rugby": "v1.rugby",
-         "basketball": "v1.basketball", "volleyball": "v1.volleyball"}
+         "basketball": "v1.basketball", "volleyball": "v1.volleyball",
+         "hockey": "v1.hockey", "baseball": "v1.baseball"}
 FINISHED = ("FT", "AET", "AOT", "AP", "PEN")
 # These leagues already come from ESPN.
 ESPN_LEAGUES = ("nba", "wnba", "ncaa", "ncaab", "ncaaw", "ncaa women")
@@ -76,6 +77,8 @@ ESPN_LEAGUES = ("nba", "wnba", "ncaa", "ncaab", "ncaaw", "ncaa women")
 def _from_espn(game):
     name = str(game.get("league", {}).get("name", "")).lower()
     country = str(game.get("country", {}).get("name", "")).lower()
+    if name in ("nhl", "mlb") or name.startswith("mlb "):
+        return True
     return name in ESPN_LEAGUES or (name == "nbl" and country == "australia")
 
 
@@ -101,7 +104,7 @@ def games(sport, day, get=None):
     for g in data.get("response", []):
         try:
             status = g["status"]["short"]
-            if sport == "basketball" and _from_espn(g):
+            if sport in ("basketball", "hockey", "baseball") and _from_espn(g):
                 continue
             h, a = g["scores"]["home"], g["scores"]["away"]
             if isinstance(h, dict):  # basketball reports points per quarter plus a total
