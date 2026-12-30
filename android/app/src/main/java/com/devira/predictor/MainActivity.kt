@@ -53,7 +53,7 @@ private fun load(file: String): List<Match> {
         Match(o.getString("sport"), o.getString("date"), o.getString("home"), o.getString("away"),
             if (o.isNull("home_percent")) null else o.getInt("home_percent"),
             if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"), o.optString("league"), o.optBoolean("strong"))
-    }
+    }.filterNot { it.sport == "ncaaw" } // hide women's college games
 }
 
 private fun startsAt(s: String): Instant? = runCatching {
