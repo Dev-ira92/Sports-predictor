@@ -151,3 +151,38 @@ backtests and calibration checks before treating it as better.
 - نسخه Android به 1.4.0 (versionCode 14) ارتقا یافت.
 
 اعتبارسنجی این نسخه: `python -m py_compile scripts/*.py` و ۵۳ تست Python موفق. ساخت APK اندروید در این محیط اجرا نشده است؛ بنابراین برای تأیید نهایی کامپایل UI باید workflow اندروید اجرا شود.
+
+## Competition coverage and classification upgrade (v14)
+
+- The Android app no longer drops NCAA women's matches; men's and women's college basketball remain separate competition pools.
+- Competition filters are hierarchical and independent: sport, gender, competition group, country, and league.
+- Gender and competition group labels are inferred conservatively from source sport/league metadata. Unknown values remain visible under `Open / Unspecified` or `Other / Unclassified` rather than being silently removed.
+- Soccer metadata enrichment now attempts conservative country inference for competitions returned by ESPN's broad `soccer/all` feed, without making additional network requests. Ambiguous competition names are left with an unknown country instead of being assigned a potentially incorrect one.
+- The current `soccer/all` feed can return competitions beyond the explicit 25-entry country map. The actual live coverage still depends on what ESPN returns; no fixed 300-league coverage is claimed.
+- Validation: Python unit tests cover country inference and unknown-label handling. Android APK compilation must be run in GitHub Actions or an Android/Gradle environment before release.
+
+
+## Competition discovery and filters (V15)
+
+- Soccer competition metadata is discovered from ESPN's public league dropdown at runtime; the project no longer depends only on the small hand-maintained 25-league country table.
+- The workflow writes a reviewable snapshot to `docs/leagues.json` and enriches match rows with `league_id`, country, competition name, competition type, and gender metadata.
+- Existing ESPN `soccer/all` event ingestion is retained; discovery does not issue one scoreboard request per league. It adds one catalogue request per update run.
+- The Android filters are ordered as Sport → Country → Gender → Competition type → League, and classification uses explicit metadata when available with conservative fallback rules.
+- Unknown country or competition classifications remain unknown instead of being assigned a guessed country.
+- The catalogue is a list of ESPN-supported soccer competitions, not a guarantee that every competition has fixtures or historical data available at every date.
+
+
+### V16 — Multi-sport competition registry
+
+The competition registry now attempts ESPN's public league-dropdown endpoint for the six sports currently ingested from ESPN (soccer, basketball, tennis, ice hockey, baseball and American football). Successful responses are stored with their sport identifier and marked as verified. If a sport's catalogue endpoint is unavailable or empty, the workflow records that discovery status and retains only the explicitly configured active feed paths as unverified candidates; it does not pretend those fallback entries were discovered.
+
+The event pipeline now preserves ESPN season/league slugs for non-soccer sports as well as soccer. The metadata enrichment step adds stable league IDs and sport-aware competition labels to the stored match and history rows. This registry improves classification and future filtering, but it does not automatically ingest every league returned by ESPN: scoreboard ingestion remains limited to the explicit paths in `scripts/update.py` until each additional feed is validated for event coverage, historical results and model suitability.
+
+## Historical results archive and walk-forward validation (V17)
+
+- Completed feed results are appended to `docs/results.json`, deduplicated by provider event ID and kept independently from the upcoming-fixtures list.
+- Already-graded rows in `docs/history.json` are migrated into the archive with deterministic IDs. Their recorded outcome is preserved; scores are intentionally left absent when the source did not store them.
+- `docs/backtest.json` is rebuilt on every update using a chronological walk-forward evaluation. The model predicts before each result updates ratings and recent form.
+- To bootstrap a larger archive, run the GitHub Actions **update** workflow manually with `days=30` (or a smaller value first if the public feeds rate-limit). Regular scheduled runs continue the rolling archive with a short lookback.
+- ESPN's public scoreboard is undocumented and may change or truncate results. The ingestion path uses individual calendar dates rather than multi-day `dates` ranges, and the archive only stores completed events with a known outcome.
+- A history-derived row may not contain numeric scores. It is valid for result-only Elo evaluation, but it does not contribute to score-based form features. The report's sample size and per-sport coverage must be considered before comparing model quality.

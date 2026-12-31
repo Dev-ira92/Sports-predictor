@@ -1,0 +1,43 @@
+{
+  "method": "chronological_walk_forward",
+  "matches_in_input": 0,
+  "evaluated_matches": 0,
+  "warmup_skipped": 0,
+  "overall": {
+    "model": {
+      "matches": 0,
+      "accuracy": null,
+      "brier": null,
+      "log_loss": null,
+      "ece": null
+    },
+    "raw_model": {
+      "matches": 0,
+      "accuracy": null,
+      "brier": null,
+      "log_loss": null,
+      "ece": null
+    },
+    "calibrated_model": {
+      "matches": 0,
+      "accuracy": null,
+      "brier": null,
+      "log_loss": null,
+      "ece": null
+    },
+    "elo_baseline": {
+      "matches": 0,
+      "accuracy": null,
+      "brier": null,
+      "log_loss": null,
+      "ece": null
+    }
+  },
+  "by_sport": {},
+  "notes": [
+    "Predictions are generated before updating ratings or recent form.",
+    "The first min_team_games matches per team are warm-up, not scored.",
+    "Temperature calibration uses only earlier forecasts; the newest 25% of prior calibration records is a holdout.",
+    "Metrics are only meaningful with a sufficiently large, representative historical dataset."
+  ]
+}
