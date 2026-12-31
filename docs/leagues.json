@@ -1,6 +1,6 @@
 {
   "source": "ESPN public league dropdown where available; active-feed fallbacks otherwise",
-  "updated_at": "2026-12-31T17:59:15.976054+00:00",
+  "updated_at": "2026-12-31T21:28:01.094014+00:00",
   "discovery": {
     "soccer": {
       "succeeded": true,
