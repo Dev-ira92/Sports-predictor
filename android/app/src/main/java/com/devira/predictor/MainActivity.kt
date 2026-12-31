@@ -43,7 +43,8 @@ import java.time.format.DateTimeFormatter
 private const val BASE = "https://raw.githubusercontent.com/Dev-ira92/Sports-predictor/main/docs/"
 
 data class Match(val sport: String, val date: String, val home: String, val away: String,
-                 val percent: Int?, val draw: Int?, val result: String, val league: String, val strong: Boolean)
+                 val percent: Int?, val draw: Int?, val result: String, val league: String, val strong: Boolean,
+                 val country: String = "", val competition: String = "")
 
 private fun load(file: String): List<Match> {
     val c = URL(BASE + file).openConnection().apply { connectTimeout = 15000; readTimeout = 15000 }
@@ -52,7 +53,8 @@ private fun load(file: String): List<Match> {
         val o = a.getJSONObject(i)
         Match(o.getString("sport"), o.getString("date"), o.getString("home"), o.getString("away"),
             if (o.isNull("home_percent")) null else o.getInt("home_percent"),
-            if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"), o.optString("league"), o.optBoolean("strong"))
+            if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"), o.optString("league"), o.optBoolean("strong"),
+            o.optString("country"), o.optString("competition"))
     }.filterNot { it.sport == "ncaaw" } // hide women's college games
 }
 
@@ -91,22 +93,35 @@ private fun sideName(m: Match, side: String) = when (side) { "home" -> m.home; "
 
 private fun isBasketball(s: String) = s.startsWith("nba") || s in listOf("basketball", "nbl", "wnba", "ncaa", "ncaaw")
 
-private fun leagueInfo(m: Match): String {
-    val gender = if (m.league.contains("Women", true)) "Women" else "Men"
+// "Country · League". Soccer countries come from scripts/leagues.py, with name-based fallbacks.
+private fun place(m: Match): String {
+    if (m.country.isNotBlank()) return "${m.country} · ${m.competition}"
+    val l = m.league
+    fun has(vararg words: String) = words.any { l.contains(it, true) }
     return when (m.sport) {
-        "nba" -> "USA/Canada, Men, NBA"
-        "wnba" -> "USA, Women, WNBA"
-        "nbl" -> "Australia, Men, NBL"
-        "ncaa" -> "USA, Men, College NCAA"
-        "ncaaw" -> "USA, Women, College NCAA"
-        "nhl" -> "USA/Canada, Men, NHL"
-        "nfl" -> "USA, Men, NFL"
-        "mlb" -> "USA/Canada, Men, MLB"
-        "atp" -> "Men, ATP, ${m.league}"
-        "wta" -> "Women, WTA, ${m.league}"
-        "volleyball-men" -> "Men, ${m.league}"
-        "volleyball-women" -> "Women, ${m.league}"
-        else -> m.league
+        "nba" -> "USA/Canada · NBA"
+        "wnba" -> "USA · WNBA"
+        "nbl" -> "Australia · NBL"
+        "ncaa" -> "USA · NCAA Men"
+        "nhl" -> "USA/Canada · NHL"
+        "nfl" -> "USA · NFL"
+        "mlb" -> "USA/Canada · MLB"
+        "atp", "wta" -> "International · ${m.sport.uppercase()} $l"
+        else -> when {
+            has("English") -> "England"
+            has("Italian") -> "Italy"
+            has("Laliga") -> "Spain"
+            has("Ligue") -> "France"
+            has("German") -> "Germany"
+            has("Portuguese") -> "Portugal"
+            has("Saudi") -> "Saudi Arabia"
+            has("Scottish") -> "Scotland"
+            has("South African") -> "South Africa"
+            has("Polish", "TAURON") -> "Poland"
+            has("Korean") -> "South Korea"
+            has("Friendly") -> "International"
+            else -> "Unknown country"
+        } + " · " + l.ifBlank { "Unknown league" }
     }
 }
 
@@ -123,11 +138,46 @@ private fun sportName(s: String) = when {
     else -> s
 }
 
-private fun report(list: List<Match>) = list.joinToString("\n\n") { m ->
-    val p = m.percent
-    val result = if (p == null) "Not enough data" else
-        "\u2068${m.home}\u2069: $p%" + (m.draw?.let { "\nDraw: $it%" } ?: "") + "\n\u2068${m.away}\u2069: ${100 - p - (m.draw ?: 0)}%"
-    "${sportName(m.sport)}  ${localTime(m.date)}\n${leagueInfo(m)}\n${m.home} - ${m.away}\n$result"
+private val dayFormat = DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.US)
+private val utcFormat = DateTimeFormatter.ofPattern("d MMM HH:mm 'UTC'", java.util.Locale.US).withZone(ZoneOffset.UTC)
+
+// Fair odds implied by the app's own percentage; not a bookmaker's price.
+private fun odds(m: Match) = if (best(m) == 0) "—" else String.format(java.util.Locale.US, "%.2f", 100.0 / best(m))
+
+private fun band(m: Match) = when (best(m)) {
+    in 90..100 -> "Odds up to 1.11"
+    in 80..89 -> "Odds 1.12 – 1.25"
+    in 70..79 -> "Odds 1.26 – 1.43"
+    else -> "Odds 1.44 and higher"
+}
+
+private fun writePdf(list: List<Match>, out: java.io.OutputStream) {
+    val pdf = android.graphics.pdf.PdfDocument()
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+    list.chunked(10).forEachIndexed { n, part ->
+        val page = pdf.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 842, n + 1).create())
+        var y = 40f
+        fun line(text: String, size: Float, bold: Boolean = false) {
+            paint.textSize = size
+            paint.isFakeBoldText = bold
+            val fits = paint.breakText(text, true, 523f, null)
+            page.canvas.drawText(text.take(fits), 36f, y, paint)
+            y += size + 4f
+        }
+        line("Sports Predictor — page ${n + 1}", 14f, true)
+        y += 6f
+        part.forEach { m ->
+            line("${m.home} - ${m.away}", 12f, true)
+            line("${sportName(m.sport)} · ${place(m)}", 9f)
+            line("${startsAt(m.date)?.let { utcFormat.format(it) } ?: m.date}  |  Iran ${localTime(m.date)}", 9f)
+            line(if (m.percent == null) "Not enough data" else
+                "Pick: ${sideName(m, pickOf(m))}  ${best(m)}%  (fair odds ${odds(m)})", 10f)
+            y += 14f
+        }
+        pdf.finishPage(page)
+    }
+    pdf.writeTo(out)
+    pdf.close()
 }
 
 private val sports = listOf("all" to "All sports", "soccer" to "Football", "nba" to "Basketball",
@@ -176,6 +226,35 @@ fun <T> Picker(title: String, options: List<Pair<T, String>>, value: T, onPick: 
         })
 }
 
+/** Multiple choice; an empty selection means everything. */
+@Composable
+private fun MultiPicker(title: String, options: List<Pair<String, String>>, chosen: Set<String>, onChange: (Set<String>) -> Unit) {
+    var show by remember { mutableStateOf(false) }
+    val label = when (chosen.size) {
+        0 -> "All ${title.lowercase()}"
+        1 -> options.firstOrNull { it.first == chosen.first() }?.second ?: chosen.first()
+        else -> "$title (${chosen.size})"
+    }
+    OutlinedButton(onClick = { show = true }) { Text("$label ▾", maxLines = 1) }
+    if (show) AlertDialog(
+        onDismissRequest = { show = false },
+        confirmButton = { TextButton(onClick = { show = false }) { Text("Done") } },
+        dismissButton = { TextButton(onClick = { onChange(emptySet()) }) { Text("Clear") } },
+        title = { Text(title) },
+        text = {
+            LazyColumn {
+                items(options) { (id, name) ->
+                    val on = id in chosen
+                    val toggle = { onChange(if (on) chosen - id else chosen + id) }
+                    Row(Modifier.fillMaxWidth().clickable(onClick = toggle), verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(on, { toggle() })
+                        Text(name)
+                    }
+                }
+            }
+        })
+}
+
 @Composable
 fun App() {
     var page by remember { mutableIntStateOf(0) }
@@ -183,8 +262,11 @@ fun App() {
     var games by remember { mutableStateOf<List<Match>?>(null) }
     var past by remember { mutableStateOf(emptyList<Match>()) }
     var failed by remember { mutableStateOf(false) }
-    var sport by remember { mutableStateOf("all") }
-    var mixSport by remember { mutableStateOf("all") }
+    // One selection per tab: Games, Mix, History.
+    var picked by remember { mutableStateOf(List(3) { emptySet<String>() }) }
+    var leagues by remember { mutableStateOf(List(3) { emptySet<String>() }) }
+    var byOdds by remember { mutableStateOf(false) }
+    var outcome by remember { mutableIntStateOf(0) }
         var days by remember { mutableIntStateOf(7) }
     var strongest by remember { mutableStateOf(false) }
     var view by remember { mutableIntStateOf(0) }
@@ -205,22 +287,36 @@ fun App() {
     }
 
     val context = LocalContext.current
-    var export by remember { mutableStateOf("") }
-    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        if (uri != null) context.contentResolver.openOutputStream(uri)?.use { it.write(export.toByteArray()) }
+    var export by remember { mutableStateOf(emptyList<Match>()) }
+    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+        if (uri != null) context.contentResolver.openOutputStream(uri)?.use { writePdf(export, it) }
     }
 
     val open = games.orEmpty().filter { isOpen(it) }
+    val source = when (page) { 0, 1 -> open; else -> past.asReversed() }
+    val chosenSports = picked[page]
+    val chosenLeagues = leagues[page]
+    val inSports = source.filter { m -> chosenSports.isEmpty() || chosenSports.any { inSport(m, it) } }
+    val leagueOptions = inSports.map { place(it) }.distinct().sorted().map { it to it }
+    val filtered = inSports.filter { chosenLeagues.isEmpty() || place(it) in chosenLeagues }
     val list = when (page) {
-        0 -> open.filter { m -> inSport(m, sport) && (team == null || m.home == team || m.away == team) &&
+        0 -> filtered.filter { m -> (team == null || m.home == team || m.away == team) &&
                 (m.home.contains(query.trim(), true) || m.away.contains(query.trim(), true)) }
+            .sortedBy { startsAt(it.date) }
             .let { l -> if (strongest) l.sortedByDescending { best(it) } else l }
         1 -> {
             val last = LocalDate.now(tehran).plusDays(days - 1L)
-            open.filter { m -> inSport(m, mixSport) && best(m) >= minimum && day(m.date)?.let { it <= last } == true }
-                .sortedByDescending { best(it) }
+            filtered.filter { m -> best(m) >= minimum && day(m.date)?.let { it <= last } == true }
+                .let { l -> if (byOdds) l.sortedByDescending { best(it) } else l.sortedBy { startsAt(it.date) } }
         }
-        else -> past.filter { inSport(it, sport) }.asReversed()
+        else -> filtered.filter { outcome == 0 || view == 1 || (pickOf(it) == it.result) == (outcome == 1) }
+            .sortedByDescending { startsAt(it.date) }
+    }
+    // Section headers: by odds or day in Mix, by day in History.
+    val header: ((Match) -> String)? = when {
+        page == 1 && byOdds -> ::band
+        page > 0 -> { m -> day(m.date)?.format(dayFormat) ?: "Unknown date" }
+        else -> null
     }
 
     if (search) AlertDialog(
@@ -241,18 +337,24 @@ fun App() {
     }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (page == 1) {
-                    Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
-                    Picker("Sport", sports, mixSport) { mixSport = it }
-                    Picker("Date", listOf(1 to "Today", 2 to "Until tomorrow", 3 to "3 days", 7 to "1 week"), days) { days = it }
-                } else {
-                    Picker("Sport", sports, sport) { sport = it; team = null }
-                    if (page == 0) {
-                        Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
-                        Picker("Sort", listOf(false to "Time", true to "Highest chance"), strongest) { strongest = it }
-                        OutlinedButton(onClick = { search = true }) { Text(if (query.isBlank()) "🔍" else "🔍 ●") }
-                    }
+                MultiPicker("Sports", sports.drop(1), chosenSports) { new ->
+                    picked = picked.toMutableList().also { it[page] = new }
+                    leagues = leagues.toMutableList().also { it[page] = emptySet() }
+                    team = null
                 }
+                MultiPicker("Leagues", leagueOptions, chosenLeagues) { new ->
+                    leagues = leagues.toMutableList().also { it[page] = new }
+                }
+                if (page < 2) Picker("Min chance", listOf(55, 60, 65, 70, 75, 80, 90).map { it to "$it%+" }, minimum) { minimum = it; prefs.edit().putInt("minimum", it).apply() }
+                if (page == 0) {
+                    Picker("Sort", listOf(false to "Time", true to "Highest chance"), strongest) { strongest = it }
+                    OutlinedButton(onClick = { search = true }) { Text(if (query.isBlank()) "🔍" else "🔍 ●") }
+                }
+                if (page == 1) {
+                    Picker("Date", listOf(1 to "Today", 2 to "Until tomorrow", 3 to "3 days", 7 to "1 week"), days) { days = it }
+                    Picker("Group by", listOf(false to "By date", true to "By odds"), byOdds) { byOdds = it }
+                }
+                if (page == 2 && view == 0) Picker("Show", listOf(0 to "All results", 1 to "Correct", 2 to "Wrong"), outcome) { outcome = it }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (page == 0) team?.let { TextButton(onClick = { team = null }) { Text("✕ $it") } }
@@ -267,8 +369,8 @@ fun App() {
                             font = sizes[(sizes.indexOf(font) + 1) % sizes.size]
                             prefs.edit().putFloat("font", font).apply()
                         })
-                        if (page < 2) DropdownMenuItem(text = { Text("Export TXT") }, enabled = list.isNotEmpty(),
-                            onClick = { menu = false; export = report(list); saveFile.launch("predictions.txt") })
+                        DropdownMenuItem(text = { Text("Export PDF") }, enabled = list.isNotEmpty(),
+                            onClick = { menu = false; export = list; saveFile.launch("predictions.pdf") })
                     }
                 }
             }
@@ -285,7 +387,18 @@ fun App() {
                 page < 2 && failed -> Text("Could not load data", Modifier.padding(16.dp))
                 page < 2 && games == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
                 list.isEmpty() -> Text(if (page == 2) "No history yet" else "No games", Modifier.padding(16.dp))
-                else -> LazyColumn { items(list) { m -> MatchCard(m, minimum) { if (page == 0) team = it } } }
+                else -> LazyColumn {
+                    var last = ""
+                    list.forEach { m ->
+                        val title = header?.invoke(m)
+                        if (title != null && title != last) {
+                            last = title
+                            item { Text(title, Modifier.padding(16.dp, 10.dp, 16.dp, 4.dp),
+                                style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+                        }
+                        item { MatchCard(m, minimum, page == 1) { if (page == 0) team = it } }
+                    }
+                }
             }
         }
     }
@@ -318,7 +431,7 @@ fun Performance(list: List<Match>) {
 }
 
 @Composable
-fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
+fun MatchCard(m: Match, minimum: Int, showOdds: Boolean, pick: (String) -> Unit) {
     val green = Color(0xFF4CD964)
     val favourite = if (m.percent == null) "" else pickOf(m)
     val likely = favourite.isNotEmpty() && best(m) >= minimum
@@ -326,17 +439,19 @@ fun MatchCard(m: Match, minimum: Int, pick: (String) -> Unit) {
     val small = MaterialTheme.typography.labelMedium
     Card(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp)) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Row(Modifier.fillMaxWidth()) {
-                Text(sportName(m.sport) + " • " + leagueInfo(m),
-                    Modifier.weight(1f), style = small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(localTime(m.date), style = small)
-            }
             val start = startsAt(m.date)
-            if (start != null && m.result.isEmpty()) {
+            Row(Modifier.fillMaxWidth()) {
+                Text(sportName(m.sport) + " • " + place(m), Modifier.weight(1f).padding(end = 8.dp),
+                    style = small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(start?.let { utcFormat.format(it) } ?: m.date, style = small)
+            }
+            if (start != null) {
                 val now by produceState(Instant.now()) { while (true) { delay(20_000); value = Instant.now() } }
-                if (start.isAfter(now)) Text("⏳ " + countdown(start, now), Modifier.padding(top = 4.dp),
+                val left = if (m.result.isEmpty() && start.isAfter(now)) " • " + countdown(start, now) else ""
+                Text("⏳ Iran " + localTime(m.date) + left, Modifier.padding(top = 4.dp),
                     style = small, color = MaterialTheme.colorScheme.primary)
             }
+            if (showOdds) Text("Fair odds " + odds(m), style = small)
             // Three fixed cells (home, draw, away) keep Persian and English apart.
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 listOf(Triple("home", m.home, m.percent), Triple("draw", "Draw", m.draw),
