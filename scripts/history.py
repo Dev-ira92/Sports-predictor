@@ -2,6 +2,7 @@
 import json, urllib.request
 from datetime import datetime, timedelta, timezone
 import apisports
+from results_archive import history_matches, update_file as update_results_archive
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
@@ -73,7 +74,7 @@ def main():
         t = starts(m["date"])
         if t and t > now and m.get("home_percent") is not None:
             key = "|".join([m["sport"], m["date"], m["home"], m["away"]])
-            pending[key] = {k: m.get(k) for k in ("sport", "league", "date", "home", "away", "home_percent", "draw_percent", "strong")}
+            pending[key] = {k: m.get(k) for k in ("id", "sport", "league", "league_id", "country", "competition", "competition_type", "gender", "date", "home", "away", "home_percent", "draw_percent", "strong")}
     cache = {}
     for key, m in list(pending.items()):
         t = starts(m["date"])
@@ -94,8 +95,10 @@ def main():
             if t < now - timedelta(days=10):
                 del pending[key]
     json.dump(pending, open("docs/pending.json", "w", encoding="utf-8"), ensure_ascii=False)
-    json.dump(history[-3000:], open("docs/history.json", "w", encoding="utf-8"), ensure_ascii=False)
-    print(len(pending), "pending,", len(history), "in history")
+    history = history[-3000:]
+    json.dump(history, open("docs/history.json", "w", encoding="utf-8"), ensure_ascii=False)
+    archive_total, archive_added = update_results_archive("docs/results.json", history_matches(history))
+    print(len(pending), "pending,", len(history), "in history,", archive_total, "archived results (", archive_added, "new)")
 
 if __name__ == "__main__":
     main()

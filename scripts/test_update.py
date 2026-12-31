@@ -1,9 +1,14 @@
 import unittest
 from unittest.mock import patch
 from datetime import date
-from update import record_score, _score, _competition_result, espn
+from update import record_score, _score, _competition_result, espn, league_id
 
 class UpdatePipelineTests(unittest.TestCase):
+    def test_soccer_league_id_is_preserved_from_espn_season_slug(self):
+        self.assertEqual(league_id("soccer/all", {"season": {"slug": "2026-27-eng.1"}}), "eng.1")
+        self.assertEqual(league_id("basketball/nba", {"season": {"slug": "2026-nba"}}), "nba")
+        self.assertEqual(league_id("hockey/nhl", {}), "nhl")
+
     def test_three_way_prediction_updates_metrics_and_calibration(self):
         stats = {}
         q = {"pick": "h", "top": 60, "probs": [0.6, 0.2, 0.2]}

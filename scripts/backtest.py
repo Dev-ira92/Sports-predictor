@@ -110,22 +110,29 @@ def evaluate(events, min_team_games=5):
             date = str(item["date"])
             sport = str(item["sport"]).lower()
             home, away = key(item["home"]), key(item["away"])
-            hs, aws = float(item["home_score"]), float(item["away_score"])
-            if not sport or not home or not away or home == away or hs < 0 or aws < 0:
+            hs = float(item["home_score"]) if item.get("home_score") not in (None, "") else None
+            aws = float(item["away_score"]) if item.get("away_score") not in (None, "") else None
+            result = str(item.get("result", "")).strip().lower()
+            result_map = {"home": 1.0, "h": 1.0, "away": 0.0, "a": 0.0,
+                          "draw": 0.5, "d": 0.5}
+            outcome = result_map.get(result)
+            if outcome is None and hs is not None and aws is not None:
+                outcome = 1.0 if hs > aws else 0.5 if hs == aws else 0.0
+            if (not sport or not home or not away or home == away or
+                    (hs is not None and hs < 0) or (aws is not None and aws < 0) or outcome is None):
                 continue
-            # Non-soccer models are binary; a tied final score cannot be
-            # silently assigned to the away side. Exclude it from this run.
-            if sport != "soccer" and hs == aws:
+            # A non-soccer draw is not a valid binary outcome for these models.
+            if sport != "soccer" and outcome == 0.5:
                 continue
-            cleaned.append((date, sport, home, away, hs, aws, item))
+            cleaned.append((date, sport, home, away, hs, aws, outcome, item))
         except (KeyError, TypeError, ValueError):
             continue
-    cleaned.sort(key=lambda row: (row[0], str(row[6].get("id", ""))))
+    cleaned.sort(key=lambda row: (row[0], str(row[7].get("id", ""))))
     ratings, form = {}, {}
     results = defaultdict(lambda: {"model": [], "calibrated": [], "elo": []})
     calibration_history = {}
     skipped = 0
-    for date, sport, home, away, hs, aws, original in cleaned:
+    for date, sport, home, away, hs, aws, outcome, original in cleaned:
         table = ratings.setdefault(sport, {})
         h_count = table.get(home, [1500, 0])[1]
         a_count = table.get(away, [1500, 0])[1]
@@ -135,9 +142,9 @@ def evaluate(events, min_team_games=5):
             current, calibration_meta = calibrate_probabilities(
                 current, calibration_history.get(sport, []))
             if sport == "soccer":
-                actual = 0 if hs > aws else (1 if hs == aws else 2)
+                actual = 0 if outcome == 1.0 else (1 if outcome == 0.5 else 2)
             else:
-                actual = 0 if hs > aws else 1
+                actual = 0 if outcome == 1.0 else 1
             results[sport]["model"].append((raw_current, actual))
             results[sport]["calibrated"].append((current, actual))
             results[sport]["elo"].append((baseline, actual))
@@ -147,10 +154,8 @@ def evaluate(events, min_team_games=5):
             skipped += 1
         # Crucial: update only AFTER both forecasts have been recorded.
         if sport == "soccer":
-            outcome = 1.0 if hs > aws else (0.5 if hs == aws else 0.0)
             update_soccer(table, home, away, outcome, K.get("soccer", 24), HOME["soccer"])
         else:
-            outcome = 1.0 if hs > aws else 0.0
             update(table, home, away, outcome, K.get(sport.split("-")[0], 24), HOME.get(sport.split("-")[0], 24 if sport.startswith("volleyball-") else 0))
         record_form(form, sport, home, away, outcome, str(original.get("id", f"{date}:{home}:{away}")), date, hs, aws)
     report = {}
@@ -163,7 +168,12 @@ def evaluate(events, min_team_games=5):
         all_model.extend(pair["model"])
         all_calibrated.extend(pair["calibrated"])
         all_elo.extend(pair["elo"])
-    return {"method": "chronological_walk_forward", "matches_in_input": len(cleaned),
+    return {"method": "chronological_walk_forward", "min_team_games": min_team_games,
+            "matches_in_input": len(cleaned),
+            "data_coverage": {
+                "matches_with_numeric_scores": sum(1 for row in cleaned if row[4] is not None and row[5] is not None),
+                "result_only_matches": sum(1 for row in cleaned if row[4] is None or row[5] is None),
+            },
             "evaluated_matches": len(all_model), "warmup_skipped": skipped,
             "overall": {"model": _metrics(all_model),
                         "raw_model": _metrics(all_model),
@@ -173,6 +183,7 @@ def evaluate(events, min_team_games=5):
             "notes": ["Predictions are generated before updating ratings or recent form.",
                       "The first min_team_games matches per team are warm-up, not scored.",
                       "Temperature calibration uses only earlier forecasts; the newest 25% of prior calibration records is a holdout.",
+                      "Result-only rows update win/loss form but cannot train score-based features; numeric scores are used only when present.",
                       "Metrics are only meaningful with a sufficiently large, representative historical dataset."]}
 
 

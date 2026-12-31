@@ -5,6 +5,7 @@ import odds
 from datetime import date, timedelta
 from common import key, prob, update
 from calibration import calibrate_probabilities, add_calibration_result
+from results_archive import update_file as update_results_archive
 from model import (soccer_probabilities, update_soccer, score_probabilities,
                    record_form, form_adjustment, form_summary, score_form_summary,
                    blended_soccer_probabilities, blended_basketball_probabilities, blended_tennis_probabilities, blended_volleyball_probabilities, blended_nhl_probabilities, blended_mlb_probabilities, blended_nfl_probabilities, BASKETBALL_PRIORS)
@@ -34,10 +35,18 @@ NAMES = {"basketball/nba": "NBA", "basketball/wnba": "WNBA", "basketball/nbl": "
          "basketball/mens-college-basketball": "NCAA مردان", "basketball/womens-college-basketball": "NCAA زنان",
          "baseball/mlb": "MLB", "football/nfl": "NFL"}
 
+def league_id(path, ev):
+    """Return ESPN's competition slug, falling back to the explicit feed path."""
+    slug = str(ev.get("season", {}).get("slug", "") or "").lower()
+    slug = re.sub(r"^\d{4}(?:-\d{2})?-", "", slug)
+    if slug and slug != "all":
+        return slug
+    return path.rsplit("/", 1)[-1] if "/" in path else ""
+
 def league(path, ev):
     if path.startswith("soccer"):
-        slug = ev.get("season", {}).get("slug", "")
-        return re.sub(r"^\d{4}(-\d{2})?-", "", slug).replace("-", " ").title()
+        slug = league_id(path, ev)
+        return slug.replace(".", " ").replace("-", " ").title()
     return NAMES.get(path) or ev.get("name", "")
 
 def get(url, retries=3):
@@ -123,7 +132,7 @@ def espn(sport, path, day):
             for item in competitors:
                 team = item.get("team") or item.get("athlete") or {}
                 team_ids.append(f"#{team['id']}" if team.get("id") else key(team.get("displayName", "")))
-            yield dict(league=league(path, ev), id=f"{sport}-{competition.get('id', ev.get('id', 'unknown'))}",
+            yield dict(league=league(path, ev), league_id=league_id(path, ev), id=f"{sport}-{competition.get('id', ev.get('id', 'unknown'))}",
                        sport=sport, date=competition.get("date", ev.get("date", "")),
                        home=names[0], away=names[1], won=won, finished=finished,
                        home_score=home_score, away_score=away_score,
@@ -208,6 +217,7 @@ def main(back):
     form = state.setdefault("form", {})
     calibration = state.setdefault("calibration", {})
     done, upcoming, today = set(state["done"]), {}, date.today()
+    archived_matches = []
     pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
     for offset in range(-back, 8):
         day = today + timedelta(days=offset)
@@ -224,6 +234,7 @@ def main(back):
                     known = {pair(x) for x in found if x["sport"].startswith("volleyball-")}
                     extra = [x for x in extra if pair(x) not in known]
                 found += extra
+        archived_matches.extend(m for m in found if m.get("finished") and m.get("won") is not None)
         for m in sorted(found, key=lambda x: x["date"]):
             table = state["ratings"].setdefault(m["sport"], {})
             h, a = m.get("ids") or (key(m["home"]), key(m["away"]))
@@ -253,6 +264,8 @@ def main(back):
         time.sleep(1)
     if fails > calls * 0.3:  # sources are down: keep the previous files
         sys.exit(f"{fails}/{calls} requests failed, nothing saved")
+    archive_count, archive_added = update_results_archive("docs/results.json", archived_matches)
+    print("results archive:", archive_count, "total,", archive_added, "new")
     out = []
     events = odds.fetch({m["sport"] for m in upcoming.values()}) + apisports.fetch() + footballdata.fetch()
     for m in upcoming.values():
@@ -352,7 +365,7 @@ def main(back):
             pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs, "strong": strong}
         if probs is None and m.get("api") and m["sport"] != "volleyball":
             continue  # listed once both teams have enough results
-        out.append({k: m[k] for k in ("sport", "league", "date", "home", "away")} | {
+        out.append({k: m.get(k, "") for k in ("id", "sport", "league", "league_id", "date", "home", "away")} | {
             "market_used": market_probs is not None,
             "strong": probs is not None and pred[m["id"]]["strong"],
             "home_percent": p, "draw_percent": draw, "away_percent": away_percent,
