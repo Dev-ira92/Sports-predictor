@@ -44,7 +44,8 @@ private const val BASE = "https://raw.githubusercontent.com/Dev-ira92/Sports-pre
 
 data class Match(val sport: String, val date: String, val home: String, val away: String,
                  val percent: Int?, val draw: Int?, val result: String, val league: String, val strong: Boolean,
-                 val country: String = "", val competition: String = "")
+                 val country: String = "", val competition: String = "",
+                 val competitionType: String = "", val gender: String = "")
 
 private fun load(file: String): List<Match> {
     val c = URL(BASE + file).openConnection().apply { connectTimeout = 15000; readTimeout = 15000 }
@@ -54,8 +55,9 @@ private fun load(file: String): List<Match> {
         Match(o.getString("sport"), o.getString("date"), o.getString("home"), o.getString("away"),
             if (o.isNull("home_percent")) null else o.getInt("home_percent"),
             if (o.isNull("draw_percent")) null else o.getInt("draw_percent"), o.optString("result"), o.optString("league"), o.optBoolean("strong"),
-            o.optString("country"), o.optString("competition"))
-    }.filterNot { it.sport == "ncaaw" } // hide women's college games
+            o.optString("country"), o.optString("competition"),
+            o.optString("competition_type"), o.optString("gender"))
+    }
 }
 
 private fun startsAt(s: String): Instant? = runCatching {
@@ -93,35 +95,58 @@ private fun sideName(m: Match, side: String) = when (side) { "home" -> m.home; "
 
 private fun isBasketball(s: String) = s.startsWith("nba") || s in listOf("basketball", "nbl", "wnba", "ncaa", "ncaaw")
 
-// "Country · League". Soccer countries come from scripts/leagues.py, with name-based fallbacks.
-private fun place(m: Match): String {
-    if (m.country.isNotBlank()) return "${m.country} · ${m.competition}"
-    val l = m.league
-    fun has(vararg words: String) = words.any { l.contains(it, true) }
-    return when (m.sport) {
-        "nba" -> "USA/Canada · NBA"
-        "wnba" -> "USA · WNBA"
-        "nbl" -> "Australia · NBL"
-        "ncaa" -> "USA · NCAA Men"
-        "nhl" -> "USA/Canada · NHL"
-        "nfl" -> "USA · NFL"
-        "mlb" -> "USA/Canada · MLB"
-        "atp", "wta" -> "International · ${m.sport.uppercase()} $l"
-        else -> when {
-            has("English") -> "England"
-            has("Italian") -> "Italy"
-            has("Laliga") -> "Spain"
-            has("Ligue") -> "France"
-            has("German") -> "Germany"
-            has("Portuguese") -> "Portugal"
-            has("Saudi") -> "Saudi Arabia"
-            has("Scottish") -> "Scotland"
-            has("South African") -> "South Africa"
-            has("Polish", "TAURON") -> "Poland"
-            has("Korean") -> "South Korea"
-            has("Friendly") -> "International"
-            else -> "Unknown country"
-        } + " · " + l.ifBlank { "Unknown league" }
+// Country, gender and competition grouping are independent filters.
+private fun countryOf(m: Match): String {
+    if (m.country.isNotBlank()) return m.country
+    val l = (m.competition + " " + m.league).lowercase()
+    val known = listOf(
+        "England" to listOf("english", "efl", "fa cup"),
+        "Spain" to listOf("laliga", "la liga", "copa del rey"),
+        "Italy" to listOf("italian", "coppa italia"),
+        "Germany" to listOf("german", "dfb pokal"),
+        "France" to listOf("french", "ligue 1", "ligue 2", "coupe de france"),
+        "Netherlands" to listOf("eredivisie", "dutch"), "Portugal" to listOf("portuguese", "primeira liga"),
+        "Turkey" to listOf("turkish", "super lig"), "Scotland" to listOf("scottish"),
+        "Saudi Arabia" to listOf("saudi"), "South Korea" to listOf("korean"),
+        "Japan" to listOf("j1 league", "japan"), "Australia" to listOf("a-league", "australia", "nbl"),
+        "USA" to listOf("mls", "nfl", "nba", "wnba", "ncaa", "mlb"),
+        "Canada" to listOf("canadian", "cfl"), "Brazil" to listOf("brazil", "brasileiro"),
+        "Argentina" to listOf("argentina", "liga profesional"), "Belgium" to listOf("belgian"),
+        "Greece" to listOf("greek", "super league greece"), "Russia" to listOf("russian"),
+        "South Africa" to listOf("south african"), "India" to listOf("indian super league")
+    )
+    return known.firstOrNull { (_, keys) -> keys.any { l.contains(it) } }?.first ?:
+        if (m.sport in listOf("atp", "wta")) "International" else "Unknown country"
+}
+
+private fun place(m: Match): String = "${countryOf(m)} · ${m.competition.ifBlank { m.league.ifBlank { "Unknown league" } }}"
+
+private fun genderOf(m: Match): String {
+    val s = m.sport.lowercase()
+    val l = (m.league + " " + m.competition).lowercase()
+    return when {
+        m.gender.equals("Women", true) || s in listOf("ncaaw", "wnba", "wta") ||
+            s.endsWith("-women") || listOf("women", "woman", "female", "ladies").any { l.contains(it) } -> "Women"
+        m.gender.equals("Men", true) || s in listOf("ncaa", "nba", "nbl", "nfl", "nhl", "mlb", "atp") ||
+            s.endsWith("-men") || listOf("men's", "mens", "men ").any { l.contains(it) } -> "Men"
+        else -> "Open / Unspecified"
+    }
+}
+
+private fun competitionGroup(m: Match): String {
+    val s = m.sport.lowercase()
+    val l = (m.league + " " + m.competition).lowercase()
+    val declared = m.competitionType.trim()
+    if (declared.isNotBlank() && declared != "Other / Unclassified") return declared
+    return when {
+        s in listOf("ncaa", "ncaaw") || l.contains("college") || l.contains("ncaa") -> "College"
+        listOf("u17", "u18", "u19", "u20", "u21", "u23", "youth", "junior", "under-").any { l.contains(it) } -> "Youth"
+        s in listOf("atp", "wta") -> "Individual tour"
+        listOf("fifa", "world cup", "worldq", "nations league", "olympic", "qualifier", "qualifying", "copa america", "international friendly").any { l.contains(it) } -> "National / International"
+        listOf("champions league", "europa league", "conference league").any { l.contains(it) } -> "Continental club"
+        listOf("cup", "pokal", "copa", "coupe").any { l.contains(it) } -> "Domestic cup"
+        listOf("premier", "serie", "bundesliga", "liga", "league", "championship", "nba", "nhl", "mlb", "nfl").any { l.contains(it) } -> "Domestic league"
+        else -> "Other / Unclassified"
     }
 }
 
@@ -265,6 +290,9 @@ fun App() {
     // One selection per tab: Games, Mix, History.
     var picked by remember { mutableStateOf(List(3) { emptySet<String>() }) }
     var leagues by remember { mutableStateOf(List(3) { emptySet<String>() }) }
+    var countries by remember { mutableStateOf(List(3) { emptySet<String>() }) }
+    var genders by remember { mutableStateOf(List(3) { emptySet<String>() }) }
+    var competitionGroups by remember { mutableStateOf(List(3) { emptySet<String>() }) }
     var byOdds by remember { mutableStateOf(false) }
     var outcome by remember { mutableIntStateOf(0) }
         var days by remember { mutableIntStateOf(7) }
@@ -297,8 +325,17 @@ fun App() {
     val chosenSports = picked[page]
     val chosenLeagues = leagues[page]
     val inSports = source.filter { m -> chosenSports.isEmpty() || chosenSports.any { inSport(m, it) } }
-    val leagueOptions = inSports.map { place(it) }.distinct().sorted().map { it to it }
-    val filtered = inSports.filter { chosenLeagues.isEmpty() || place(it) in chosenLeagues }
+    val chosenCountries = countries[page]
+    val chosenGenders = genders[page]
+    val chosenGroups = competitionGroups[page]
+    val countryOptions = inSports.map { countryOf(it) }.distinct().sorted().map { it to it }
+    val inCountries = inSports.filter { chosenCountries.isEmpty() || countryOf(it) in chosenCountries }
+    val genderOptions = inCountries.map { genderOf(it) }.distinct().sorted().map { it to it }
+    val inGenders = inCountries.filter { chosenGenders.isEmpty() || genderOf(it) in chosenGenders }
+    val groupOptions = inGenders.map { competitionGroup(it) }.distinct().sorted().map { it to it }
+    val inGroups = inGenders.filter { chosenGroups.isEmpty() || competitionGroup(it) in chosenGroups }
+    val leagueOptions = inGroups.map { place(it) }.distinct().sorted().map { it to it }
+    val filtered = inGroups.filter { chosenLeagues.isEmpty() || place(it) in chosenLeagues }
     val list = when (page) {
         0 -> filtered.filter { m -> (team == null || m.home == team || m.away == team) &&
                 (m.home.contains(query.trim(), true) || m.away.contains(query.trim(), true)) }
@@ -339,8 +376,26 @@ fun App() {
             Row(Modifier.padding(horizontal = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MultiPicker("Sports", sports.drop(1), chosenSports) { new ->
                     picked = picked.toMutableList().also { it[page] = new }
+                    countries = countries.toMutableList().also { it[page] = emptySet() }
+                    genders = genders.toMutableList().also { it[page] = emptySet() }
+                    competitionGroups = competitionGroups.toMutableList().also { it[page] = emptySet() }
                     leagues = leagues.toMutableList().also { it[page] = emptySet() }
                     team = null
+                }
+                MultiPicker("Country", countryOptions, chosenCountries) { new ->
+                    countries = countries.toMutableList().also { it[page] = new }
+                    genders = genders.toMutableList().also { it[page] = emptySet() }
+                    competitionGroups = competitionGroups.toMutableList().also { it[page] = emptySet() }
+                    leagues = leagues.toMutableList().also { it[page] = emptySet() }
+                }
+                MultiPicker("Gender", genderOptions, chosenGenders) { new ->
+                    genders = genders.toMutableList().also { it[page] = new }
+                    competitionGroups = competitionGroups.toMutableList().also { it[page] = emptySet() }
+                    leagues = leagues.toMutableList().also { it[page] = emptySet() }
+                }
+                MultiPicker("Competition", groupOptions, chosenGroups) { new ->
+                    competitionGroups = competitionGroups.toMutableList().also { it[page] = new }
+                    leagues = leagues.toMutableList().also { it[page] = emptySet() }
                 }
                 MultiPicker("Leagues", leagueOptions, chosenLeagues) { new ->
                     leagues = leagues.toMutableList().also { it[page] = new }
