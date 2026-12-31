@@ -1,0 +1,230 @@
+{
+  "method": "chronological_walk_forward",
+  "min_team_games": 1,
+  "matches_in_input": 497,
+  "data_coverage": {
+    "matches_with_numeric_scores": 0,
+    "result_only_matches": 497
+  },
+  "evaluated_matches": 118,
+  "warmup_skipped": 379,
+  "overall": {
+    "model": {
+      "matches": 118,
+      "accuracy": 0.449153,
+      "brier": 0.587589,
+      "log_loss": 0.913592,
+      "ece": 0.058623
+    },
+    "raw_model": {
+      "matches": 118,
+      "accuracy": 0.449153,
+      "brier": 0.587589,
+      "log_loss": 0.913592,
+      "ece": 0.058623
+    },
+    "calibrated_model": {
+      "matches": 118,
+      "accuracy": 0.449153,
+      "brier": 0.587589,
+      "log_loss": 0.913592,
+      "ece": 0.058623
+    },
+    "elo_baseline": {
+      "matches": 118,
+      "accuracy": 0.449153,
+      "brier": 0.586807,
+      "log_loss": 0.912784,
+      "ece": 0.059095
+    }
+  },
+  "by_sport": {
+    "nba": {
+      "model": {
+        "matches": 23,
+        "accuracy": 0.73913,
+        "brier": 0.395499,
+        "log_loss": 0.585664,
+        "ece": 0.112837
+      },
+      "raw_model": {
+        "matches": 23,
+        "accuracy": 0.73913,
+        "brier": 0.395499,
+        "log_loss": 0.585664,
+        "ece": 0.112837
+      },
+      "calibrated_model": {
+        "matches": 23,
+        "accuracy": 0.73913,
+        "brier": 0.395499,
+        "log_loss": 0.585664,
+        "ece": 0.112837
+      },
+      "elo_baseline": {
+        "matches": 23,
+        "accuracy": 0.73913,
+        "brier": 0.391489,
+        "log_loss": 0.581517,
+        "ece": 0.114092
+      }
+    },
+    "nbl": {
+      "model": {
+        "matches": 2,
+        "accuracy": 0.0,
+        "brier": 0.809873,
+        "log_loss": 1.011575,
+        "ece": 0.636335
+      },
+      "raw_model": {
+        "matches": 2,
+        "accuracy": 0.0,
+        "brier": 0.809873,
+        "log_loss": 1.011575,
+        "ece": 0.636335
+      },
+      "calibrated_model": {
+        "matches": 2,
+        "accuracy": 0.0,
+        "brier": 0.809873,
+        "log_loss": 1.011575,
+        "ece": 0.636335
+      },
+      "elo_baseline": {
+        "matches": 2,
+        "accuracy": 0.0,
+        "brier": 0.809873,
+        "log_loss": 1.011575,
+        "ece": 0.636335
+      }
+    },
+    "ncaa": {
+      "model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "raw_model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "calibrated_model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "elo_baseline": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      }
+    },
+    "ncaaw": {
+      "model": {
+        "matches": 3,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "raw_model": {
+        "matches": 3,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "calibrated_model": {
+        "matches": 3,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      },
+      "elo_baseline": {
+        "matches": 3,
+        "accuracy": 0.0,
+        "brier": 0.733171,
+        "log_loss": 0.930043,
+        "ece": 0.605463
+      }
+    },
+    "nhl": {
+      "model": {
+        "matches": 23,
+        "accuracy": 0.521739,
+        "brier": 0.500579,
+        "log_loss": 0.693759,
+        "ece": 0.02982
+      },
+      "raw_model": {
+        "matches": 23,
+        "accuracy": 0.521739,
+        "brier": 0.500579,
+        "log_loss": 0.693759,
+        "ece": 0.02982
+      },
+      "calibrated_model": {
+        "matches": 23,
+        "accuracy": 0.521739,
+        "brier": 0.500579,
+        "log_loss": 0.693759,
+        "ece": 0.02982
+      },
+      "elo_baseline": {
+        "matches": 23,
+        "accuracy": 0.521739,
+        "brier": 0.500579,
+        "log_loss": 0.693759,
+        "ece": 0.02982
+      }
+    },
+    "soccer": {
+      "model": {
+        "matches": 66,
+        "accuracy": 0.363636,
+        "brier": 0.669292,
+        "log_loss": 1.100513,
+        "ece": 0.073639
+      },
+      "raw_model": {
+        "matches": 66,
+        "accuracy": 0.363636,
+        "brier": 0.669292,
+        "log_loss": 1.100513,
+        "ece": 0.073639
+      },
+      "calibrated_model": {
+        "matches": 66,
+        "accuracy": 0.363636,
+        "brier": 0.669292,
+        "log_loss": 1.100513,
+        "ece": 0.073639
+      },
+      "elo_baseline": {
+        "matches": 66,
+        "accuracy": 0.363636,
+        "brier": 0.669292,
+        "log_loss": 1.100513,
+        "ece": 0.073639
+      }
+    }
+  },
+  "notes": [
+    "Predictions are generated before updating ratings or recent form.",
+    "The first min_team_games matches per team are warm-up, not scored.",
+    "Temperature calibration uses only earlier forecasts; the newest 25% of prior calibration records is a holdout.",
+    "Result-only rows update win/loss form but cannot train score-based features; numeric scores are used only when present.",
+    "Metrics are only meaningful with a sufficiently large, representative historical dataset."
+  ]
+}
