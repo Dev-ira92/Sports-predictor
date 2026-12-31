@@ -18,6 +18,8 @@ jobs:
         env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", ODDS_MAX_CALLS: "8"}
       - name: Record prediction history
         run: python scripts/history.py
+      - name: Add league countries
+        run: python scripts/leagues.py
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
