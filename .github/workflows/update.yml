@@ -3,7 +3,7 @@ on:
   schedule: [{cron: "17 3,15 * * *"}]
   workflow_dispatch:
     inputs:
-      days: {description: "days of history", default: "3"}
+      days: {description: "days of historical results to ingest (use 30 for initial archive backfill)", default: "3"}
 permissions: {contents: write}
 concurrency: update
 jobs:
@@ -16,10 +16,12 @@ jobs:
       - name: Update matches and ratings
         run: python scripts/update.py "${DAYS:-3}"
         env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", ODDS_MAX_CALLS: "8"}
+      - name: Discover ESPN competitions and enrich league metadata
+        run: python scripts/leagues.py
       - name: Record prediction history
         run: python scripts/history.py
-      - name: Add league countries
-        run: python scripts/leagues.py
+      - name: Build chronological backtest report
+        run: python scripts/backtest.py docs/results.json --min-team-games 1 --output docs/backtest.json
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
