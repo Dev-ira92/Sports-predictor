@@ -1,222 +1,402 @@
 {
   "method": "chronological_walk_forward",
   "min_team_games": 1,
-  "matches_in_input": 497,
+  "matches_in_input": 5164,
   "data_coverage": {
-    "matches_with_numeric_scores": 0,
-    "result_only_matches": 497
+    "matches_with_numeric_scores": 5039,
+    "result_only_matches": 125
   },
-  "evaluated_matches": 118,
-  "warmup_skipped": 379,
+  "evaluated_matches": 3273,
+  "warmup_skipped": 1891,
   "overall": {
     "model": {
-      "matches": 118,
-      "accuracy": 0.449153,
-      "brier": 0.587589,
-      "log_loss": 0.913592,
-      "ece": 0.058623
+      "matches": 3273,
+      "accuracy": 0.598533,
+      "brier": 0.492066,
+      "log_loss": 0.754562,
+      "ece": 0.033696
     },
     "raw_model": {
-      "matches": 118,
-      "accuracy": 0.449153,
-      "brier": 0.587589,
-      "log_loss": 0.913592,
-      "ece": 0.058623
+      "matches": 3273,
+      "accuracy": 0.598533,
+      "brier": 0.492066,
+      "log_loss": 0.754562,
+      "ece": 0.033696
     },
     "calibrated_model": {
-      "matches": 118,
-      "accuracy": 0.449153,
-      "brier": 0.587589,
-      "log_loss": 0.913592,
-      "ece": 0.058623
+      "matches": 3273,
+      "accuracy": 0.598533,
+      "brier": 0.488785,
+      "log_loss": 0.749791,
+      "ece": 0.016241
     },
     "elo_baseline": {
-      "matches": 118,
-      "accuracy": 0.449153,
-      "brier": 0.586807,
-      "log_loss": 0.912784,
-      "ece": 0.059095
+      "matches": 3273,
+      "accuracy": 0.587534,
+      "brier": 0.50011,
+      "log_loss": 0.763989,
+      "ece": 0.041996
     }
   },
   "by_sport": {
-    "nba": {
+    "atp": {
       "model": {
-        "matches": 23,
-        "accuracy": 0.73913,
-        "brier": 0.395499,
-        "log_loss": 0.585664,
-        "ece": 0.112837
+        "matches": 11,
+        "accuracy": 0.636364,
+        "brier": 0.458603,
+        "log_loss": 0.65123,
+        "ece": 0.10313
       },
       "raw_model": {
-        "matches": 23,
-        "accuracy": 0.73913,
-        "brier": 0.395499,
-        "log_loss": 0.585664,
-        "ece": 0.112837
+        "matches": 11,
+        "accuracy": 0.636364,
+        "brier": 0.458603,
+        "log_loss": 0.65123,
+        "ece": 0.10313
       },
       "calibrated_model": {
-        "matches": 23,
-        "accuracy": 0.73913,
-        "brier": 0.395499,
-        "log_loss": 0.585664,
-        "ece": 0.112837
+        "matches": 11,
+        "accuracy": 0.636364,
+        "brier": 0.458603,
+        "log_loss": 0.65123,
+        "ece": 0.10313
       },
       "elo_baseline": {
-        "matches": 23,
-        "accuracy": 0.73913,
-        "brier": 0.391489,
-        "log_loss": 0.581517,
-        "ece": 0.114092
+        "matches": 11,
+        "accuracy": 0.636364,
+        "brier": 0.463876,
+        "log_loss": 0.65669,
+        "ece": 0.108748
+      }
+    },
+    "baseball": {
+      "model": {
+        "matches": 7,
+        "accuracy": 0.857143,
+        "brier": 0.436727,
+        "log_loss": 0.629629,
+        "ece": 0.313546
+      },
+      "raw_model": {
+        "matches": 7,
+        "accuracy": 0.857143,
+        "brier": 0.436727,
+        "log_loss": 0.629629,
+        "ece": 0.313546
+      },
+      "calibrated_model": {
+        "matches": 7,
+        "accuracy": 0.857143,
+        "brier": 0.436727,
+        "log_loss": 0.629629,
+        "ece": 0.313546
+      },
+      "elo_baseline": {
+        "matches": 7,
+        "accuracy": 0.857143,
+        "brier": 0.436727,
+        "log_loss": 0.629629,
+        "ece": 0.313546
+      }
+    },
+    "hockey": {
+      "model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.571346,
+        "log_loss": 0.764609,
+        "ece": 0.534484
+      },
+      "raw_model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.571346,
+        "log_loss": 0.764609,
+        "ece": 0.534484
+      },
+      "calibrated_model": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.571346,
+        "log_loss": 0.764609,
+        "ece": 0.534484
+      },
+      "elo_baseline": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.571346,
+        "log_loss": 0.764609,
+        "ece": 0.534484
+      }
+    },
+    "nba": {
+      "model": {
+        "matches": 176,
+        "accuracy": 0.505682,
+        "brier": 0.514994,
+        "log_loss": 0.708839,
+        "ece": 0.136427
+      },
+      "raw_model": {
+        "matches": 176,
+        "accuracy": 0.505682,
+        "brier": 0.514994,
+        "log_loss": 0.708839,
+        "ece": 0.136427
+      },
+      "calibrated_model": {
+        "matches": 176,
+        "accuracy": 0.505682,
+        "brier": 0.514423,
+        "log_loss": 0.709179,
+        "ece": 0.104745
+      },
+      "elo_baseline": {
+        "matches": 176,
+        "accuracy": 0.5,
+        "brier": 0.518735,
+        "log_loss": 0.712305,
+        "ece": 0.153128
       }
     },
     "nbl": {
       "model": {
-        "matches": 2,
-        "accuracy": 0.0,
-        "brier": 0.809873,
-        "log_loss": 1.011575,
-        "ece": 0.636335
+        "matches": 27,
+        "accuracy": 0.481481,
+        "brier": 0.566178,
+        "log_loss": 0.76335,
+        "ece": 0.168009
       },
       "raw_model": {
-        "matches": 2,
-        "accuracy": 0.0,
-        "brier": 0.809873,
-        "log_loss": 1.011575,
-        "ece": 0.636335
+        "matches": 27,
+        "accuracy": 0.481481,
+        "brier": 0.566178,
+        "log_loss": 0.76335,
+        "ece": 0.168009
       },
       "calibrated_model": {
-        "matches": 2,
-        "accuracy": 0.0,
-        "brier": 0.809873,
-        "log_loss": 1.011575,
-        "ece": 0.636335
+        "matches": 27,
+        "accuracy": 0.481481,
+        "brier": 0.566178,
+        "log_loss": 0.76335,
+        "ece": 0.168009
       },
       "elo_baseline": {
-        "matches": 2,
-        "accuracy": 0.0,
-        "brier": 0.809873,
-        "log_loss": 1.011575,
-        "ece": 0.636335
+        "matches": 27,
+        "accuracy": 0.481481,
+        "brier": 0.564954,
+        "log_loss": 0.76162,
+        "ece": 0.191484
       }
     },
     "ncaa": {
       "model": {
-        "matches": 1,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 901,
+        "accuracy": 0.73141,
+        "brier": 0.388353,
+        "log_loss": 0.576006,
+        "ece": 0.080227
       },
       "raw_model": {
-        "matches": 1,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 901,
+        "accuracy": 0.73141,
+        "brier": 0.388353,
+        "log_loss": 0.576006,
+        "ece": 0.080227
       },
       "calibrated_model": {
-        "matches": 1,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 901,
+        "accuracy": 0.73141,
+        "brier": 0.377077,
+        "log_loss": 0.560184,
+        "ece": 0.034896
       },
       "elo_baseline": {
-        "matches": 1,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 901,
+        "accuracy": 0.72475,
+        "brier": 0.397995,
+        "log_loss": 0.587584,
+        "ece": 0.099004
       }
     },
     "ncaaw": {
       "model": {
-        "matches": 3,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 823,
+        "accuracy": 0.665857,
+        "brier": 0.41734,
+        "log_loss": 0.605662,
+        "ece": 0.059849
       },
       "raw_model": {
-        "matches": 3,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 823,
+        "accuracy": 0.665857,
+        "brier": 0.41734,
+        "log_loss": 0.605662,
+        "ece": 0.059849
       },
       "calibrated_model": {
-        "matches": 3,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 823,
+        "accuracy": 0.665857,
+        "brier": 0.415049,
+        "log_loss": 0.601406,
+        "ece": 0.03321
       },
       "elo_baseline": {
-        "matches": 3,
-        "accuracy": 0.0,
-        "brier": 0.733171,
-        "log_loss": 0.930043,
-        "ece": 0.605463
+        "matches": 823,
+        "accuracy": 0.653706,
+        "brier": 0.432693,
+        "log_loss": 0.623131,
+        "ece": 0.056462
+      }
+    },
+    "nfl": {
+      "model": {
+        "matches": 42,
+        "accuracy": 0.5,
+        "brier": 0.505216,
+        "log_loss": 0.69835,
+        "ece": 0.07543
+      },
+      "raw_model": {
+        "matches": 42,
+        "accuracy": 0.5,
+        "brier": 0.505216,
+        "log_loss": 0.69835,
+        "ece": 0.07543
+      },
+      "calibrated_model": {
+        "matches": 42,
+        "accuracy": 0.5,
+        "brier": 0.505216,
+        "log_loss": 0.69835,
+        "ece": 0.07543
+      },
+      "elo_baseline": {
+        "matches": 42,
+        "accuracy": 0.52381,
+        "brier": 0.505904,
+        "log_loss": 0.699197,
+        "ece": 0.051778
       }
     },
     "nhl": {
       "model": {
-        "matches": 23,
-        "accuracy": 0.521739,
-        "brier": 0.500579,
-        "log_loss": 0.693759,
-        "ece": 0.02982
+        "matches": 188,
+        "accuracy": 0.579787,
+        "brier": 0.490884,
+        "log_loss": 0.684404,
+        "ece": 0.038201
       },
       "raw_model": {
-        "matches": 23,
-        "accuracy": 0.521739,
-        "brier": 0.500579,
-        "log_loss": 0.693759,
-        "ece": 0.02982
+        "matches": 188,
+        "accuracy": 0.579787,
+        "brier": 0.490884,
+        "log_loss": 0.684404,
+        "ece": 0.038201
       },
       "calibrated_model": {
-        "matches": 23,
-        "accuracy": 0.521739,
-        "brier": 0.500579,
-        "log_loss": 0.693759,
-        "ece": 0.02982
+        "matches": 188,
+        "accuracy": 0.579787,
+        "brier": 0.49108,
+        "log_loss": 0.684613,
+        "ece": 0.042491
       },
       "elo_baseline": {
-        "matches": 23,
-        "accuracy": 0.521739,
-        "brier": 0.500579,
-        "log_loss": 0.693759,
-        "ece": 0.02982
+        "matches": 188,
+        "accuracy": 0.569149,
+        "brier": 0.489065,
+        "log_loss": 0.68219,
+        "ece": 0.037815
       }
     },
     "soccer": {
       "model": {
-        "matches": 66,
-        "accuracy": 0.363636,
-        "brier": 0.669292,
-        "log_loss": 1.100513,
-        "ece": 0.073639
+        "matches": 1048,
+        "accuracy": 0.46374,
+        "brier": 0.634,
+        "log_loss": 1.051962,
+        "ece": 0.013252
       },
       "raw_model": {
-        "matches": 66,
-        "accuracy": 0.363636,
-        "brier": 0.669292,
-        "log_loss": 1.100513,
-        "ece": 0.073639
+        "matches": 1048,
+        "accuracy": 0.46374,
+        "brier": 0.634,
+        "log_loss": 1.051962,
+        "ece": 0.013252
       },
       "calibrated_model": {
-        "matches": 66,
-        "accuracy": 0.363636,
-        "brier": 0.669292,
-        "log_loss": 1.100513,
-        "ece": 0.073639
+        "matches": 1048,
+        "accuracy": 0.46374,
+        "brier": 0.635309,
+        "log_loss": 1.053914,
+        "ece": 0.010986
       },
       "elo_baseline": {
-        "matches": 66,
-        "accuracy": 0.363636,
-        "brier": 0.669292,
-        "log_loss": 1.100513,
-        "ece": 0.073639
+        "matches": 1048,
+        "accuracy": 0.445611,
+        "brier": 0.638422,
+        "log_loss": 1.057499,
+        "ece": 0.023197
+      }
+    },
+    "volleyball-men": {
+      "model": {
+        "matches": 1,
+        "accuracy": 1.0,
+        "brier": 0.499563,
+        "log_loss": 0.69271,
+        "ece": 0.499781
+      },
+      "raw_model": {
+        "matches": 1,
+        "accuracy": 1.0,
+        "brier": 0.499563,
+        "log_loss": 0.69271,
+        "ece": 0.499781
+      },
+      "calibrated_model": {
+        "matches": 1,
+        "accuracy": 1.0,
+        "brier": 0.499563,
+        "log_loss": 0.69271,
+        "ece": 0.499781
+      },
+      "elo_baseline": {
+        "matches": 1,
+        "accuracy": 0.0,
+        "brier": 0.504616,
+        "log_loss": 0.697763,
+        "ece": 0.502303
+      }
+    },
+    "wta": {
+      "model": {
+        "matches": 48,
+        "accuracy": 0.416667,
+        "brier": 0.502467,
+        "log_loss": 0.695619,
+        "ece": 0.093521
+      },
+      "raw_model": {
+        "matches": 48,
+        "accuracy": 0.416667,
+        "brier": 0.502467,
+        "log_loss": 0.695619,
+        "ece": 0.093521
+      },
+      "calibrated_model": {
+        "matches": 48,
+        "accuracy": 0.416667,
+        "brier": 0.502467,
+        "log_loss": 0.695619,
+        "ece": 0.093521
+      },
+      "elo_baseline": {
+        "matches": 48,
+        "accuracy": 0.458333,
+        "brier": 0.502385,
+        "log_loss": 0.695531,
+        "ece": 0.050919
       }
     }
   },
