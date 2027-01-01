@@ -16,6 +16,14 @@ class AppSettings(private val p: SharedPreferences) {
     private val _font = mutableFloatStateOf(p.getFloat("font", 1f))
     private val _hidden = mutableStateOf<Set<String>>(p.getStringSet("hidden", null)?.toSet() ?: emptySet())
 
+    private val _fa = mutableStateOf(p.getBoolean("fa", true).also { Lang.fa = it })
+    private val _zone = mutableIntStateOf(p.getInt("betZone", 0))
+    var persian: Boolean
+        get() = _fa.value
+        set(v) { _fa.value = v; Lang.fa = v; p.edit().putBoolean("fa", v).apply() }
+    var betZone: Int
+        get() = _zone.intValue
+        set(v) { _zone.intValue = v; p.edit().putInt("betZone", v).apply() }
     var jalali: Boolean
         get() = _jalali.value
         set(v) { _jalali.value = v; p.edit().putBoolean("jalali", v).apply() }

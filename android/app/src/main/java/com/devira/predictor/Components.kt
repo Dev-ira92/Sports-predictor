@@ -82,17 +82,17 @@ fun GradientText(text: String, size: Int, modifier: Modifier = Modifier, weight:
 
 @Composable
 fun Dim(text: String, modifier: Modifier = Modifier, size: Int = 12, maxLines: Int = 1) {
-    Text(text, modifier, color = Ui.TextDim, fontSize = size.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+    Text(tr(text), modifier, color = Ui.TextDim, fontSize = size.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.padding(horizontal = 20.dp, vertical = 14.dp), fontSize = 26.sp, fontWeight = FontWeight.Bold)
+    Text(tr(text), modifier.padding(horizontal = 20.dp, vertical = 14.dp), fontSize = 26.sp, fontWeight = FontWeight.Bold)
 }
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 8.dp),
+    Text(tr(text).uppercase(), modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 8.dp),
         color = Ui.TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
 }
 
@@ -118,7 +118,7 @@ fun NeuIconButton(icon: ImageVector, desc: String, onClick: () -> Unit, modifier
 @Composable
 fun NeuChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(50)
-    Text(text,
+    Text(tr(text),
         modifier.clip(shape)
             .then(if (selected) Modifier.background(Ui.accentH, shape)
                   else Modifier.background(Ui.Panel, shape).border(1.dp, Color(0x1FFFFFFF), shape))
@@ -190,7 +190,7 @@ fun Badge(text: String, size: Dp = 40.dp) {
 @Composable
 fun EmptyState(text: String) {
     Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-        Text(text, color = Ui.TextDim, textAlign = TextAlign.Center)
+        Text(tr(text), color = Ui.TextDim, textAlign = TextAlign.Center)
     }
 }
 
@@ -212,7 +212,7 @@ fun BottomBar(route: Int, onRoute: (Int) -> Unit) {
                     contentAlignment = Alignment.Center) {
                     Icon(icon, label, Modifier.size(22.dp), tint = if (on) Color.White else Ui.TextDim)
                 }
-                Text(label, fontSize = 10.sp, color = if (on) Ui.Text else Ui.TextDim,
+                Text(tr(label), fontSize = 10.sp, color = if (on) Ui.Text else Ui.TextDim,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
             }
         }
@@ -228,11 +228,11 @@ fun IranClock(s: AppSettings, modifier: Modifier = Modifier) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 GradientText(Fmt.time(now, s.clock24, s.clockSeconds), 30)
-                Dim("Iran · Tehran (UTC+03:30)", size = 11)
+                Dim(Fmt.zoneName(), size = 11)
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(Fmt.fullDate(now, s.jalali), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, textAlign = TextAlign.End)
-                Dim(if (s.jalali) "Jalali calendar" else "Gregorian calendar", size = 11)
+                Dim(if (s.jalali) L("Jalali calendar", "تقویم شمسی") else L("Gregorian calendar", "تقویم میلادی"), size = 11)
             }
         }
     }
@@ -246,7 +246,7 @@ fun CountdownPill(startMs: Long, modifier: Modifier = Modifier) {
     Row(modifier.clip(shape).background(Ui.Inset, shape).border(1.dp, if (started) SolidColor(Ui.Green) else Ui.accentH, shape)
         .padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("⏳ ", fontSize = 12.sp)
-        if (started) Text("Started", color = Ui.Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        if (started) Text(tr("Started"), color = Ui.Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         else GradientText(countdown(startMs, now), 13)
     }
 }
@@ -266,7 +266,7 @@ fun MatchCard(m: Match, s: AppSettings, showOdds: Boolean, onTeam: (Match, Strin
             Badge(categoryEmoji(m.category), 36.dp)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Text(m.place, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Dim("${m.sportLabel} · Iran $whenText")
+                Dim("${tr(m.sportLabel)} · ${Fmt.zoneName()} $whenText")
             }
             if (upcoming) CountdownPill(m.startMs)
         }
@@ -279,12 +279,12 @@ fun MatchCard(m: Match, s: AppSettings, showOdds: Boolean, onTeam: (Match, Strin
             GradientBar(m.percent / 100f, if (likely) SolidColor(Ui.Green) else Ui.accentH, Modifier.padding(top = 10.dp), 6.dp)
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (m.percent == null) Dim("Not enough data", Modifier.weight(1f))
-            else if (showOdds && s.showOdds) Dim("Fair odds ${m.odds}", Modifier.weight(1f))
+            else if (showOdds && s.showOdds) Dim(L("Fair odds", "ضریب") + " ${m.odds}", Modifier.weight(1f))
             else Spacer(Modifier.weight(1f))
             if (m.result.isNotEmpty()) {
                 val ok = m.pick == m.result
-                Text((if (ok) "✅ Correct" else "❌ Wrong") + " · " +
-                    (if (m.result == "draw") "Draw" else "Winner: " + m.sideName(m.result)),
+                Text((if (ok) L("✅ Correct", "✅ درست") else L("❌ Wrong", "❌ غلط")) + " · " +
+                    (if (m.result == "draw") tr("Draw") else L("Winner: ", "برنده: ") + m.sideName(m.result)),
                     color = if (ok) Ui.Green else Ui.Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -298,7 +298,7 @@ private fun TeamCell(m: Match, name: String, p: Int?, side: String, likely: Bool
     val chosen = side == m.pick
     Column(modifier.then(if (side == "draw") Modifier else Modifier.clickable { onTeam(m, name) }).padding(horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(name, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+        Text(if (side == "draw") tr(name) else name, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
             fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal,
             color = if (chosen) Ui.Text else Ui.TextDim)
         val label = p?.let { "$it%" } ?: "—"

@@ -200,6 +200,13 @@ fun band(m: Match) = when (m.best) {
 // ---------------------------------------------------------------- time formatting (Iran)
 
 object Fmt {
+    var shown: java.time.ZoneId = Tehran
+    var zone = 0
+    fun use(jalali: Boolean, z: Int) {
+        zone = if (jalali) 3 else z
+        shown = when (zone) { 0 -> ZoneOffset.UTC; 1 -> java.time.ZoneId.of("Europe/Berlin"); 2 -> java.time.ZoneId.systemDefault(); else -> Tehran }
+    }
+    fun zoneName() = when (zone) { 0 -> "UTC"; 1 -> "CET"; 2 -> L("Phone", "گوشی"); else -> L("Iran", "ایران") }
     private val t24 = DateTimeFormatter.ofPattern("HH:mm", Locale.US).withZone(Tehran)
     private val t24s = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US).withZone(Tehran)
     private val t12 = DateTimeFormatter.ofPattern("h:mm a", Locale.US).withZone(Tehran)
@@ -214,17 +221,20 @@ object Fmt {
     private val jFull = android.icu.text.SimpleDateFormat(
         "EEEE d MMMM y", android.icu.util.ULocale("fa_IR@calendar=persian")).also { it.timeZone = icuZone }
 
+    private val jDayFa = android.icu.text.SimpleDateFormat(
+        "EEEE d MMMM", android.icu.util.ULocale("fa_IR@calendar=persian")).also { it.timeZone = icuZone }
+
     // The ICU formatters are not thread safe: call these from the UI thread only.
     fun time(ms: Long, h24: Boolean, seconds: Boolean = false): String {
         val f = if (h24) (if (seconds) t24s else t24) else (if (seconds) t12s else t12)
-        return f.format(Instant.ofEpochMilli(ms))
+        return f.withZone(shown).format(Instant.ofEpochMilli(ms))
     }
 
     fun day(ms: Long, jalali: Boolean): String =
-        if (jalali) jDay.format(java.util.Date(ms)) else gDay.format(Instant.ofEpochMilli(ms))
+        if (jalali) (if (Lang.fa) jDayFa else jDay).format(java.util.Date(ms)) else gDay.withZone(shown).format(Instant.ofEpochMilli(ms))
 
     fun fullDate(ms: Long, jalali: Boolean): String =
-        if (jalali) jFull.format(java.util.Date(ms)) else gFull.format(Instant.ofEpochMilli(ms))
+        if (jalali) jFull.format(java.util.Date(ms)) else gFull.withZone(shown).format(Instant.ofEpochMilli(ms))
 
     fun stamp(ms: Long): String = stamp.format(Instant.ofEpochMilli(ms))
     fun utc(ms: Long): String = utc.format(Instant.ofEpochMilli(ms))
@@ -234,9 +244,11 @@ fun matchTime(m: Match, jalali: Boolean, h24: Boolean): String =
     if (m.start == null) m.date else Fmt.day(m.startMs, jalali) + " · " + Fmt.time(m.startMs, h24)
 
 fun dayHeader(ms: Long, jalali: Boolean, today: Long): String {
-    if (ms == Long.MAX_VALUE) return "Unknown date"
+    if (ms == Long.MAX_VALUE) return L("Unknown date", "تاریخ نامشخص")
     val label = Fmt.day(ms, jalali)
-    return when (tehranDay(ms) - today) { 0L -> "Today · $label"; 1L -> "Tomorrow · $label"; else -> label }
+    fun date(t: Long) = Instant.ofEpochMilli(t).atZone(Fmt.shown).toLocalDate().toEpochDay()
+    return when (date(ms) - date(System.currentTimeMillis())) {
+        0L -> L("Today", "امروز") + " · $label"; 1L -> L("Tomorrow", "فردا") + " · $label"; else -> label }
 }
 
 /** d hh mm when it is more than a day away, otherwise HH:MM:SS. */
@@ -389,7 +401,7 @@ fun writePdf(list: List<Match>, jalali: Boolean, h24: Boolean, out: java.io.Outp
         part.forEach { m ->
             line("${m.home} - ${m.away}", 12f, true)
             line("${m.sportLabel} · ${m.place}", 9f)
-            line((if (m.start != null) Fmt.utc(m.startMs) else m.date) + "  |  Iran " + matchTime(m, jalali, h24), 9f)
+            line(Fmt.zoneName() + " " + matchTime(m, jalali, h24), 9f)
             line(if (m.percent == null) "Not enough data" else
                 "Pick: ${m.sideName(m.pick)}  ${m.best}%  (fair odds ${m.odds})", 10f)
             y += 14f

@@ -33,7 +33,7 @@ private fun SettingRow(title: String, subtitle: String? = null, onClick: (() -> 
     Row(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
         .padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(tr(title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             if (subtitle != null) Dim(subtitle, size = 12, maxLines = 2)
         }
         trailing()
@@ -67,10 +67,11 @@ fun SettingsScreen(
             }
         }
 
-        item { SectionLabel("Time & date (Iran)") }
+        item { SectionLabel("Time & date") }
         item {
             Group {
-                SettingRow("Jalali calendar", "Off = Gregorian dates") { NeuSwitch(s.jalali) { s.jalali = it } }
+                SettingRow("زبان فارسی / Persian") { NeuSwitch(s.persian) { s.persian = it } }
+                Box(Modifier.padding(horizontal = 18.dp, vertical = 8.dp)) { DateChip(s) }
                 SettingRow("24-hour clock") { NeuSwitch(s.clock24) { s.clock24 = it } }
                 SettingRow("Show seconds on the clock") { NeuSwitch(s.clockSeconds) { s.clockSeconds = it } }
             }
@@ -81,7 +82,7 @@ fun SettingsScreen(
             Group {
                 SettingRow("Show fair odds", "Odds implied by the app's own percentage, not a bookmaker price.") { NeuSwitch(s.showOdds) { s.showOdds = it } }
                 Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
-                    Text("Minimum chance (Mix and green highlight)", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tr("Minimum chance (Mix and green highlight)"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(10.dp))
                     ChipRow(Modifier.padding(horizontal = 0.dp)) {
                         listOf(55, 60, 65, 70, 75, 80, 90).forEach { NeuChip("$it%+", s.minimum == it, { s.minimum = it }) }
@@ -94,7 +95,7 @@ fun SettingsScreen(
         item {
             Group {
                 Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
-                    Text("Text size", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tr("Text size"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(10.dp))
                     ChipRow {
                         listOf(1f to "Normal", 1.15f to "Large", 1.3f to "XL", 1.5f to "XXL").forEach { (v, l) ->

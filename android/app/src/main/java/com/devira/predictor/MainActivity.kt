@@ -18,6 +18,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +46,8 @@ class MainActivity : ComponentActivity() {
         val settings = AppSettings(getSharedPreferences("app", 0))
         setContent {
             PredictorTheme {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { App(settings) }
+                CompositionLocalProvider(LocalLayoutDirection provides
+                    if (settings.persian) LayoutDirection.Rtl else LayoutDirection.Ltr) { App(settings) }
             }
         }
     }
@@ -105,10 +107,16 @@ fun App(s: AppSettings) {
     val leagueSource = remember(everything, history) { everything.orEmpty() + history }
 
     var export by remember { mutableStateOf(emptyList<Match>()) }
-    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
-        if (uri != null) context.contentResolver.openOutputStream(uri)?.use { writePdf(export, s.jalali, s.clock24, it) }
+    var exportKind by rememberSaveable { mutableStateOf("pdf") }
+    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) context.contentResolver.openOutputStream(uri)?.use { when (exportKind) {
+            "xlsx" -> writeXlsx(export, s.jalali, s.clock24, it)
+            "txt" -> writeTxt(export, s.jalali, s.clock24, it)
+            else -> writePdf(export, s.jalali, s.clock24, it)
+        } }
     }
 
+    Fmt.use(s.jalali, s.betZone)
     val openTeam: (Match, String) -> Unit = { m, name -> team = teamKey(m.sport, name); route = 3 }
 
     val density = LocalDensity.current
@@ -121,15 +129,15 @@ fun App(s: AppSettings) {
             bottomBar = { BottomBar(route) { route = it } }
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
-                when (route) {
+                key(s.persian, s.jalali, s.betZone) { when (route) {
                     0 -> HomeScreen(visible, visiblePast, filters, s, today, homeTab, { homeTab = it }, openTeam,
-                        { filters = Filters() }, { reload++ }, { export = it; saveFile.launch("predictions.pdf") })
+                        { filters = it }, { reload++ }, { list, kind -> export = list; exportKind = kind; saveFile.launch("predictions.$kind") })
                     1 -> CategoriesScreen(visible, filters, { filters = it }) { route = 0 }
                     2 -> SearchScreen(visible, s, openTeam)
                     3 -> TeamsScreen(visible, visiblePast, s, team, { team = it }, openTeam)
                     else -> SettingsScreen(s, leagueSource, settingsSub, { settingsSub = it }, { reload++ },
                         { Repo.clearCache(context.cacheDir) })
-                }
+                } }
             }
         }
     }

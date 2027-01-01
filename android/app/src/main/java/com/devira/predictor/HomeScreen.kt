@@ -48,8 +48,8 @@ private fun rows(list: List<Match>, title: ((Match) -> String)?): List<Item> {
 fun HomeScreen(
     open: List<Match>, past: List<Match>, filters: Filters, s: AppSettings,
     today: Long, tab: Int, onTab: (Int) -> Unit,
-    onTeam: (Match, String) -> Unit, onClearFilters: () -> Unit,
-    onRefresh: () -> Unit, onExport: (List<Match>) -> Unit
+    onTeam: (Match, String) -> Unit, onFilters: (Filters) -> Unit,
+    onRefresh: () -> Unit, onExport: (List<Match>, String) -> Unit
 ) {
     var strongest by rememberSaveable { mutableStateOf(false) }
     var byOdds by rememberSaveable { mutableStateOf(false) }
@@ -78,12 +78,15 @@ fun HomeScreen(
         Row(Modifier.padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Sports Predictor", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Dim(if (Repo.offline) "Offline · showing saved data" else "${list.size} " +
-                    when (tab) { 1 -> "mix picks"; 2 -> "saved predictions"; else -> "games" })
+                Text(if (Repo.offline) L("Offline · showing saved data", "آفلاین · داده ذخیره‌شده") else "${list.size} " +
+                    when (tab) { 1 -> L("mix picks", "انتخاب میکس"); 2 -> L("saved predictions", "پیش‌بینی ذخیره‌شده"); else -> L("games", "بازی") },
+                    color = Ui.Violet, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             }
             NeuIconButton(Icons.Default.Refresh, "Refresh", onRefresh, size = 42.dp)
             Spacer(Modifier.width(10.dp))
-            NeuIconButton(Icons.Default.Share, "Export PDF", { if (list.isNotEmpty()) onExport(list) }, size = 42.dp)
+            PopupChip(L("Export", "خروجی"), L("Export format", "نوع خروجی"), listOf("pdf" to "PDF", "xlsx" to "Excel", "txt" to "TXT"), emptySet()) {
+                if (list.isNotEmpty()) onExport(list, it)
+            }
         }
         IranClock(s, Modifier.padding(horizontal = 16.dp))
 
@@ -91,49 +94,50 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             listOf("Games", "Mix", "History").forEachIndexed { i, t ->
                 val on = tab == i
-                Text(t, Modifier.weight(1f).then(if (on) Modifier.gradientBg() else Modifier).clickableNoRipple { onTab(i) }.padding(vertical = 10.dp),
+                Text(tr(t), Modifier.weight(1f).then(if (on) Modifier.gradientBg() else Modifier).clickableNoRipple { onTab(i) }.padding(vertical = 10.dp),
                     color = if (on) androidx.compose.ui.graphics.Color.White else Ui.TextDim,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium, fontSize = 14.sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
 
-        if (filters.active) ChipRow {
-            NeuChip("✕ Clear ${filters.count} filter" + if (filters.count > 1) "s" else "", true, onClearFilters)
+        ChipRow {
+            when (tab) {
+                0 -> PopupChip(if (strongest) L("Highest chance", "بیشترین شانس") else L("By time", "به ترتیب زمان"), L("Sort", "مرتب‌سازی"),
+                    listOf("t" to L("By time", "به ترتیب زمان"), "c" to L("Highest chance", "بیشترین شانس")), setOf(if (strongest) "c" else "t")) { strongest = it == "c" }
+                1 -> {
+                    PopupChip(L("Chance", "شانس") + " ${s.minimum}%+", L("Minimum chance", "حداقل شانس"),
+                        (50..95 step 5).map { "$it" to "$it%+" }, setOf("${s.minimum}")) { s.minimum = it.toInt() }
+                    val days = listOf("1" to L("Today", "امروز"), "2" to L("Until tomorrow", "تا فردا"), "3" to L("3 days", "۳ روز"), "7" to L("1 week", "۱ هفته"))
+                    PopupChip(days.firstOrNull { it.first == "${s.mixDays}" }?.second ?: "${s.mixDays}", L("Period", "بازه زمانی"), days, setOf("${s.mixDays}")) { s.mixDays = it.toInt() }
+                    PopupChip(if (byOdds) L("By odds", "گروه ضریب") else L("By time", "به ترتیب زمان"), L("Grouping", "گروه‌بندی"),
+                        listOf("t" to L("By time", "به ترتیب زمان"), "o" to L("By odds", "گروه ضریب")), setOf(if (byOdds) "o" else "t")) { byOdds = it == "o" }
+                }
+                else -> {
+                    PopupChip(if (perf) L("Performance", "عملکرد") else L("Results", "نتایج"), L("View", "نمایش"),
+                        listOf("r" to L("Results", "نتایج"), "p" to L("Performance", "عملکرد")), setOf(if (perf) "p" else "r")) { perf = it == "p" }
+                    val o = listOf("0" to L("All", "همه"), "1" to L("Correct", "درست"), "2" to L("Wrong", "غلط"))
+                    if (!perf) PopupChip(o[outcome].second, L("Outcome", "نتیجه"), o, setOf("$outcome")) { outcome = it.toInt() }
+                }
+            }
+            DateChip(s)
         }
-        when (tab) {
-            0 -> ChipRow {
-                NeuChip("By time", !strongest, { strongest = false })
-                NeuChip("Highest chance", strongest, { strongest = true })
-            }
-            1 -> ChipRow {
-                listOf(1 to "Today", 2 to "Until tomorrow", 3 to "3 days", 7 to "1 week").forEach { (d, l) ->
-                    NeuChip(l, s.mixDays == d, { s.mixDays = d })
-                }
-                NeuChip("Group by odds", byOdds, { byOdds = !byOdds })
-            }
-            else -> ChipRow {
-                NeuChip("Results", !perf, { perf = false })
-                NeuChip("Performance", perf, { perf = true })
-                if (!perf) {
-                    NeuChip("All", outcome == 0, { outcome = 0 })
-                    NeuChip("Correct", outcome == 1, { outcome = 1 })
-                    NeuChip("Wrong", outcome == 2, { outcome = 2 })
-                }
-            }
+        ChipRow {
+            if (filters.active) NeuChip("✕ " + L("Clear", "پاک کردن") + " ${filters.count}", true, { onFilters(Filters()) })
+            FilterChips(if (tab == 2) past else open, filters, onFilters)
         }
 
         if (Repo.loading && Repo.games == null)
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp), color = Ui.Violet, trackColor = Ui.Inset)
         when {
             tab == 2 && perf -> PerformanceView(list)
-            tab < 2 && Repo.failed -> EmptyState("Could not load data.\nCheck your connection and tap refresh.")
+            tab < 2 && Repo.failed -> EmptyState(L("Could not load data.\nCheck your connection and tap refresh.", "داده‌ها بارگیری نشد.\nاینترنت را بررسی و دوباره تازه‌سازی کنید."))
             tab < 2 && Repo.games == null -> {}
             list.isEmpty() -> EmptyState(if (tab == 2) "No history yet" else "No games match your filters and league settings")
             else -> LazyColumn(Modifier.fillMaxWidth()) {
                 items(rowItems, key = { it.key }) { item ->
                     when (item) {
-                        is Header -> Text(item.title, Modifier.padding(start = 22.dp, end = 16.dp, top = 14.dp, bottom = 2.dp),
+                        is Header -> Text(tr(item.title), Modifier.padding(start = 22.dp, end = 16.dp, top = 14.dp, bottom = 2.dp),
                             color = Ui.Pink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         is Card -> MatchCard(item.m, s, tab == 1, onTeam)
                     }
@@ -164,7 +168,7 @@ fun PerformanceView(list: List<Match>) {
         item {
             Panel(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Column(Modifier.padding(vertical = 16.dp, horizontal = 8.dp)) {
-                    Text("Hit rate by chance band", Modifier.padding(start = 10.dp, bottom = 12.dp), fontWeight = FontWeight.SemiBold)
+                    Text(tr("Hit rate by chance band"), Modifier.padding(start = 10.dp, bottom = 12.dp), fontWeight = FontWeight.SemiBold)
                     BarChart(listOf("<65", "65", "70", "75", "80", "85", "90+"),
                         groups.map { g -> if (g.isEmpty()) null else g.count { it.pick == it.result } / g.size.toFloat() })
                 }
@@ -192,7 +196,7 @@ fun PerformanceView(list: List<Match>) {
 private fun perfLine(cells: List<String>, bold: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         cells.forEachIndexed { i, t ->
-            Text(t, Modifier.weight(if (i == 0) 1.6f else 1f), fontSize = 13.sp,
+            Text(tr(t), Modifier.weight(if (i == 0) 1.6f else 1f), fontSize = 13.sp,
                 fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
                 color = if (bold) Ui.Text else Ui.TextDim,
                 textAlign = if (i == 0) androidx.compose.ui.text.style.TextAlign.Start else androidx.compose.ui.text.style.TextAlign.End)
