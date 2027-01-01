@@ -15,11 +15,12 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Update matches and ratings
         run: python scripts/update.py "${DAYS:-3}"
-        env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", ODDS_MAX_CALLS: "8"}
+        env: {DAYS: "${{ inputs.days }}", ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", PANDASCORE_TOKEN: "${{ secrets.PANDASCORE_TOKEN }}", ODDS_MAX_CALLS: "8"}
       - name: Discover ESPN competitions and enrich league metadata
         run: python scripts/leagues.py
       - name: Record prediction history
         run: python scripts/history.py
+        env: {APISPORTS_KEY: "${{ secrets.APISPORTS_KEY }}", PANDASCORE_TOKEN: "${{ secrets.PANDASCORE_TOKEN }}"}
       - name: Build chronological backtest report
         run: python scripts/backtest.py docs/results.json --min-team-games 1 --output docs/backtest.json
       - run: |
