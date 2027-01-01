@@ -1,6 +1,6 @@
 name: update
 on:
-  schedule: [{cron: "17 3,15 * * *"}]
+  schedule: [{cron: "17 3 * * *"}]
   workflow_dispatch:
     inputs:
       days: {description: "days of historical results to ingest (use 30 for initial archive backfill)", default: "3"}
