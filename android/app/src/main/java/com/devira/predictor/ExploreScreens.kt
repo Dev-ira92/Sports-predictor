@@ -34,24 +34,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// ================================================================ Categories
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun CategoriesScreen(all: List<Match>, filters: Filters, onFilters: (Filters) -> Unit, onShow: () -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
-        ScreenTitle("Categories")
-        FlowRow(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            FilterChips(all, filters, onFilters)
-            if (filters.active) NeuChip("✕ " + L("Clear all", "پاک کردن همه"), true, { onFilters(Filters()) })
-        }
-        Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-            GradientButton(L("Show", "نمایش") + " ${filters.apply(all).size} " + L("games", "بازی"), onShow)
-        }
-    }
-}
-
 // ================================================================ Search
 
 @Composable

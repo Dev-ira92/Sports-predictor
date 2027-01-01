@@ -18,15 +18,17 @@ class AppSettings(private val p: SharedPreferences) {
 
     private val _fa = mutableStateOf(p.getBoolean("fa", true).also { Lang.fa = it })
     private val _zone = mutableIntStateOf(p.getInt("betZone", 0))
+    init { Fmt.use(_jalali.value, _zone.intValue) }
+
     var persian: Boolean
         get() = _fa.value
         set(v) { _fa.value = v; Lang.fa = v; p.edit().putBoolean("fa", v).apply() }
     var betZone: Int
         get() = _zone.intValue
-        set(v) { _zone.intValue = v; p.edit().putInt("betZone", v).apply() }
+        set(v) { _zone.intValue = v; p.edit().putInt("betZone", v).apply(); Fmt.use(jalali, v) }
     var jalali: Boolean
         get() = _jalali.value
-        set(v) { _jalali.value = v; p.edit().putBoolean("jalali", v).apply() }
+        set(v) { _jalali.value = v; p.edit().putBoolean("jalali", v).apply(); Fmt.use(v, betZone) }
     var clock24: Boolean
         get() = _h24.value
         set(v) { _h24.value = v; p.edit().putBoolean("h24", v).apply() }

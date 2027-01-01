@@ -54,18 +54,18 @@ fun HomeScreen(
     var strongest by rememberSaveable { mutableStateOf(false) }
     var byOdds by rememberSaveable { mutableStateOf(false) }
     var outcome by rememberSaveable { mutableIntStateOf(0) }
-    var perf by rememberSaveable { mutableStateOf(false) }
+    var perf by rememberSaveable { mutableStateOf(true) }
 
-    val list = remember(open, past, filters, tab, strongest, byOdds, outcome, s.minimum, s.mixDays, today) {
+    val list = remember(open, past, filters, tab, strongest, byOdds, outcome, perf, s.minimum, s.mixDays, today) {
         when (tab) {
             0 -> filters.apply(open).sortedBy { it.startMs }.let { l -> if (strongest) l.sortedByDescending { it.best } else l }
             1 -> filters.apply(open).filter { it.best >= s.minimum && it.startMs != Long.MAX_VALUE &&
                 tehranDay(it.startMs) <= today + s.mixDays - 1 }
                 .let { l -> if (byOdds) l.sortedByDescending { it.best } else l.sortedBy { it.startMs } }
-            else -> filters.apply(past).filter { outcome == 0 || (it.pick == it.result) == (outcome == 1) }
+            else -> filters.apply(past).filter { perf || outcome == 0 || (it.pick == it.result) == (outcome == 1) }
         }
     }
-    val rowItems = remember(list, tab, byOdds, strongest, s.jalali, today) {
+    val rowItems = remember(list, tab, byOdds, strongest, s.jalali, s.betZone, Lang.fa, today) {
         val title: ((Match) -> String)? = when {
             tab == 0 && strongest -> null
             tab == 1 && byOdds -> ::band
@@ -102,6 +102,11 @@ fun HomeScreen(
         }
 
         ChipRow {
+            if (tab == 2) {
+                NeuChip(L("Statistics", "آمار"), perf, { perf = true })
+                NeuChip(L("Results", "نتایج"), !perf, { perf = false })
+            }
+            FilterButton(filters.count, { onFilters(Filters()) }) {
             when (tab) {
                 0 -> PopupChip(if (strongest) L("Highest chance", "بیشترین شانس") else L("By time", "به ترتیب زمان"), L("Sort", "مرتب‌سازی"),
                     listOf("t" to L("By time", "به ترتیب زمان"), "c" to L("Highest chance", "بیشترین شانس")), setOf(if (strongest) "c" else "t")) { strongest = it == "c" }
@@ -114,17 +119,13 @@ fun HomeScreen(
                         listOf("t" to L("By time", "به ترتیب زمان"), "o" to L("By odds", "گروه ضریب")), setOf(if (byOdds) "o" else "t")) { byOdds = it == "o" }
                 }
                 else -> {
-                    PopupChip(if (perf) L("Performance", "عملکرد") else L("Results", "نتایج"), L("View", "نمایش"),
-                        listOf("r" to L("Results", "نتایج"), "p" to L("Performance", "عملکرد")), setOf(if (perf) "p" else "r")) { perf = it == "p" }
                     val o = listOf("0" to L("All", "همه"), "1" to L("Correct", "درست"), "2" to L("Wrong", "غلط"))
                     if (!perf) PopupChip(o[outcome].second, L("Outcome", "نتیجه"), o, setOf("$outcome")) { outcome = it.toInt() }
                 }
             }
-            DateChip(s)
-        }
-        ChipRow {
-            if (filters.active) NeuChip("✕ " + L("Clear", "پاک کردن") + " ${filters.count}", true, { onFilters(Filters()) })
-            FilterChips(if (tab == 2) past else open, filters, onFilters)
+                DateChip(s)
+                FilterChips(if (tab == 2) past else open, filters, onFilters)
+            }
         }
 
         if (Repo.loading && Repo.games == null)

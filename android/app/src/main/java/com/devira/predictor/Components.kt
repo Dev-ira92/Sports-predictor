@@ -197,14 +197,15 @@ fun EmptyState(text: String) {
 // ---------------------------------------------------------------- navigation bar
 
 private val navItems = listOf<Pair<String, ImageVector>>(
-    "Home" to Icons.Default.Home, "Categories" to Icons.Default.Menu, "Search" to Icons.Default.Search,
+    "Home" to Icons.Default.Home, "Search" to Icons.Default.Search,
     "Teams" to Icons.Default.Person, "Settings" to Icons.Default.Settings)
 
 @Composable
 fun BottomBar(route: Int, onRoute: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp)
         .neu(30.dp, 6.dp).padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-        navItems.forEachIndexed { i, (label, icon) ->
+        navItems.forEachIndexed { n, (label, icon) ->
+            val i = if (n == 0) 0 else n + 1
             val on = route == i
             Column(Modifier.clip(RoundedCornerShape(16.dp)).clickable { onRoute(i) }.padding(horizontal = 6.dp, vertical = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
@@ -257,7 +258,7 @@ fun CountdownPill(startMs: Long, modifier: Modifier = Modifier) {
 fun MatchCard(m: Match, s: AppSettings, showOdds: Boolean, onTeam: (Match, String) -> Unit) {
     val likely = m.pick.isNotEmpty() && m.best >= s.minimum
     val shape = RoundedCornerShape(22.dp)
-    val whenText = remember(m, s.jalali, s.clock24) { matchTime(m, s.jalali, s.clock24) }
+    val whenText = remember(m, s.jalali, s.clock24, s.betZone, Lang.fa) { matchTime(m, s.jalali, s.clock24) }
     val upcoming = m.result.isEmpty() && m.start != null
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
         .background(Brush.verticalGradient(listOf(Ui.PanelHi, Ui.Panel)), shape)

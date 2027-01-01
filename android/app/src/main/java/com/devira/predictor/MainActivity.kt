@@ -18,7 +18,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,7 +81,7 @@ fun App(s: AppSettings) {
     LaunchedEffect(reload) { Repo.load(context.cacheDir) }
 
     // ---- navigation state
-    var route by rememberSaveable { mutableIntStateOf(0) }          // 0 Home 1 Categories 2 Search 3 Teams 4 Settings
+    var route by rememberSaveable { mutableIntStateOf(0) }          // 0 Home 2 Search 3 Teams 4 Settings
     var homeTab by rememberSaveable { mutableIntStateOf(0) }        // 0 Games 1 Mix 2 History
     var team by rememberSaveable { mutableStateOf<String?>(null) }
     var settingsSub by rememberSaveable { mutableIntStateOf(0) }
@@ -116,7 +115,6 @@ fun App(s: AppSettings) {
         } }
     }
 
-    Fmt.use(s.jalali, s.betZone)
     val openTeam: (Match, String) -> Unit = { m, name -> team = teamKey(m.sport, name); route = 3 }
 
     val density = LocalDensity.current
@@ -129,15 +127,14 @@ fun App(s: AppSettings) {
             bottomBar = { BottomBar(route) { route = it } }
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
-                key(s.persian, s.jalali, s.betZone) { when (route) {
+                when (route) {
                     0 -> HomeScreen(visible, visiblePast, filters, s, today, homeTab, { homeTab = it }, openTeam,
                         { filters = it }, { reload++ }, { list, kind -> export = list; exportKind = kind; saveFile.launch("predictions.$kind") })
-                    1 -> CategoriesScreen(visible, filters, { filters = it }) { route = 0 }
                     2 -> SearchScreen(visible, s, openTeam)
                     3 -> TeamsScreen(visible, visiblePast, s, team, { team = it }, openTeam)
                     else -> SettingsScreen(s, leagueSource, settingsSub, { settingsSub = it }, { reload++ },
                         { Repo.clearCache(context.cacheDir) })
-                } }
+                }
             }
         }
     }

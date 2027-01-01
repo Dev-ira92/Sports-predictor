@@ -4,6 +4,7 @@ import android.util.JsonReader
 import android.util.JsonToken
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -200,12 +201,11 @@ fun band(m: Match) = when (m.best) {
 // ---------------------------------------------------------------- time formatting (Iran)
 
 object Fmt {
-    var shown: java.time.ZoneId = Tehran
-    var zone = 0
-    fun use(jalali: Boolean, z: Int) {
-        zone = if (jalali) 3 else z
-        shown = when (zone) { 0 -> ZoneOffset.UTC; 1 -> java.time.ZoneId.of("Europe/Berlin"); 2 -> java.time.ZoneId.systemDefault(); else -> Tehran }
-    }
+    var zone by mutableIntStateOf(0)
+        private set
+    val shown: java.time.ZoneId
+        get() = when (zone) { 0 -> ZoneOffset.UTC; 1 -> java.time.ZoneId.of("Europe/Berlin"); 2 -> java.time.ZoneId.systemDefault(); else -> Tehran }
+    fun use(jalali: Boolean, z: Int) { zone = if (jalali) 3 else z }
     fun zoneName() = when (zone) { 0 -> "UTC"; 1 -> "CET"; 2 -> L("Phone", "گوشی"); else -> L("Iran", "ایران") }
     private val t24 = DateTimeFormatter.ofPattern("HH:mm", Locale.US).withZone(Tehran)
     private val t24s = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US).withZone(Tehran)

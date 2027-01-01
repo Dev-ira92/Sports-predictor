@@ -79,6 +79,22 @@ fun FilterChips(all: List<Match>, f: Filters, onFilters: (Filters) -> Unit) {
         onFilters(f.copy(leagues = f.leagues.flip(it))) }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FilterButton(count: Int, onClear: () -> Unit, content: @Composable () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    NeuChip("⚙ " + L("Filters", "فیلترها") + (if (count > 0) " ($count)" else "") + " ▾", count > 0, { open = true })
+    if (!open) return
+    AlertDialog(onDismissRequest = { open = false }, containerColor = Ui.PanelHi,
+        title = { Text(L("Filters and display", "فیلتر و نمایش")) },
+        confirmButton = { GradientButton(L("Done", "تأیید"), { open = false }) },
+        dismissButton = { if (count > 0) NeuChip(L("Clear filters", "پاک کردن فیلترها"), false, onClear) },
+        text = {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+        })
+}
+
 @Composable
 fun DateChip(s: AppSettings) {
     val options = listOf("ir" to L("Iran (Jalali, Tehran)", "ایران (شمسی، تهران)"),
@@ -92,11 +108,18 @@ fun DateChip(s: AppSettings) {
     }
 }
 
-private fun table(list: List<Match>, jalali: Boolean, h24: Boolean): List<List<String>> =
-    listOf(listOf(L("Home", "میزبان"), L("Away", "مهمان"), L("Sport", "ورزش"), L("League", "لیگ"),
-        L("Date", "تاریخ") + " (" + Fmt.zoneName() + ")", L("Pick", "انتخاب"), L("Chance %", "شانس %"), L("Fair odds", "ضریب"))) +
+private fun table(list: List<Match>, jalali: Boolean, h24: Boolean): List<List<String>> {
+    val done = list.filter { it.result.isNotEmpty() && it.pick.isNotEmpty() }
+    val hit = done.count { it.pick == it.result }
+    val stats = if (done.isEmpty()) emptyList() else listOf(
+        listOf(L("Total", "مجموع"), "${done.size}"), listOf(L("Correct", "درست"), "$hit"),
+        listOf(L("Wrong", "غلط"), "${done.size - hit}"), listOf(L("Rate", "درصد موفقیت"), "${100 * hit / done.size}%"))
+    return stats + listOf(listOf(L("Home", "میزبان"), L("Away", "مهمان"), L("Sport", "ورزش"), L("League", "لیگ"),
+        L("Date", "تاریخ") + " (" + Fmt.zoneName() + ")", L("Pick", "انتخاب"), L("Chance %", "شانس %"), L("Fair odds", "ضریب"), L("Result", "نتیجه"))) +
     list.map { listOf(it.home, it.away, tr(it.sportLabel), it.place, matchTime(it, jalali, h24),
-        if (it.percent == null) "" else tr(it.sideName(it.pick)), if (it.percent == null) "" else "${it.best}", it.odds) }
+        if (it.percent == null) "" else tr(it.sideName(it.pick)), if (it.percent == null) "" else "${it.best}", it.odds,
+        if (it.result.isEmpty()) "" else if (it.pick == it.result) L("Correct", "درست") else L("Wrong", "غلط")) }
+}
 
 fun writeTxt(list: List<Match>, jalali: Boolean, h24: Boolean, out: OutputStream) {
     val text = table(list, jalali, h24).joinToString("\r\n") { it.joinToString(" | ") }
