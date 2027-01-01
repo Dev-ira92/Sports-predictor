@@ -266,7 +266,7 @@ fun MatchCard(m: Match, s: AppSettings, showOdds: Boolean, onTeam: (Match, Strin
         Row(verticalAlignment = Alignment.CenterVertically) {
             Badge(categoryEmoji(m.category), 36.dp)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                Text(m.place, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(placeLabel(m.place), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Dim("${tr(m.sportLabel)} · ${Fmt.zoneName()} $whenText")
             }
             if (upcoming) CountdownPill(m.startMs)

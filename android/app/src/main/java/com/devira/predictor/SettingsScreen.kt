@@ -62,7 +62,7 @@ fun SettingsScreen(
         item { SectionLabel("Leagues") }
         item {
             Group {
-                SettingRow("Choose leagues to show", "$visibleCount of $total leagues are visible. Hidden leagues disappear from every screen.",
+                SettingRow("Choose leagues to show", L("$visibleCount of $total leagues are visible. Hidden leagues disappear from every screen.", "$visibleCount از $total لیگ نمایش داده می‌شود. لیگ‌های خاموش در هیچ صفحه‌ای دیده نمی‌شوند."),
                     onClick = { onSub(1) }) { Text("›", fontSize = 26.sp, color = Ui.TextDim) }
             }
         }
@@ -70,7 +70,10 @@ fun SettingsScreen(
         item { SectionLabel("Time & date") }
         item {
             Group {
-                SettingRow("زبان فارسی / Persian") { NeuSwitch(s.persian) { s.persian = it } }
+                SettingRow(L("Language", "زبان")) {
+                    PopupChip(L("English", "فارسی"), L("Language", "زبان"), listOf("fa" to "فارسی", "en" to "English"),
+                        setOf(if (s.persian) "fa" else "en")) { s.persian = it == "fa" }
+                }
                 Box(Modifier.padding(horizontal = 18.dp, vertical = 8.dp)) { DateChip(s) }
                 SettingRow("24-hour clock") { NeuSwitch(s.clock24) { s.clock24 = it } }
                 SettingRow("Show seconds on the clock") { NeuSwitch(s.clockSeconds) { s.clockSeconds = it } }
@@ -80,7 +83,7 @@ fun SettingsScreen(
         item { SectionLabel("Predictions") }
         item {
             Group {
-                SettingRow("Show fair odds", "Odds implied by the app's own percentage, not a bookmaker price.") { NeuSwitch(s.showOdds) { s.showOdds = it } }
+                SettingRow("Show fair odds", L("Odds implied by the app's own percentage, not a bookmaker price.", "ضریب حساب‌شده از درصد خود برنامه است، نه ضریب سایت بت.")) { NeuSwitch(s.showOdds) { s.showOdds = it } }
                 Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
                     Text(tr("Minimum chance (Mix and green highlight)"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(10.dp))
@@ -109,18 +112,18 @@ fun SettingsScreen(
         item { SectionLabel("Data") }
         item {
             Group {
-                SettingRow("Last updated", if (Repo.updatedAt == 0L) "Not loaded yet" else "Iran time · " + Fmt.stamp(Repo.updatedAt)) {
+                SettingRow("Last updated", if (Repo.updatedAt == 0L) L("Not loaded yet", "هنوز بارگیری نشده") else L("Iran time", "وقت ایران") + " · " + Fmt.stamp(Repo.updatedAt)) {
                     GradientButton("Refresh", onRefresh)
                 }
-                SettingRow("Offline cache", "Saved data lets the app open instantly and work without internet.",
-                    onClick = onClearCache) { Text("Clear", color = Ui.Pink, fontWeight = FontWeight.SemiBold) }
+                SettingRow("Offline cache", L("Saved data lets the app open instantly and work without internet.", "داده ذخیره‌شده برنامه را فوری و بدون اینترنت باز می‌کند."),
+                    onClick = onClearCache) { Text(tr("Clear"), color = Ui.Pink, fontWeight = FontWeight.SemiBold) }
             }
         }
 
         item { SectionLabel("About") }
         item {
             Group {
-                SettingRow("Sports Predictor", "Version $version · Model probabilities are estimates, not guarantees.")
+                SettingRow(L("Sports Predictor", "پیش‌بینی ورزشی"), L("Version $version · Model probabilities are estimates, not guarantees.", "نسخه $version · درصدها برآورد هستند، نه تضمین."))
             }
         }
         item { Spacer(Modifier.height(24.dp)) }
@@ -147,16 +150,16 @@ private fun LeagueVisibility(s: AppSettings, all: List<Match>, onBack: () -> Uni
                 NeuIconButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onBack)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Leagues", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Dim("${leagues.count { it.first.first !in hidden }} of ${leagues.size} visible")
+                    Text(tr("Leagues"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Dim("${leagues.count { it.first.first !in hidden }} / ${leagues.size} " + L("visible", "فعال"))
                 }
             }
         }
         item { SearchField(query, { query = it }, "Find a league or sport", Modifier.padding(horizontal = 16.dp)) }
         item {
             ChipRow(Modifier.padding(top = 10.dp)) {
-                NeuChip("Show all" + if (q.isNotEmpty()) " shown" else "", false, { s.setLeagues(shown.map { it.first.first }, true) })
-                NeuChip("Hide all" + if (q.isNotEmpty()) " shown" else "", false, { s.setLeagues(shown.map { it.first.first }, false) })
+                NeuChip(L("Show all", "نمایش همه"), false, { s.setLeagues(shown.map { it.first.first }, true) })
+                NeuChip(L("Hide all", "مخفی کردن همه"), false, { s.setLeagues(shown.map { it.first.first }, false) })
             }
         }
         if (shown.isEmpty()) item { EmptyState("No leagues found") }
@@ -168,18 +171,18 @@ private fun LeagueVisibility(s: AppSettings, all: List<Match>, onBack: () -> Uni
                 val keys = shown.filter { it.first.second == sport }.map { it.first.first }
                 item(key = "sport-$sport") {
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 18.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(sport.uppercase(), Modifier.weight(1f), color = Ui.Pink, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                        Text("All on", Modifier.clickable { s.setLeagues(keys, true) }.padding(8.dp), color = Ui.TextDim, fontSize = 12.sp)
-                        Text("All off", Modifier.clickable { s.setLeagues(keys, false) }.padding(8.dp), color = Ui.TextDim, fontSize = 12.sp)
+                        Text(tr(sport).uppercase(), Modifier.weight(1f), color = Ui.Pink, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Text(L("All on", "همه روشن"), Modifier.clickable { s.setLeagues(keys, true) }.padding(8.dp), color = Ui.TextDim, fontSize = 12.sp)
+                        Text(L("All off", "همه خاموش"), Modifier.clickable { s.setLeagues(keys, false) }.padding(8.dp), color = Ui.TextDim, fontSize = 12.sp)
                     }
                 }
             }
             item(key = key) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text(name, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        Text(placeLabel(name), fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                             color = if (key in hidden) Ui.TextDim else Ui.Text)
-                        Dim("$n game" + if (n != 1) "s" else "", size = 11)
+                        Dim("$n " + L("games", "بازی"), size = 11)
                     }
                     NeuSwitch(key !in hidden) { s.setLeagues(listOf(key), it) }
                 }

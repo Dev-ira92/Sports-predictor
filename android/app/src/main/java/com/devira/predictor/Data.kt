@@ -228,6 +228,13 @@ object Fmt {
     private val jDayFa = android.icu.text.SimpleDateFormat(
         "EEEE d MMMM", android.icu.util.ULocale("fa_IR@calendar=persian")).also { it.timeZone = icuZone }
 
+    private val jFullEn = android.icu.text.SimpleDateFormat(
+        "EEEE d MMMM y", android.icu.util.ULocale("en_US@calendar=persian")).also { it.timeZone = icuZone }
+    private fun greg(pattern: String, ms: Long): String =
+        android.icu.text.SimpleDateFormat(pattern, android.icu.util.ULocale("fa_IR@calendar=gregorian"))
+            .also { it.timeZone = android.icu.util.TimeZone.getTimeZone(shown.id.let { z -> if (z == "Z") "UTC" else z }) }
+            .format(java.util.Date(ms))
+
     // The ICU formatters are not thread safe: call these from the UI thread only.
     fun time(ms: Long, h24: Boolean, seconds: Boolean = false): String {
         val f = if (h24) (if (seconds) t24s else t24) else (if (seconds) t12s else t12)
@@ -235,10 +242,11 @@ object Fmt {
     }
 
     fun day(ms: Long, jalali: Boolean): String =
-        if (jalali) (if (Lang.fa) jDayFa else jDay).format(java.util.Date(ms)) else gDay.withZone(shown).format(Instant.ofEpochMilli(ms))
+        if (jalali) (if (Lang.fa) jDayFa else jDay).format(java.util.Date(ms)) else if (Lang.fa) greg("EEEE d MMMM", ms) else gDay.withZone(shown).format(Instant.ofEpochMilli(ms))
 
     fun fullDate(ms: Long, jalali: Boolean): String =
-        if (jalali) jFull.format(java.util.Date(ms)) else gFull.withZone(shown).format(Instant.ofEpochMilli(ms))
+        if (jalali) (if (Lang.fa) jFull else jFullEn).format(java.util.Date(ms))
+        else if (Lang.fa) greg("EEEE d MMMM y", ms) else gFull.withZone(shown).format(Instant.ofEpochMilli(ms))
 
     fun stamp(ms: Long): String = stamp.format(Instant.ofEpochMilli(ms))
     fun utc(ms: Long): String = utc.format(Instant.ofEpochMilli(ms))

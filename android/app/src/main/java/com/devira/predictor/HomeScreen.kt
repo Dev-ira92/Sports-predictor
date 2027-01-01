@@ -77,7 +77,7 @@ fun HomeScreen(
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Sports Predictor", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(L("Sports Predictor", "پیش‌بینی ورزشی"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(if (Repo.offline) L("Offline · showing saved data", "آفلاین · داده ذخیره‌شده") else "${list.size} " +
                     when (tab) { 1 -> L("mix picks", "انتخاب میکس"); 2 -> L("saved predictions", "پیش‌بینی ذخیره‌شده"); else -> L("games", "بازی") },
                     color = Ui.Violet, fontSize = 15.sp, fontWeight = FontWeight.Bold)

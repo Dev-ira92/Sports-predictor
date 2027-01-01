@@ -60,7 +60,7 @@ fun SearchScreen(all: List<Match>, s: AppSettings, onTeam: (Match, String) -> Un
                 }
                 results.isEmpty() -> item { EmptyState(L("Nothing found for", "چیزی پیدا نشد:") + " $q") }
                 else -> {
-                    item { SectionLabel("${results.size} result" + if (results.size > 1) "s" else "") }
+                    item { SectionLabel("${results.size} " + L("results", "نتیجه")) }
                     items(results, key = { it.id }) { MatchCard(it, s, true, onTeam) }
                 }
             }
@@ -91,7 +91,7 @@ fun TeamsScreen(
     Column(Modifier.fillMaxWidth()) {
         ScreenTitle("Teams")
         SearchField(query, { query = it }, "Find a team", Modifier.padding(horizontal = 16.dp))
-        Dim("${shown.size} teams · sorted by next game", Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
+        Dim("${shown.size} " + L("teams · sorted by next game", "تیم · به ترتیب بازی بعدی"), Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
         LazyColumn(Modifier.fillMaxWidth()) {
             items(shown, key = { it.key }) { t -> TeamRow(t, s) { onSelect(t.key) } }
             item { Spacer(Modifier.height(12.dp)) }
@@ -109,7 +109,7 @@ private fun TeamRow(t: TeamInfo, s: AppSettings, onClick: () -> Unit) {
         Badge(t.name.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "?", 42.dp)
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Text(t.name, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Dim("${t.sportLabel} · ${t.place}")
+            Dim("${tr(t.sportLabel)} · ${placeLabel(t.place)}")
         }
         if (next != null) Column(horizontalAlignment = Alignment.End) {
             Text(if (next.start == null) "—" else Fmt.time(next.startMs, s.clock24), fontWeight = FontWeight.Bold, fontSize = 14.sp)
@@ -128,7 +128,7 @@ private fun TeamDetail(team: TeamInfo?, name: String, history: List<Match>, s: A
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Dim(team?.let { "${it.sportLabel} · ${it.place}" } ?: "No upcoming games")
+                    Dim(team?.let { "${tr(it.sportLabel)} · ${placeLabel(it.place)}" } ?: L("No upcoming games", "بازی پیش رو ندارد"))
                 }
             }
         }

@@ -25,6 +25,22 @@ object Lang { var fa by mutableStateOf(false) }
 fun L(en: String, f: String) = if (Lang.fa) f else en
 fun tr(s: String) = if (Lang.fa) words[s] ?: s else s
 
+private val faCountries: Map<String, String> by lazy {
+    val fa = java.util.Locale("fa")
+    java.util.Locale.getISOCountries().associate { code ->
+        val c = java.util.Locale("", code)
+        c.getDisplayCountry(java.util.Locale.ENGLISH) to c.getDisplayCountry(fa)
+    } + mapOf("England" to "انگلیس", "Scotland" to "اسکاتلند", "Wales" to "ولز", "USA" to "آمریکا",
+        "Russia" to "روسیه", "South Korea" to "کره جنوبی", "Turkey" to "ترکیه", "Czechia" to "چک",
+        "International" to "بین‌المللی", "Unknown country" to "کشور نامشخص", "Unknown league" to "لیگ نامشخص")
+}
+/** Translates countries and "Country · League" labels. League and team names stay as the source gives them. */
+fun placeLabel(s: String): String {
+    val x = s.replace("مردان", L("Men", "مردان")).replace("زنان", L("Women", "زنان"))
+    if (!Lang.fa) return x
+    return x.split(" · ").joinToString(" · ") { faCountries[it] ?: tr(it) }
+}
+
 private val words: Map<String, String> = """
 Games=بازی‌ها|Mix=میکس|History=تاریخچه|Home=خانه|Categories=دسته‌بندی|Search=جستجو|Teams=تیم‌ها|Settings=تنظیمات
 Football=فوتبال|Basketball=بسکتبال|Volleyball=والیبال|Tennis=تنیس|Hockey=هاکی|American Football=فوتبال آمریکایی|Baseball=بیسبال|Handball=هندبال|Rugby=راگبی
@@ -148,7 +164,7 @@ fun FilterChips(all: List<Match>, f: Filters, onFilters: (Filters) -> Unit) {
     val d = remember(c, f.groups) { c.filter { f.groups.isEmpty() || it.group in f.groups } }
     @Composable
     fun chip(title: String, values: List<String>, set: Set<String>, pick: (String) -> Unit) =
-        PopupChip(if (set.isEmpty()) title else "$title (${set.size})", title, values.map { it to tr(it) }, set, true, pick)
+        PopupChip(if (set.isEmpty()) title else "$title (${set.size})", title, values.map { it to placeLabel(it) }, set, true, pick)
 
     chip(L("Country", "کشور"), remember(a) { a.map { it.countryName }.distinct().sorted() }, f.countries) {
         onFilters(Filters(f.sports, f.countries.flip(it))) }
