@@ -409,8 +409,6 @@ def main(back):
                           and market_probs and raw_probs
                           and favourite(market_probs) == favourite(raw_probs) == best_index)
             pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs, "strong": strong}
-        if probs is None and m.get("api") and m["sport"] != "volleyball":
-            continue  # listed once both teams have enough results
         out.append({k: m.get(k, "") for k in ("id", "sport", "league", "league_id", "country", "competition", "date", "home", "away")} | {
             "market_used": market_probs is not None,
             "strong": probs is not None and pred[m["id"]]["strong"],
