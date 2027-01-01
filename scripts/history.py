@@ -2,6 +2,8 @@
 import json, urllib.request
 from datetime import datetime, timedelta, timezone
 import apisports
+import pandascore
+import cfbd
 from results_archive import history_matches, update_file as update_results_archive
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
@@ -48,6 +50,10 @@ def results(sport, day):
             if e.get("strStatus") in ("FT", "AOT", "Match Finished") and h not in (None, "") and a not in (None, ""):
                 out[e["strHomeTeam"], e["strAwayTeam"]] = side(int(h), int(a))
         return out
+    if sport.startswith("esports"):
+        return pandascore.results(sport, day)
+    if sport == "ncaaf":
+        return cfbd.results(sport, day)
     path = PATHS.get(sport)
     if not path:
         return out

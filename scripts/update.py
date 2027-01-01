@@ -1,6 +1,8 @@
 import json, math, re, sys, time, urllib.request, urllib.error
 import apisports
 import leagues
+import pandascore
+import cfbd
 from concurrent.futures import ThreadPoolExecutor
 import footballdata
 import odds
@@ -14,8 +16,8 @@ from model import (soccer_probabilities, update_soccer, score_probabilities,
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
 SDB = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?s=Volleyball&d="
-K = {"nba": 20, "wnba": 20, "nbl": 20, "ncaa": 20, "ncaaw": 20, "atp": 32, "wta": 32, "hockey": 8, "baseball": 4, "nhl": 8, "mlb": 4, "nfl": 20, "soccer": 24, "volleyball": 24}
-HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "handball": 60, "rugby": 60, "basketball": 80, "hockey": 35, "baseball": 25, "nhl": 35, "mlb": 25, "soccer": 65}
+K = {"nba": 20, "wnba": 20, "nbl": 20, "ncaa": 20, "ncaaw": 20, "atp": 32, "wta": 32, "hockey": 8, "baseball": 4, "nhl": 8, "mlb": 4, "nfl": 20, "ncaaf": 20, "soccer": 24, "volleyball": 24}
+HOME = {"nba": 100, "wnba": 100, "nbl": 100, "ncaa": 100, "ncaaw": 100, "nfl": 55, "ncaaf": 55, "handball": 60, "rugby": 60, "basketball": 80, "hockey": 35, "baseball": 25, "nhl": 35, "mlb": 25, "soccer": 65}
 LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "basketball/nbl"),
            ("ncaa", "basketball/mens-college-basketball"), ("ncaaw", "basketball/womens-college-basketball"),
            ("atp", "tennis/atp"), ("wta", "tennis/wta"), ("nhl", "hockey/nhl"), ("mlb", "baseball/mlb"),
@@ -24,7 +26,7 @@ LEAGUES = [("nba", "basketball/nba"), ("wnba", "basketball/wnba"), ("nbl", "bask
 calls = fails = 0
 
 # Margin that counts as a normal win. Sports not listed ignore the margin.
-MARGIN_UNIT = {"basketball": 8, "soccer": 1, "nba": 8, "wnba": 8, "nbl": 8, "ncaa": 8, "ncaaw": 8, "nfl": 7}
+MARGIN_UNIT = {"basketball": 8, "soccer": 1, "nba": 8, "wnba": 8, "nbl": 8, "ncaa": 8, "ncaaw": 8, "nfl": 7, "ncaaf": 7}
 
 
 def margin_multiplier(sport, result, home_score, away_score):
@@ -256,11 +258,15 @@ def main(back):
     archived_matches = []
     pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
     extra_soccer = all_soccer(today - timedelta(days=back), today + timedelta(days=7))
+    esports = pandascore.by_day(today - timedelta(days=back), today + timedelta(days=7))
+    college = cfbd.by_day(today - timedelta(days=back), today + timedelta(days=7))
     for offset in range(-back, 8):
         day = today + timedelta(days=offset)
         found = [m for sport, path in LEAGUES for m in espn(sport, path, day)]
         seen = {m["id"] for m in found}
         found += [m for i, m in extra_soccer.get(day.isoformat(), {}).items() if i not in seen]
+        found += list(esports.get(day.isoformat(), {}).values())
+        found += list(college.get(day.isoformat(), {}).values())
         if -3 <= offset <= 3:
             found += list(volleyball(day))
             time.sleep(2)
