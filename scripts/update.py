@@ -271,6 +271,7 @@ def main(back):
             found += list(volleyball(day))
             time.sleep(2)
         if -1 <= offset <= 1:
+            found += apisports.football(day)
             for sport in apisports.HOSTS:
                 extra = apisports.games(sport, day)
                 if sport == "volleyball":  # skip matches the old volleyball source already has
@@ -410,7 +411,7 @@ def main(back):
             pred[m["id"]] = {"pick": best, "top": top, "probs": probs, "raw_probs": raw_probs, "strong": strong}
         if probs is None and m.get("api") and m["sport"] != "volleyball":
             continue  # listed once both teams have enough results
-        out.append({k: m.get(k, "") for k in ("id", "sport", "league", "league_id", "date", "home", "away")} | {
+        out.append({k: m.get(k, "") for k in ("id", "sport", "league", "league_id", "country", "competition", "date", "home", "away")} | {
             "market_used": market_probs is not None,
             "strong": probs is not None and pred[m["id"]]["strong"],
             "home_percent": p, "draw_percent": draw, "away_percent": away_percent,

@@ -2,7 +2,8 @@
 import json, os, time, urllib.request
 from datetime import date, timedelta
 
-KEY = os.environ.get("APISPORTS_KEY", "").strip()
+DEFAULT_KEY = "19169349cd8ecfdac62b32f80e3ee7e2"
+KEY = os.environ.get("APISPORTS_KEY", "").strip() or DEFAULT_KEY
 BASE = "https://v3.football.api-sports.io/"
 BUDGET = int(os.environ.get("APISPORTS_MAX_CALLS") or 80)  # free plan: 100 a day
 
@@ -120,6 +121,53 @@ def games(sport, day, get=None):
                 home_score=int(h) if done else None, away_score=int(a) if done else None,
                 # Team ids keep same-named teams (men, women, countries) apart.
                 ids=[f"#{g['teams'][side]['id']}" for side in ("home", "away")], api=True))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+# Football countries that ESPN does not list.
+COUNTRIES = {"Iran", "United-Arab-Emirates", "Qatar", "Iraq", "Jordan", "Oman", "Kuwait", "Bahrain",
+             "Uzbekistan", "Egypt", "Morocco", "Algeria", "Tunisia"}
+
+
+def football(day, get=None):
+    """One request returns the whole world for a day; keep COUNTRIES. Free plan: yesterday to tomorrow."""
+    if not KEY:
+        return []
+    url = f"{BASE}fixtures?date={day}"
+    try:
+        if get:
+            data = get(url)
+        else:
+            request = urllib.request.Request(url, headers={"x-apisports-key": KEY})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                data = json.load(response)
+            time.sleep(7)
+    except Exception as e:
+        print("apisports skipped: football", type(e).__name__, getattr(e, "code", ""))
+        return []
+    if data.get("errors"):
+        print("apisports error: football", data["errors"])
+    out = []
+    for g in data.get("response", []):
+        try:
+            league, status = g["league"], g["fixture"]["status"]["short"]
+            if league["country"] not in COUNTRIES:
+                continue
+            h, a = g["goals"]["home"], g["goals"]["away"]
+            done = status in FINISHED and h is not None and a is not None
+            if not done and status != "NS":
+                continue
+            country = league["country"].replace("-", " ")
+            out.append(dict(
+                league=league["name"], competition=league["name"], country=country,
+                league_id=f"as-{league['id']}", id=f"asf-{g['fixture']['id']}", sport="soccer",
+                date=g["fixture"]["date"], home=g["teams"]["home"]["name"], away=g["teams"]["away"]["name"],
+                won=(1 if h > a else 0 if a > h else 0.5) if done else None, finished=done,
+                home_score=h if done else None, away_score=a if done else None,
+                # "as" keeps these ids apart from ESPN team ids in the same rating table.
+                ids=[f"#as{g['teams'][side]['id']}" for side in ("home", "away")]))
         except (KeyError, TypeError, ValueError):
             continue
     return out

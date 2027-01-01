@@ -71,6 +71,10 @@ def results(sport, day):
                 out[names] = "home" if win[0] else "away"
             elif sport == "soccer" and all(str(x.get("score", "")).isdigit() for x in p):
                 out[names] = side(int(p[0]["score"]), int(p[1]["score"]))
+    if sport == "soccer" and (datetime.now(timezone.utc).date() - day).days <= 1:
+        for m in apisports.football(day):
+            if m["finished"]:
+                out[m["home"], m["away"]] = side(m["home_score"], m["away_score"])
     return out
 
 def main():
