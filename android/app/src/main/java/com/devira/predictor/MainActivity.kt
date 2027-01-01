@@ -129,7 +129,10 @@ fun App(s: AppSettings) {
             Box(Modifier.padding(pad).fillMaxSize()) {
                 when (route) {
                     0 -> HomeScreen(visible, visiblePast, filters, s, today, homeTab, { homeTab = it }, openTeam,
-                        { filters = it }, { reload++ }, { list, kind -> export = list; exportKind = kind; saveFile.launch("predictions.$kind") })
+                        { filters = it }, { reload++ }, { list, kind ->
+                        if (kind.startsWith("send-")) runCatching { shareExport(context, list, kind.removePrefix("send-"), s.jalali, s.clock24) }
+                        else { export = list; exportKind = kind; saveFile.launch("predictions.$kind") }
+                    })
                     2 -> SearchScreen(visible, s, openTeam)
                     3 -> TeamsScreen(visible, visiblePast, s, team, { team = it }, openTeam)
                     else -> SettingsScreen(s, leagueSource, settingsSub, { settingsSub = it }, { reload++ },

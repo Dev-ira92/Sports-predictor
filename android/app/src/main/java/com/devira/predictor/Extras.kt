@@ -43,7 +43,7 @@ fun placeLabel(s: String): String {
 
 private val words: Map<String, String> = """
 Games=بازی‌ها|Mix=میکس|History=تاریخچه|Home=خانه|Categories=دسته‌بندی|Search=جستجو|Teams=تیم‌ها|Settings=تنظیمات
-Football=فوتبال|Basketball=بسکتبال|Volleyball=والیبال|Tennis=تنیس|Hockey=هاکی|American Football=فوتبال آمریکایی|Baseball=بیسبال|Handball=هندبال|Rugby=راگبی
+Football=فوتبال|Basketball=بسکتبال|Volleyball=والیبال|Tennis=تنیس|Hockey=هاکی|American Football=فوتبال آمریکایی|Baseball=بیسبال|Handball=هندبال|Rugby=راگبی|Esports=ورزش‌های الکترونیک
 Men=مردان|Women=زنان|Open / Unspecified=نامشخص|Domestic league=لیگ داخلی|Domestic cup=جام حذفی|Continental club=جام باشگاهی قاره‌ای|National / International=ملی و بین‌المللی|Youth=رده‌های پایه|College=دانشگاهی|Individual tour=تور انفرادی|Other / Unclassified=سایر
 Draw=مساوی|Started=شروع شد|Not enough data=داده کافی نیست|Leagues=لیگ‌ها|Display=نمایش|Data=داده‌ها|About=درباره|Predictions=پیش‌بینی‌ها|Time & date=زمان و تاریخ
 Choose leagues to show=انتخاب لیگ‌ها|24-hour clock=ساعت ۲۴ ساعته|Show seconds on the clock=نمایش ثانیه|Show fair odds=نمایش ضریب منصفانه|Text size=اندازه متن|Minimum chance (Mix and green highlight)=حداقل شانس (میکس و رنگ سبز)

@@ -84,7 +84,9 @@ fun HomeScreen(
             }
             NeuIconButton(Icons.Default.Refresh, "Refresh", onRefresh, size = 42.dp)
             Spacer(Modifier.width(10.dp))
-            PopupChip(L("Export", "خروجی"), L("Export format", "نوع خروجی"), listOf("pdf" to "PDF", "xlsx" to "Excel", "txt" to "TXT"), emptySet()) {
+            PopupChip(L("Export", "خروجی"), L("Export format", "نوع خروجی"), listOf("send-pdf" to L("📤 Send PDF", "📤 ارسال PDF"), "send-xlsx" to L("📤 Send Excel", "📤 ارسال Excel"),
+                "send-txt" to L("📤 Send TXT", "📤 ارسال TXT"), "pdf" to L("💾 Save PDF", "💾 ذخیره PDF"),
+                "xlsx" to L("💾 Save Excel", "💾 ذخیره Excel"), "txt" to L("💾 Save TXT", "💾 ذخیره TXT")), emptySet()) {
                 if (list.isNotEmpty()) onExport(list, it)
             }
         }

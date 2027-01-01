@@ -72,12 +72,13 @@ private fun parseStart(s: String): Instant? = runCatching {
 private fun isBasketball(s: String) = s.startsWith("nba") || s in listOf("basketball", "nbl", "wnba", "ncaa", "ncaaw")
 
 fun categoryOf(s: String) = when {
+    s.startsWith("esports") -> "esports"
     isBasketball(s) -> "basketball"
     s.startsWith("volleyball") -> "volleyball"
     s == "atp" || s == "wta" -> "tennis"
     s == "soccer" -> "soccer"
     s == "nhl" || s == "hockey" -> "hockey"
-    s == "nfl" -> "nfl"
+    s == "nfl" || s == "ncaaf" -> "nfl"
     s == "mlb" || s == "baseball" -> "baseball"
     s == "handball" -> "handball"
     s == "rugby" -> "rugby"
@@ -85,6 +86,7 @@ fun categoryOf(s: String) = when {
 }
 
 private fun categoryLabel(c: String, raw: String) = when (c) {
+    "esports" -> "Esports"
     "soccer" -> "Football"; "basketball" -> "Basketball"; "volleyball" -> "Volleyball"
     "tennis" -> "Tennis"; "hockey" -> "Hockey"; "nfl" -> "American Football"
     "baseball" -> "Baseball"; "handball" -> "Handball"; "rugby" -> "Rugby"
@@ -94,10 +96,11 @@ private fun categoryLabel(c: String, raw: String) = when (c) {
 fun categoryEmoji(c: String) = when (c) {
     "soccer" -> "⚽"; "basketball" -> "🏀"; "volleyball" -> "🏐"; "tennis" -> "🎾"
     "hockey" -> "🏒"; "nfl" -> "🏈"; "baseball" -> "⚾"; "handball" -> "🤾"; "rugby" -> "🏉"
+    "esports" -> "🎮"
     else -> "🏅"
 }
 
-val categoryOrder = listOf("soccer", "basketball", "volleyball", "tennis", "hockey", "nfl", "baseball", "handball", "rugby")
+val categoryOrder = listOf("soccer", "basketball", "volleyball", "tennis", "hockey", "nfl", "baseball", "handball", "rugby", "esports")
 
 private val knownCountries = listOf(
     "England" to listOf("english", "efl", "fa cup"),
@@ -118,6 +121,7 @@ private val knownCountries = listOf(
 
 private fun countryOf(m: Match): String {
     if (m.country.isNotBlank()) return m.country
+    if (m.sport.startsWith("esports")) return "International"
     val l = (m.competition + " " + m.league).lowercase()
     return knownCountries.firstOrNull { (_, keys) -> keys.any { l.contains(it) } }?.first
         ?: if (m.sport == "atp" || m.sport == "wta") "International" else "Unknown country"
@@ -129,7 +133,7 @@ private fun genderOf(m: Match): String {
     return when {
         m.gender.equals("Women", true) || s in listOf("ncaaw", "wnba", "wta") ||
             s.endsWith("-women") || listOf("women", "woman", "female", "ladies").any { l.contains(it) } -> "Women"
-        m.gender.equals("Men", true) || s in listOf("ncaa", "nba", "nbl", "nfl", "nhl", "mlb", "atp") ||
+        m.gender.equals("Men", true) || s in listOf("ncaa", "nba", "nbl", "nfl", "ncaaf", "nhl", "mlb", "atp") ||
             s.endsWith("-men") || listOf("men's", "mens", "men ").any { l.contains(it) } -> "Men"
         else -> "Open / Unspecified"
     }
