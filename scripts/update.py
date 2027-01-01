@@ -209,26 +209,26 @@ def soccer_slugs():
     return sorted(slugs - {"all"})
 
 def all_soccer(first, last):
-    """soccer/all leaves competitions out, so ask each league too, 30 days per request."""
-    spans = []
-    while first <= last:
-        end = min(first + timedelta(days=29), last)
-        spans.append(f"{first:%Y%m%d}-{end:%Y%m%d}")
-        first = end + timedelta(days=1)
+    """soccer/all may leave competitions out, so ask each league too, one day per request.
+    This is an extra source: its failures never count towards aborting the update."""
+    global calls, fails
+    days = [first + timedelta(days=n) for n in range((last - first).days + 1)]
 
     def one(job):
-        slug, span = job
+        slug, day = job
         try:
-            return list(espn("soccer", "soccer/" + slug, None, span))
+            return list(espn("soccer", "soccer/" + slug, day))
         except Exception as exc:  # one broken league must not stop the update
             print("skip", slug, exc)
             return []
 
+    before = calls, fails
     by_day = {}
     with ThreadPoolExecutor(8) as pool:
-        for rows in pool.map(one, [(s, p) for s in soccer_slugs() for p in spans]):
+        for rows in pool.map(one, [(s, d) for s in soccer_slugs() for d in days]):
             for m in rows:
                 by_day.setdefault(m["date"][:10], {})[m["id"]] = m
+    calls, fails = before
     return by_day
 
 def main(back):
@@ -257,7 +257,7 @@ def main(back):
     done, upcoming, today = set(state["done"]), {}, date.today()
     archived_matches = []
     pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
-    extra_soccer = all_soccer(today - timedelta(days=back), today + timedelta(days=7))
+    extra_soccer = all_soccer(today - timedelta(days=1), today + timedelta(days=7))
     esports = pandascore.by_day(today - timedelta(days=back), today + timedelta(days=7))
     college = cfbd.by_day(today - timedelta(days=back), today + timedelta(days=7))
     for offset in range(-back, 8):
