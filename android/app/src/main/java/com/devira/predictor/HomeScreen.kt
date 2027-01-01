@@ -106,26 +106,8 @@ fun HomeScreen(
                 NeuChip(L("Statistics", "آمار"), perf, { perf = true })
                 NeuChip(L("Results", "نتایج"), !perf, { perf = false })
             }
-            FilterButton(filters.count, { onFilters(Filters()) }) {
-            when (tab) {
-                0 -> PopupChip(if (strongest) L("Highest chance", "بیشترین شانس") else L("By time", "به ترتیب زمان"), L("Sort", "مرتب‌سازی"),
-                    listOf("t" to L("By time", "به ترتیب زمان"), "c" to L("Highest chance", "بیشترین شانس")), setOf(if (strongest) "c" else "t")) { strongest = it == "c" }
-                1 -> {
-                    PopupChip(L("Chance", "شانس") + " ${s.minimum}%+", L("Minimum chance", "حداقل شانس"),
-                        (50..95 step 5).map { "$it" to "$it%+" }, setOf("${s.minimum}")) { s.minimum = it.toInt() }
-                    val days = listOf("1" to L("Today", "امروز"), "2" to L("Until tomorrow", "تا فردا"), "3" to L("3 days", "۳ روز"), "7" to L("1 week", "۱ هفته"))
-                    PopupChip(days.firstOrNull { it.first == "${s.mixDays}" }?.second ?: "${s.mixDays}", L("Period", "بازه زمانی"), days, setOf("${s.mixDays}")) { s.mixDays = it.toInt() }
-                    PopupChip(if (byOdds) L("By odds", "گروه ضریب") else L("By time", "به ترتیب زمان"), L("Grouping", "گروه‌بندی"),
-                        listOf("t" to L("By time", "به ترتیب زمان"), "o" to L("By odds", "گروه ضریب")), setOf(if (byOdds) "o" else "t")) { byOdds = it == "o" }
-                }
-                else -> {
-                    val o = listOf("0" to L("All", "همه"), "1" to L("Correct", "درست"), "2" to L("Wrong", "غلط"))
-                    if (!perf) PopupChip(o[outcome].second, L("Outcome", "نتیجه"), o, setOf("$outcome")) { outcome = it.toInt() }
-                }
-            }
-                DateChip(s)
-                FilterChips(if (tab == 2) past else open, filters, onFilters)
-            }
+            FilterSheet(s, tab, if (tab == 2) past else open, filters, onFilters,
+                strongest, { strongest = it }, byOdds, { byOdds = it }, outcome, { outcome = it })
         }
 
         if (Repo.loading && Repo.games == null)

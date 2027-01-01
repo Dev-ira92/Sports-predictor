@@ -203,8 +203,12 @@ fun band(m: Match) = when (m.best) {
 object Fmt {
     var zone by mutableIntStateOf(0)
         private set
+    private val berlin by lazy { java.time.ZoneId.of("Europe/Berlin") }
+    private val phone by lazy { java.time.ZoneId.systemDefault() }
+    /** Day labels are costly to format, and the lists ask for them once per match. */
+    val dayCache = HashMap<String, String>()
     val shown: java.time.ZoneId
-        get() = when (zone) { 0 -> ZoneOffset.UTC; 1 -> java.time.ZoneId.of("Europe/Berlin"); 2 -> java.time.ZoneId.systemDefault(); else -> Tehran }
+        get() = when (zone) { 0 -> ZoneOffset.UTC; 1 -> berlin; 2 -> phone; else -> Tehran }
     fun use(jalali: Boolean, z: Int) { zone = if (jalali) 3 else z }
     fun zoneName() = when (zone) { 0 -> "UTC"; 1 -> "CET"; 2 -> L("Phone", "گوشی"); else -> L("Iran", "ایران") }
     private val t24 = DateTimeFormatter.ofPattern("HH:mm", Locale.US).withZone(Tehran)
@@ -245,8 +249,8 @@ fun matchTime(m: Match, jalali: Boolean, h24: Boolean): String =
 
 fun dayHeader(ms: Long, jalali: Boolean, today: Long): String {
     if (ms == Long.MAX_VALUE) return L("Unknown date", "تاریخ نامشخص")
-    val label = Fmt.day(ms, jalali)
     fun date(t: Long) = Instant.ofEpochMilli(t).atZone(Fmt.shown).toLocalDate().toEpochDay()
+    val label = Fmt.dayCache.getOrPut("${date(ms)}|$jalali|${Lang.fa}|${Fmt.zone}") { Fmt.day(ms, jalali) }
     return when (date(ms) - date(System.currentTimeMillis())) {
         0L -> L("Today", "امروز") + " · $label"; 1L -> L("Tomorrow", "فردا") + " · $label"; else -> label }
 }
