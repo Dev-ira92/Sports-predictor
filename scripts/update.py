@@ -1,5 +1,7 @@
 import json, math, re, sys, time, urllib.request, urllib.error
 import apisports
+import leagues
+from concurrent.futures import ThreadPoolExecutor
 import footballdata
 import odds
 from datetime import date, timedelta
@@ -32,7 +34,7 @@ def margin_multiplier(sport, result, home_score, away_score):
     return math.log2(1 + max(1, abs(home_score - away_score)) / unit)
 
 NAMES = {"basketball/nba": "NBA", "basketball/wnba": "WNBA", "basketball/nbl": "NBL", "hockey/nhl": "NHL",
-         "basketball/mens-college-basketball": "NCAA مردان", "basketball/womens-college-basketball": "NCAA زنان",
+         "basketball/mens-college-basketball": "NCAA Men", "basketball/womens-college-basketball": "NCAA Women",
          "baseball/mlb": "MLB", "football/nfl": "NFL"}
 
 def league_id(path, ev):
@@ -109,8 +111,9 @@ def _competition_result(competition, sport, competitors):
         result = None
     return True, result, home_score, away_score
 
-def espn(sport, path, day):
-    data = get(f"{ESPN}{path}/scoreboard?dates={day:%Y%m%d}&limit=1000" + ("&groups=50" if "college" in path else ""))
+def espn(sport, path, day, span=None):
+    span = span or f"{day:%Y%m%d}"
+    data = get(f"{ESPN}{path}/scoreboard?dates={span}&limit=1000" + ("&groups=50" if "college" in path else ""))
     # Groupings often repeat competitions already present on the event.
     for ev in data.get("events", []):
         competitions = {}
@@ -193,6 +196,39 @@ def record_score(stats, names, prediction, actual_label, actual_index):
             row[offset + 2] += correct
 
 
+def soccer_slugs():
+    """Every soccer competition known from the ESPN catalogue and the built-in table."""
+    slugs = set(leagues.SOCCER)
+    try:
+        with open("docs/leagues.json", encoding="utf-8") as f:
+            slugs |= {x["id"] for x in json.load(f)["leagues"] if x.get("sport") == "soccer"}
+    except (OSError, ValueError, KeyError):
+        pass
+    return sorted(slugs - {"all"})
+
+def all_soccer(first, last):
+    """soccer/all leaves competitions out, so ask each league too, 30 days per request."""
+    spans = []
+    while first <= last:
+        end = min(first + timedelta(days=29), last)
+        spans.append(f"{first:%Y%m%d}-{end:%Y%m%d}")
+        first = end + timedelta(days=1)
+
+    def one(job):
+        slug, span = job
+        try:
+            return list(espn("soccer", "soccer/" + slug, None, span))
+        except Exception as exc:  # one broken league must not stop the update
+            print("skip", slug, exc)
+            return []
+
+    by_day = {}
+    with ThreadPoolExecutor(8) as pool:
+        for rows in pool.map(one, [(s, p) for s in soccer_slugs() for p in spans]):
+            for m in rows:
+                by_day.setdefault(m["date"][:10], {})[m["id"]] = m
+    return by_day
+
 def main(back):
     try:
         state = json.load(open("data/state.json"))
@@ -219,9 +255,12 @@ def main(back):
     done, upcoming, today = set(state["done"]), {}, date.today()
     archived_matches = []
     pred, stats = state.setdefault("pred", {}), state.setdefault("stats", {})
+    extra_soccer = all_soccer(today - timedelta(days=back), today + timedelta(days=7))
     for offset in range(-back, 8):
         day = today + timedelta(days=offset)
         found = [m for sport, path in LEAGUES for m in espn(sport, path, day)]
+        seen = {m["id"] for m in found}
+        found += [m for i, m in extra_soccer.get(day.isoformat(), {}).items() if i not in seen]
         if -3 <= offset <= 3:
             found += list(volleyball(day))
             time.sleep(2)
